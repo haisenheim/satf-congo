@@ -1,5 +1,5 @@
 <footer class="main-footer">
-    <strong>Copyright &copy; {{ date('Y') }} <span>ASSISTANCE NYOTAShop</span></strong>
+    <strong>Copyright &copy; {{ date('Y') }} <span>SATF REPORT MANAGER</span></strong>
 
     <div class="float-right d-none d-sm-inline-block">
         Conditions générales et confidentialité

@@ -7,8 +7,8 @@
 <div class="wrapper">
 
   <!-- Preloader -->
-  <div style="background: linear-gradient(to right, #5bbdd6,#FFFFFF,#5bbdd6);" class="preloader flex-column justify-content-center align-items-center">
-    <img class="animation__shake" src="{{ asset('img/logo.png') }}" alt="NyotaShop Manager" height="160" width="160">
+  <div style="background: linear-gradient(to right, #EEE,#FFFFFF,#EEE);" class="preloader flex-column justify-content-center align-items-center">
+    <img class="animation__shake" src="{{ asset('img/satf_logo.jpg') }}" alt="SAFT Report Manager" height="160" width="160">
   </div>
 
   <!-- Navbar -->
@@ -66,50 +66,20 @@
             </a>
           </li>
           <li class="nav-item">
-            <a href="/admin/fournisseurs" class="nav-link {{ $active==21?'active':'' }}">
+            <a href="/admin/clients" class="nav-link {{ $active==21?'active':'' }}">
               <i class="nav-icon fas fa-home"></i>
-              <p>
-                Fournisseurs
-              </p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="/admin/ventes" class="nav-link {{ $active==2?'active':'' }}">
-              <i class="nav-icon fas fa-coins"></i>
-              <p>
-                Ventes
-              </p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="/admin/clients" class="nav-link {{ $active==3?'active':'' }}">
-              <i class="nav-icon fas fa-users"></i>
               <p>
                 Clients
               </p>
             </a>
           </li>
+
+
           <li class="nav-item">
-            <a href="/admin/articles" class="nav-link {{ $active==4?'active':'' }}">
+            <a href="/admin/unites" class="nav-link {{ $active==4?'active':'' }}">
               <i class="nav-icon fas fa-th"></i>
               <p>
-                Articles
-              </p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="/admin/fidelite" class="nav-link {{ $active==5?'active':'' }}">
-              <i class="nav-icon fas fa-columns"></i>
-              <p>
-                Programme de fidélité
-              </p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="/admin/litiges" class="nav-link {{ $active==6?'active':'' }}">
-              <i class="nav-icon fas fa-file"></i>
-              <p>
-                Gestionnaire de litiges
+                Unites
               </p>
             </a>
           </li>
@@ -132,15 +102,9 @@
             <ul class="nav nav-treeview">
 
               <li class="nav-item">
-                <a href="/admin/tfournisseurs" class="nav-link">
+                <a href="/admin/categories" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
-                  <p>Familles de fournisseurs</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="/admin/domaines" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Domaines de formation</p>
+                  <p>Categories</p>
                 </a>
               </li>
             </ul>
@@ -151,49 +115,6 @@
               <p>
                 Compte et Paramètres
               </p>
-            </a>
-          </li>
-          <li class="nav-header"></li>
-          <li class="nav-item">
-            <a style="font-style:italic" href="/machand/applications" class="nav-link nav-light {{ $active==9?'active':'' }}">
-              <i class="nav-icon fas fa-ellipsis-h"></i>
-              <p>Applications</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a style="font-style:italic" href="/factures" class="nav-link nav-light {{ $active==10?'active':'' }}">
-              <i class="nav-icon fas fa-ellipsis-h"></i>
-              <p>Factures</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a style="font-style:italic" href="#" class="nav-link nav-light">
-              <i class="nav-icon fas fa-ellipsis-h"></i>
-              <p>Terminaux de paiement</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a style="font-style:italic" href="#" class="nav-link nav-light">
-              <i class="nav-icon fas fa-ellipsis-h"></i>
-              <p>Employés</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a style="font-style:italic" href="#" class="nav-link nav-light">
-              <i class="nav-icon fas fa-ellipsis-h"></i>
-              <p>Comptabilité</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a style="font-style:italic" href="#" class="nav-link nav-light">
-              <i class="nav-icon fas fa-ellipsis-h"></i>
-              <p>Boutique en ligne</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a style="font-style:italic" href="#" class="nav-link nav-light">
-              <i class="nav-icon fas fa-ellipsis-h"></i>
-              <p>Rendez-vous</p>
             </a>
           </li>
         </ul>

@@ -3,18 +3,19 @@
 
     <head>
         <meta charset="utf-8" />
-        <title>NyotaShop Manager</title>
+        <title>SATF REPORT Manager</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta content="NyotaShop Manager By Alliages Technologies" name="description" />
-        <meta content="NyotaShop Manager" name="Clement ESSOMBA" />
+        <meta content="SATF Report Manager By Alliages Technologies" name="description" />
+        <meta content="SATF Report Manager" name="Clement ESSOMBA" />
         <!-- App favicon -->
-        <link rel="shortcut icon" href="{{ asset('img/logo.png') }}">
+        <link rel="shortcut icon" href="{{ asset('img/satf_logo.jpg') }}">
 
         <link rel="stylesheet" href="{{asset('css/adminlte.css')}}">
+        <link rel="stylesheet" href="{{asset('css/style.css')}}">
         <style>
             body{
                 background: #f9faf9;
-                background: linear-gradient(to right, #5bbdd6,#FFFFFF,#5bbdd6);
+                /* background: linear-gradient(to right, #5bbdd6,#FFFFFF,#5bbdd6); */
             }
 
         </style>
@@ -33,8 +34,8 @@
                         <div class="" style="background: transparent; border: none">
                             <div class="card-body p-4">
                                  <div class="text-center mb-5">
-                                    <a href="/" class="logo"><img src="{{ asset('img/logo.png') }}" style="border-radius: 50%" height="120" alt="logo"></a>
-                                    <h5 class="font-size-24 font-bold mb-4 text-info" style="margin-top:20px; font-weight: 900">NYOTA SHOP MANAGER</h5>
+                                    <a href="/" class="logo"><img src="{{ asset('img/satf_logo.jpg') }}" style="border-radius: 50%" height="120" alt="logo"></a>
+                                    <h5 class="font-size-24 font-bold mb-4 text-custom" style="margin-top:20px; font-weight: 900; color:#41439d">REPORT MANAGER</h5>
                                 </div>
 
                                 <div class="p-2">
@@ -60,7 +61,7 @@
 
                                                 </div>
                                                 <div class="mt-4">
-                                                    <button class="btn btn-info btn-block waves-effect waves-light" type="submit">Se Connecter</button>
+                                                    <button class="btn btn-custom btn-block waves-effect waves-light" type="submit">Se Connecter</button>
                                                 </div>
 
                                             </div>

@@ -2,42 +2,30 @@
 
 namespace App\Models;
 
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Tymon\JWTAuth\Contracts\JWTSubject;
+use Illuminate\Database\Eloquent\Model;
 
-class Client extends Authenticatable implements JWTSubject
+class Client extends Model
 {
     //
-    use Notifiable;
+    protected $guarded = ['id'];
+    protected $appends =['photo'];
 
-    protected $guarded = [];
-
-    protected $hidden = ['password'];
-
-    public function orders()
+   /*  public function articles()
     {
-        return $this->hasMany('App\Models\Order');
+        return $this->hasMany('App\Models\Article');
+    } */
+
+
+
+    public function unites()
+    {
+        return $this->hasMany('App\Models\Unite');
     }
 
-    public function listes()
-    {
-        return $this->hasMany('App\Models\ListeCourse','client_id');
-    }
-
-    public function getJWTIdentifier()
-    {
-        return $this->getKey();
-    }
-
-    /**
-     * Return a key value array, containing any custom claims to be added to the JWT.
-     *
-     * @return array
-     */
-    public function getJWTCustomClaims()
-    {
-        return [];
+    public function getPhotoAttribute(){
+        $host = request()->getSchemeAndHttpHost();
+        $path = $host ."/img/".$this->image;
+        return $this->image?$path:null;
     }
 
 }

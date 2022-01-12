@@ -18,6 +18,57 @@ td>ul.list-inline{
     margin-bottom: 0;
 }
 
+.text-custom{
+    color: #41439d;
+}
+
+.btn-custom{
+    background-color: #41439d;
+    border-color: #41439d;
+    color:#fff;
+}
+
 .pull-right{
     float: right;
+}
+
+ /** Define the margins of your page **/
+ @page {
+    margin: 100px 25px;
+}
+
+header {
+    position: fixed;
+    top: -60px;
+    left: 0px;
+    right: 0px;
+    height: 50px;
+
+    /** Extra personal styles **/
+    background-color: #eeeeee;
+    color: #1e5bcc;
+     text-align: center;
+    line-height: 35px;
+}
+
+footer {
+    position: fixed;
+    bottom: -60px;
+    left: 0px;
+    right: 0px;
+    height: 50px;
+
+    /** Extra personal styles **/
+    background-color: #eeeeee;
+    color: #1e5bcc;
+    text-align: center;
+    line-height: 35px;
+}
+.container-header {
+    display: flex;
+    flex-direction: row;
+}
+
+thead>tr>th{
+    font-size: 12px;
 }

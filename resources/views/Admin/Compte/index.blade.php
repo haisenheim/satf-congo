@@ -28,7 +28,6 @@
                           <th>NOM</th>
                           <th>TELEPHONE</th>
                           <th>EMAIL</th>
-                          <th>FOURNISSEUR</th>
                           <th>ROLE</th>
                           <th><button data-target="#addCompte" data-toggle="modal" class="btn btn-xs btn-info"><i class="fa fa-plus-circle" title="Ajouter un compte"></i></button> </th>
                       </tr>
@@ -39,7 +38,7 @@
                               <td>{{ $user->name }}</td>
                               <td>{{ $user->phone }}</td>
                               <td>{{ $user->email }}</td>
-                              <td>{{ $user->fournisseur?$user->fournisseur->name:'-' }}</td>
+                              
                               <td>{{ $user->role?$user->role->name:'-' }}</td>
                               <td>
                                   @if ($user->active)
