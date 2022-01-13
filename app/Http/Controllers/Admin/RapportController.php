@@ -28,6 +28,7 @@ class RapportController extends Controller
     protected $eco;
     protected $nuit;
     protected $position =4;
+    protected $sid;
 
     public function __construct(){
        // $this->position = 4;
@@ -58,7 +59,7 @@ class RapportController extends Controller
                //dd($response);
                if(isset($response->json()['error'])){
                     if($response->json()['error']==8){
-                       // dd("Erreur d'authentification");
+                       //dd("Erreur d'authentification");
                         return redirect('admin/wialon_login');
                     }else{
                         return redirect('admin/wialon_login');
@@ -78,7 +79,8 @@ class RapportController extends Controller
             Session::create(['sid'=>$sid]);
         }
 
-        return $sid;
+        $this->sid = $sid;
+        //dd($this->sid);
       }
 
     public function index()
@@ -90,17 +92,17 @@ class RapportController extends Controller
 
 
     public function cmConvoi(Request $request){
-        $sid = $this->getSession();
+        $this->getSession();
         $debut = $request->debut;
         $fin = $request->fin;
         $debut = Carbon::parse($debut);
         $from = $debut->timestamp;
         $fin = Carbon::parse($fin);
         $to = $fin->timestamp;
-        $exec = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":20564896,"reportTemplateId":3, "reportObjectId":20837054,"reportObjectSecId":0, "interval":{ "from":'.$from.',"to":'.$to.',"flags":0}}&sid='.$sid);
+        $exec = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":20564896,"reportTemplateId":3, "reportObjectId":20837054,"reportObjectSecId":0, "interval":{ "from":'.$from.',"to":'.$to.',"flags":0}}&sid='.$this->sid);
         $isset = isset($exec->json()['error']);
         if(!$isset){
-            $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":1,"config":{"type":"range", "data":{ "from":0, "to":9,"level":2 }}}&sid='.$sid);
+            $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":1,"config":{"type":"range", "data":{ "from":0, "to":9,"level":2 }}}&sid='.$this->sid);
             $data = $rows->json();
             $isset = isset($data['error']);
             $tds = [];
@@ -126,13 +128,25 @@ class RapportController extends Controller
                 $collect = collect($tds);
                 $tds = $collect->groupBy('immat');
                 //dd($tds);
-                return view('/Admin/Rapports/cm-convoi')->with(compact('data','tds','debut','fin'));
+                $bolds = [];
+               $i = 4;
+               foreach($tds as $k=>$v){
+                $bolds[] = $i;
+                $i = $i + count($v) + 1;
+               }
+                return Excel::download(new CmConvoiExport($tds,$bolds), 'cm-convoi'.$from.'.xlsx');
+                //return view('/Admin/Rapports/cm-convoi')->with(compact('data','tds','debut','fin'));
             }else{
                 return response()->json('Une erreur est survenue. Code : '. $exec->json()['error'],486);
             }
         }else{
             if($exec->json()['error']==1){
                 $response = $this->connect();
+                if(isset($response->json()['error'])){
+                    if($response->json()['error']==8){
+                        return redirect('admin/wialon_login');
+                    }
+                }
                 $sid = $response->json()['eid'];
                 Session::updateOrCreate(['active'=>1],['active'=>0]);
                 Session::create(['sid'=>$sid]);
@@ -912,49 +926,58 @@ class RapportController extends Controller
     public function hotelElaisExcel(Request $request){
         $reportResourceId = 23045518;
         $reportObjectId = 23045554;
-        $sid = $this->getSession();
+        $this->getSession();
         $debut = $request->debut;
         $fin = $request->fin;
         $debut = Carbon::parse($debut);
         $from = $debut->timestamp;
         $fin = Carbon::parse($fin);
         $to = $fin->timestamp;
-        $exec = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":'. $reportResourceId .',"reportTemplateId":2, "reportObjectId":'. $reportObjectId .',"reportObjectSecId":0, "interval":{ "from":'.$from.',"to":'.$to.',"flags":0}}&sid='.$sid);
+        $exec = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":'. $reportResourceId .',"reportTemplateId":2, "reportObjectId":'. $reportObjectId .',"reportObjectSecId":0, "interval":{ "from":'.$from.',"to":'.$to.',"flags":0}}&sid='.$this->sid);
         $isset = isset($exec->json()['error']);
         if(!$isset){
-            $isset = isset($data['error']);
+            //$isset = isset($data['error']);
             if(!$isset){
-            $tabs = $exec->json()['reportResult']['tables'];
-            $tables=[];
-            for($i=0;$i<count($tabs);$i++){
-                $lines =$this->getRows($i,0,$tabs[$i]['rows'],$tabs[$i]['level'],$sid);
-                $tables[$i]=[
-                    'index'=>$i,
-                    'level'=>$tabs[$i]['level'],
-                    'label'=>$tabs[$i]['label'],
-                    'headers'=>$tabs[$i]['header'],
-                    'rows'=>$lines,
-                ];
-            }
-            $this->getParcours($tables[0]['rows']);
-            $this->getParkings($tables[1]['rows']);
-            $this->getWeekend($tables[2]['rows']);
-            $this->getViolations($tables[3]['rows']);
-            $this->getEco($tables[4]['rows']);
-            $this->getNuit($tables[5]['rows']);
-            $dbt = Carbon::parse($debut);
-            $dt = date_format($dbt,'d-m-y');
-            $fn = Carbon::parse($fin);
-            $f = date_format($fn,'d-m-y');
-            return (new ElaisExport($this->data))->download('HOTEL ELAIS_RAPPORT DE GROUPE '.$dt.' _ '.$f.'.xlsx');
+                $tabs = $exec->json()['reportResult']['tables'];
+                $tables=[];
+                for($i=0;$i<count($tabs);$i++){
+                    $lines =$this->getRows($i,0,$tabs[$i]['rows'],$tabs[$i]['level'],$this->sid);
+                    $tables[$i]=[
+                        'index'=>$i,
+                        'level'=>$tabs[$i]['level'],
+                        'label'=>$tabs[$i]['label'],
+                        'headers'=>$tabs[$i]['header'],
+                        'rows'=>$lines,
+                    ];
+                }
+                $this->getParcours($tables[0]['rows']);
+                $this->getParkings($tables[1]['rows']);
+                $this->getWeekend($tables[2]['rows']);
+                $this->getViolations($tables[3]['rows']);
+                $this->getEco($tables[4]['rows']);
+                $this->getNuit($tables[5]['rows']);
+                $dbt = Carbon::parse($debut);
+                $dt = date_format($dbt,'d-m-y');
+                $fn = Carbon::parse($fin);
+                $f = date_format($fn,'d-m-y');
+                return (new ElaisExport($this->data))->download('HOTEL ELAIS_RAPPORT DE GROUPE '.$dt.' _ '.$f.'.xlsx');
             //return Excel::download(new ElaisExport($this->data), 'HOTEL ELAIS_RAPPORT DE GROUPE '.$dt.' - '.$f.'.xlsx');
-        }
+            }
             else{
                 return response()->json('Une erreur est survenue. Code : '. $exec->json()['error'],486);
             }
         }else{
+            //dd($exec->json());
             if($exec->json()['error']==1){
                 $response = $this->connect();
+                //dd($response->body());
+                $error = isset($response->json()['error']);
+                if($error){
+                    if($response->json()['error']==8){
+                        return redirect('admin/wialon_login');
+                    }
+                }
+                //dd($response->json());
                 $sid = $response->json()['eid'];
                 Session::updateOrCreate(['active'=>1],['active'=>0]);
                 Session::create(['sid'=>$sid]);
