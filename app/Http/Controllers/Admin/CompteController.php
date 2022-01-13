@@ -58,6 +58,22 @@ class CompteController extends Controller
     public function store(Request $request)
     {
         //
+        $ud = [
+            'first_name'=>$request->fn,
+            'last_name'=>$request->ln,
+            'phone'=>$request->phone,
+            'email'=>$request->email,
+            'password'=> bcrypt($request->password),
+            'role_id'=>1,
+        ];
+
+        //$ud['fournisseur_id'] = auth()->user()->fournisseur_id;
+        $ud['token'] = sha1(auth()->user()->id . date('Yhmids'));
+       // dd($ud);
+        $user = User::create($ud);
+        $request->session()->flash('success','Ok');
+
+        return back();
     }
 
     /**
