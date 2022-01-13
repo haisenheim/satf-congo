@@ -38,7 +38,7 @@
                               <td>{{ $user->name }}</td>
                               <td>{{ $user->phone }}</td>
                               <td>{{ $user->email }}</td>
-                              
+
                               <td>{{ $user->role?$user->role->name:'-' }}</td>
                               <td>
                                   @if ($user->active)
@@ -63,7 +63,7 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form method="POST" action="/marchand/comptes">
+        <form method="POST" action="/admin/comptes">
         <div class="modal-body">
             @csrf
           <fieldset>
