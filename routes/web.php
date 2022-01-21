@@ -114,7 +114,9 @@ Route::prefix('admin')
         Route::resource('/unites', 'UniteController');
         Route::post('/unite/data','UniteController@loadData');
         Route::get('/unite/data/','UniteController@getData');
-        Route::resource('/clients', 'ClientController');
+        //Route::resource('/clients', 'ClientController');
+        Route::post('unit/compte/add','UnitController@addUserToGroup');
+        Route::get('clients','UnitController@getGroups');
         Route::post('/client/add/unit','ClientController@addUnite');
         Route::get('/categories', 'UniteController@getCategories');
         Route::get('/rapports', 'RapportController@index');
@@ -139,57 +141,40 @@ Route::prefix('admin')
         Route::get('/report/excel/hotel-elais-nuit','RapportController@hotelElaisNuitExcel');
     });
 
-
-
-Route::prefix('marchand')
-    ->namespace('Marchand')
-    ->middleware(['auth','marchand'])
-    ->name('marchand.')
+    Route::prefix('client')
+    ->namespace('Client')
+    ->middleware(['auth','client'])
+    ->name('client.')
     ->group(function(){
-        Route::get('/dashboard','DashboardController');
-        Route::get('/articles', 'ArticleController@index');
-        Route::get('/articles/list', 'ArticleController@getAll');
-        Route::get('/categories', 'ArticleController@getCategories');
-        Route::get('/category/{id}', 'ArticleController@getCategory');
-        Route::get('/articles/categories', 'ArticleController@showCategories');
-        Route::get('/promos', 'ArticleController@getPromotions');
-        Route::get('/promo/enable/{token}', 'ArticleController@enablePromo');
-        Route::get('/promo/disable/{token}', 'ArticleController@disablePromo');
-        Route::post('/promo/save', 'ArticleController@savePromo');
-        Route::get('/promo/add/{id}', 'ArticleController@storePromotion');
+        Route::get('/dashboard','DashboardController@index');
+        Route::get('/wialon_login', 'DashboardController@wialon');
+        Route::get('/save-token', 'DashboardController@saveToken');
+        Route::resource('/unites', 'UniteController');
+        Route::post('/unite/data','UniteController@loadData');
+        Route::get('/unite/data/','UniteController@getData');
+        //Route::resource('/clients', 'ClientController');
 
-
-        Route::get('/commandes', 'CommandeController@index');
-        Route::get('/commandes/{token}', 'CommandeController@show');
-
-        Route::get('/clients', 'ClientController@index');
-        Route::get('/fidelite', 'FideliteController@index');
-        Route::get('/ventes', 'VenteController@index');
-        Route::get('/litiges', 'LitigeController@index');
         Route::get('/rapports', 'RapportController@index');
         Route::get('/compte', 'CompteController@index');
-        Route::get('/compte/enable/{token}', 'CompteController@enable');
-        Route::get('/compte/disable/{token}', 'CompteController@disable');
-        Route::post('/comptes', 'CompteController@store');
-        Route::get('/rayon/{token}', 'ArticleController@getRayon');
-        Route::get('/sous-rayon/{token}', 'ArticleController@getSousRayon');
 
-        Route::post('/category', 'ArticleController@saveCategory');
-        Route::post('/category/update', 'ArticleController@updateCategory');
-        Route::post('/update/article', 'ArticleController@updateArticle');
+        Route::post('report/cm-convoi','RapportController@cmConvoi');
+        Route::post('report/hotel-elais','RapportController@hotelElaisExcel');
+        Route::get('/report/pdf/cm-convoi','RapportController@cmConvoiPdf');
+        Route::get('/report/pdf/hotel-elai','RapportController@hotelElaisPdf');
+        Route::get('/report/excel/cm-convoi','RapportController@cmConvoiExcel');
+        Route::get('/report/excel/hotel-elais','RapportController@hotelElaisExcel');
 
-        Route::get('/categories/grid', 'ArticleController@showGridCategories');
-        Route::get('/article/{sku}','ArticleController@show');
-        Route::get('/article/publish/{id}/{val}','ArticleController@publish');
-
-        Route::post('/sous-rayon', 'ArticleController@saveSousRayon');
-        Route::post('/article/save', 'ArticleController@save');
-
-        Route::post('/category/import', 'ArticleController@importIntoCategory');
-
-        Route::post('/import-into-rayon', 'ArticleController@importIntoRayon');
-        Route::post('/import-into-sous-rayon', 'ArticleController@importIntoSousRayon');
+        Route::get('/report/excel/hotel-elais-parcours','RapportController@hotelElaisParcoursExcel');
+        Route::get('/report/excel/hotel-elais-parkings','RapportController@hotelElaisParkingsExcel');
+        Route::get('/report/excel/hotel-elais-week-end','RapportController@hotelElaisWeekendExcel');
+        Route::get('/report/excel/hotel-elais-violations','RapportController@hotelElaisViolationsExcel');
+        Route::get('/report/excel/hotel-elais-eco','RapportController@hotelElaisEcoExcel');
+        Route::get('/report/excel/hotel-elais-nuit','RapportController@hotelElaisNuitExcel');
     });
+
+
+
+
 
 
 

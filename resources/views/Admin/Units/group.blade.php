@@ -19,7 +19,7 @@
 
 @section('content')
   <div class="row">
-        <div class="col-md-4">
+        <div class="col-md-5">
 
 
             <div class="card">
@@ -31,10 +31,45 @@
                     <h6>{{ number_format( count($group['u']),0,',','.' )}} UNITE(S)</h6>
                 </div>
             </div>
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">COMPTES UTILISATEURS</h4>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped table-sm">
+                            <thead>
+                                <tr>
+                                    <th>NOM</th>
+                                    <th>EMAIL</th>
+                                    <th><button data-target="#addCompte" data-toggle="modal" class="btn btn-xs btn-info"><i class="fa fa-plus-circle" title="Ajouter un compte"></i></button></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($users as $user)
+                                    <tr>
+                                        <td>{{ $user->name }}</td>
+                                        <td>{{ $user->email }}</td>
+
+
+                                        <td>
+                                            @if ($user->active)
+                                            <a class="btn btn-xs btn-danger" href="/admin/compte/disable/{{$user->id}}"><i class="fa fa-lock"></i></a>
+                                            @else
+                                            <a class="btn btn-xs btn-success" href="/admin/compte/enable/{{$user->id}}"><i class="fa fa-unlock"></i></a>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
 
 
-        <div class="col-md-8 col-sm-6">
+        <div class="col-md-7 col-sm-12">
             <div class="row">
                 @foreach ($units as  $unit)
                     <?php $item = $unit['item']; ?>
@@ -49,6 +84,60 @@
                 @endforeach
             </div>
 
+  </div>
+
+  <div class="modal fade" id="addCompte">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">NOUVEAU COMPTE</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form method="POST" action="/admin/unit/compte/add">
+        <div class="modal-body">
+            @csrf
+          <fieldset>
+              <legend>Infos du compte</legend>
+              <div class="row">
+                  <input type="hidden" name="client_id" value="{{$group['id']}}">
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        <input type="text" name="fn" required=true placeholder="Prenom" class="form-control">
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        <input type="text" name="ln" required=true placeholder="Nom" class="form-control">
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12">
+                    <div class="form-group">
+                        <input type="text" name="phone" placeholder="Telephone" class="form-control">
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12">
+                    <div class="form-group">
+                        <input type="text" name="email" placeholder="Email" required=true class="form-control">
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12">
+                    <div class="form-group">
+                        <input type="text" name="password" required placeholder="Mot de passe" class="form-control">
+                    </div>
+                </div>
+              </div>
+          </fieldset>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+        </form>
+      </div>
+      <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
   </div>
 
 

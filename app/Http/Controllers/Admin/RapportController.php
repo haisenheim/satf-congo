@@ -83,7 +83,8 @@ class RapportController extends Controller
         //dd($this->sid);
       }
 
-    public function index()
+
+      public function index()
     {
         //
         return view('/Admin/Rapports/index');

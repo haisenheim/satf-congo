@@ -66,7 +66,7 @@
                     url += "?client_id=" + "App";	// your application name
                     url += "&access_type=" + 0x100;	// access level, 0x100 = "Online tracking only"
                     url += "&activation_time=" + 0;	// activation time, 0 = immediately; you can pass any UNIX time value
-                    url += "&duration=" + 604800;	// duration, 604800 = one week in seconds
+                    url += "&duration=" + 0;	// duration, 604800 = one week in seconds
                     url += "&flags=" + 0x1;			// options, 0x1 = add username in response
 
                     url += "&redirect_uri=" + dns + "/post_token.html"; // if login succeed - redirect to this page

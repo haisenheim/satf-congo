@@ -38,8 +38,7 @@ class CompteController extends Controller
 
     public function store(Request $request)
     {
-        //
-        //dd($request->all());
+    
         $ud = [
             'first_name'=>$request->fn,
             'last_name'=>$request->ln,

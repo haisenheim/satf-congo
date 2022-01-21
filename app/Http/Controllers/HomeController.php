@@ -35,7 +35,7 @@ class HomeController extends Controller
             }
 
             if(Auth::user()->role_id==2){
-                return redirect('marchand/dashboard');
+                return redirect('client/dashboard');
             }
             else{
                 return view('home');
