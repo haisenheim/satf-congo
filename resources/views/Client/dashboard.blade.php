@@ -28,4 +28,14 @@
             @endforeach
         </div>
   </div>
+
+
+@endsection
+
+@section('scripts')
+<script>
+    window.setTimeout(()=>{
+    console.log('1 second passed!');
+    }, 1000);
+</script>
 @endsection
