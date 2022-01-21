@@ -39,7 +39,7 @@ class UnitController extends Controller
 
   public function getGroups(){
 
-    $id = Auth()->user()->client_id;
+    //$id = Auth()->user()->client_id;
         $service = new WialonService();
         $session_data = $service->getSession();
         //$sid = WialonService::getCurrentSession();
@@ -49,6 +49,7 @@ class UnitController extends Controller
             return redirect('/admin/wialon_login');
         }
     $sid = $session_data['session'];
+    
 
     //$sid = WialonService::getCurrentSession();
     $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_items&params={"spec":{"itemsType":"avl_unit_group","propName":"sys_name","propValueMask":"*","sortType":"sys_name"},"force":1,"flags":25,"from":0,"to":0}&sid='.$sid);

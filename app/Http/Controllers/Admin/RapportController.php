@@ -11,6 +11,7 @@ use App\Exports\ElaisParcoursExport;
 use App\Exports\ElaisParkingsExport;
 use App\Exports\ElaisViolationsExport;
 use App\Exports\ElaisWeekendExport;
+use App\Helpers\WialonService;
 use App\Http\Controllers\Controller;
 use App\Models\Parametre;
 use App\Models\Session;
@@ -93,7 +94,16 @@ class RapportController extends Controller
 
 
     public function cmConvoi(Request $request){
-        $this->getSession();
+
+        $service = new WialonService();
+        $session_data = $service->getSession();
+        if(isset($session_data['error'])){
+            //dd($session_data);
+            return redirect('/admin/wialon_login');
+        }else{
+            $sid = $session_data['session'];
+            $this->sid = $sid;
+        }
         $debut = $request->debut;
         $fin = $request->fin;
         $debut = Carbon::parse($debut);
@@ -854,7 +864,16 @@ class RapportController extends Controller
     }
 
     public function cmConvoiExcel(Request $request){
-        $sid = $this->getSession();
+       // $sid = $this->getSession();
+       $service = new WialonService();
+        $session_data = $service->getSession();
+        if(isset($session_data['error'])){
+            //dd($session_data);
+            return redirect('/admin/wialon_login');
+        }else{
+            $sid = $session_data['session'];
+            $this->sid = $sid;
+        }
         $debut = $request->debut;
         $fin = $request->fin;
         $debut = Carbon::parse($debut);
@@ -925,6 +944,15 @@ class RapportController extends Controller
     }
 
     public function hotelElaisExcel(Request $request){
+        $service = new WialonService();
+        $session_data = $service->getSession();
+        if(isset($session_data['error'])){
+            //dd($session_data);
+            return redirect('/admin/wialon_login');
+        }else{
+            $sid = $session_data['session'];
+            $this->sid = $sid;
+        }
         $reportResourceId = 23045518;
         $reportObjectId = 23045554;
         $this->getSession();
