@@ -147,6 +147,7 @@ Route::prefix('admin')
     ->name('client.')
     ->group(function(){
         Route::get('/dashboard','DashboardController@index');
+        Route::get('/item/{id}','DashboardController@getItem');
         Route::get('/wialon_login', 'DashboardController@wialon');
         Route::get('/save-token', 'DashboardController@saveToken');
         Route::resource('/unites', 'UniteController');

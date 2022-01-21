@@ -14,13 +14,16 @@
         <div class="row">
             @foreach ($units as  $unit)
                     <?php $item = $unit['item']; ?>
+                    <input type="hidden" class="unit_id" value="{{$item['id']}}">
                     <div class="col-md-3">
+                        <a href="/client/item/{{ $item['id'] }}">
                         <div class="card">
                             <div class="card-body">
                                 <img height="45" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
                                 <h6>{{ $item['nm'] }}</h6>
                             </div>
                         </div>
+                        </a>
                     </div>
             @endforeach
         </div>

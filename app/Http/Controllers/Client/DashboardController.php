@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Client;
 
 use App\Helpers\WialonService;
 use App\Http\Controllers\Controller;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
@@ -43,6 +44,27 @@ class DashboardController extends Controller
         }
         //return view('Admin/Units/group')->with(compact('group','units','users'));
 	}
+
+    public function getItem($id){
+        //$id = Auth()->user()->client_id;
+        $service = new WialonService();
+        $session_data = $service->getSession();
+        if(isset($session_data['error'])){
+            return redirect('/client/wialon_login');
+        }
+        $sid = $session_data['session'];
+        //$url = 'https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_item&params={"id":'. $id .',"flags":1025}&sid='.$sid;
+        $post = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_item&params={"id":'. $id .',"flags":1025}&sid='.$sid);
+        //dd($url);
+        $temps = Carbon::now();
+        $debut = $temps->subMinutes(10)->timestamp;
+        $fin = $temps->timestamp;
+        //dd($temps->subMinutes(5));
+       $msg_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=messages/load_interval&params={"itemId":'. $id .',"timeFrom":'. $debut .',"timeTo":'. $fin .',"flags":1,"flagsMask":65281,"loadCount":3}&sid='.$sid;
+       $msgs = Http::post($msg_url);
+       $data = ['item'=>$post->json(),'messages'=>$msgs->json()];
+       return response()->json($data);
+    }
 
     public function wialon(){
         return view('Client.wialon');
