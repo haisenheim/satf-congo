@@ -62,7 +62,7 @@ class DashboardController extends Controller
         //dd($temps->subMinutes(5));
         $clean_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=messages/unload&params={}';
         $clean = Http::post($clean_url);
-        $msg_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=messages/load_interval&params={"itemId":'. $id .',"timeFrom":1642723256,"timeTo":1642806056,"flags":2,"flagsMask":65282,"loadCount":3}&sid='.$sid;
+        $msg_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=messages/load_interval&params={"itemId":'. $id .',"timeFrom":1642723256,"timeTo":1642806056,"flags":2,"flagsMask":65281,"loadCount":3}&sid='.$sid;
        $msgs = Http::post($msg_url);
        $data = ['item'=>$post->json(),'messages'=>$msgs->json()];
        return response()->json($data);
