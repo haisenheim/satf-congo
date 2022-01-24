@@ -13,7 +13,7 @@ class DashboardController extends Controller
 
 	public function index()
 	{
-
+      /*
         $id = Auth()->user()->client_id;
         $service = new WialonService();
         $session_data = $service->getSession();
@@ -42,7 +42,8 @@ class DashboardController extends Controller
         else{
             return 'Une Erreur est survenue lors de l\'execution de la requete !!!';
         }
-        //return view('Admin/Units/group')->with(compact('group','units','users'));
+        */
+        return view('Client/dashboard');
 	}
 
     public function getItem($id){
@@ -62,9 +63,11 @@ class DashboardController extends Controller
         //dd($temps->subMinutes(5));
         $clean_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=messages/unload&params={}';
         $clean = Http::post($clean_url);
-        $msg_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=messages/load_interval&params={"itemId":'. $id .',"timeFrom":1642723256,"timeTo":1642806056,"flags":1,"flagsMask":65282,"loadCount":3}&sid='.$sid;
+        $msg_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=messages/load_interval&params={"itemId":'. $id .',"timeFrom":1642723256,"timeTo":1642806056,"flags":1,"flagsMask":65281,"loadCount":3}&sid='.$sid;
        $msgs = Http::post($msg_url);
-       $data = ['item'=>$post->json(),'messages'=>$msgs->json()];
+       $last_msg_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=unit/calc_last_message&params={"unitId":'. $id .',"flags":1}&sid='.$sid;
+       $last_msg = Http::post($last_msg_url);
+       $data = ['item'=>$post->json(),'messages'=>$msgs->json(),'last_msg'=>$last_msg->json()];
        return response()->json($data);
     }
 

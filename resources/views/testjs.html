@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>Page de test JS</title>
+    </head>
+    <body>
+        <h1>PAGE DE TEST JS</h1>
+        <script src="../../public/plugins/jquery/jquery.min.js"></script>
+        <script>
+
+            $( document ).ready(function() {
+                console.log( "ready!" );
+                setTimeout(()=>{console.log('Doc is ready!')},1000);
+            });
+
+            window.setTimeout(()=>{
+            console.log('1 second passed!');}, 1000);
+        </script>
+    </body>
+
+</html>
