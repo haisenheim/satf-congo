@@ -86,12 +86,12 @@
             //data:{id:_id,_token:$("input[name='_token']").val()},
             success: function(data){
                  var elt = Object.entries(data);
-                 console.log(elt);
-                /* for(var i in elt){
-                     result.push(elt[i]);
-                     console.log(i + " : " );
+                 //console.log(elt);
+                for(var i in elt){
+                     //result.push(elt[i]);
+                    // console.log(i + " : " );
                      console.log(elt[i]);
-                 }*/
+                 }
 
             },
             error: function(){
