@@ -61,7 +61,7 @@
             ()=>{
 
         $('.item').each(function(){
-            var this = $(this);
+           // var this = $(this);
             var id = $(this).data('id');
             var result = Object.entries(getData(id));
             console.log(result);
