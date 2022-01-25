@@ -64,11 +64,11 @@
             var item = $(this);
             var id = $(this).data('id');
             var result = getData(id);
-            console.log(result);
-            for(var elt in result){
+            //console.log(result);
+            /*for(var elt in result){
                 item.find('.p-'+elt).text(result[elt]);
                 console.log(elt +" : "+result[elt]);
-            }
+            }*/
 
 
         });
@@ -86,8 +86,10 @@
             //data:{id:_id,_token:$("input[name='_token']").val()},
             success: function(data){
                  var elt = Object.entries(data);
+                 console.log(elt);
                  for(var i in elt){
                      result.push(elt[i]);
+                     console.log(i + " : " + elt[i]);
                  }
 
             },
