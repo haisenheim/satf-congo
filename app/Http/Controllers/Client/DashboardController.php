@@ -84,7 +84,7 @@ class DashboardController extends Controller
         $sid = $session_data['session'];
         $last_msg_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=unit/calc_last_message&params={"unitId":'. $id .',"flags":1}&sid='.$sid;
         $last_msg = Http::post($last_msg_url);
-        return response()->json($last_msg);
+        return response()->json($last_msg->json());
     }
 
 }
