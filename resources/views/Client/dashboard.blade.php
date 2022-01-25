@@ -78,7 +78,7 @@
 
     function getData(_id){
 
-        var result = [];
+        var result;
         $.ajax({
             url:'/client/item/get_last_params/'+_id,
             dataType:'json',
