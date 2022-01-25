@@ -64,7 +64,7 @@
             var item = $(this);
             var id = $(this).data('id');
             var result = getData(id);
-            //console.log(result);
+            console.log(result);
             /*for(var elt in result){
                 item.find('.p-'+elt).text(result[elt]);
                 console.log(elt +" : "+result[elt]);
@@ -88,9 +88,9 @@
                  var elt = Object.entries(data);
                  //console.log(elt);
                 for(var i in elt){
-                     //result.push(elt[i]);
+                     result.push(elt[i]);
                     // console.log(i + " : " );
-                     console.log(elt[i]);
+                     //console.log(elt[i]);
                  }
 
             },
