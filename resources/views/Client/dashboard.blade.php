@@ -68,29 +68,29 @@
 
         });
                 },
-        120000);
+        300000);
     });
 
     function getData(_id){
-        /* var ids = [];
-        $('.item').each(function(){
-            ids.push($(this).data('id'));
-        }); */
-        var result ;
+
+        var result = {};
         $.ajax({
             url:'/client/item/get_last_params/'+_id,
             dataType:'json',
             type:'get',
             //data:{id:_id,_token:$("input[name='_token']").val()},
             success: function(data){
-                //console.log(data);
+                console.log(data);
                 result = data;
+                console.log("Result :")
+                console.log(result)
             },
             error: function(){
                 console.log('something went wrong !!!');
             }
         });
-
+        console.log("result after ajax : ")
+        console.log(result);
         return result;
     }
 
