@@ -63,8 +63,9 @@
         $('.item').each(function(){
            // var this = $(this);
             var id = $(this).data('id');
-            var result = Object.entries(getData(id));
+            var result = getData(id);
             console.log(result);
+
         });
                 },
         120000);
