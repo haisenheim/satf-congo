@@ -73,17 +73,15 @@
 
     function getData(_id){
 
-        var result = {};
+        var result = [];
         $.ajax({
             url:'/client/item/get_last_params/'+_id,
             dataType:'json',
             type:'get',
             //data:{id:_id,_token:$("input[name='_token']").val()},
             success: function(data){
-                console.log(data);
-                result = data;
-                console.log("Result :")
-                console.log(result)
+                var elt = Object.entries(data);
+                result.push(elt);
             },
             error: function(){
                 console.log('something went wrong !!!');
