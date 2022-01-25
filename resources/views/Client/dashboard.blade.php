@@ -62,8 +62,25 @@
 
         $('.item').each(function(){
             var item = $(this);
-            var id = $(this).data('id');
-            var result = getData(id);
+            var _id = $(this).data('id');
+
+        $.ajax({
+            url:'/client/item/get_last_params/'+_id,
+            dataType:'json',
+            type:'get',
+            success: function(data){
+                 var elt = Object.entries(data);
+                for(var i in elt){
+                     //result.push(elt[i]);
+                    // console.log(i + " : " );
+                    console.log(elt[i]);
+                 }
+
+            },
+            error: function(){
+                console.log('something went wrong !!!');
+            }
+        });
             console.log(result);
             /*for(var elt in result){
                 item.find('.p-'+elt).text(result[elt]);
