@@ -85,8 +85,8 @@
             type:'get',
             //data:{id:_id,_token:$("input[name='_token']").val()},
             success: function(data){
-                var elt = Object.entries(data);
-                result.push(elt);
+                //var elt = Object.entries(data);
+                result = data;
             },
             error: function(){
                 console.log('something went wrong !!!');
