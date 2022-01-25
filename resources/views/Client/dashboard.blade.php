@@ -39,6 +39,16 @@
         @csrf
   </div>
 
+  <style>
+      .param{
+          font-size: 11px;
+          color:#555;
+      }
+      .param span{
+          font-size: 13px;
+          color: #143b02;
+      }
+  </style>
 
 @endsection
 
@@ -51,8 +61,10 @@
             ()=>{
 
         $('.item').each(function(){
+            var this = $(this);
             var id = $(this).data('id');
-            getData(id);
+            var result = Object.entries(getData(id));
+            console.log(result);
         });
                 },
         120000);
@@ -70,7 +82,7 @@
             type:'get',
             //data:{id:_id,_token:$("input[name='_token']").val()},
             success: function(data){
-                console.log(data);
+                //console.log(data);
                 return data;
             },
             error: function(){
