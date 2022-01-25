@@ -89,7 +89,8 @@
                  console.log(elt);
                  for(var i in elt){
                      result.push(elt[i]);
-                     console.log(i + " : " + elt[i]);
+                     console.log(i + " : " );
+                     console.log(elt[i]);
                  }
 
             },
