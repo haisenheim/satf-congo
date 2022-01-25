@@ -81,7 +81,7 @@
                 console.log('something went wrong !!!');
             }
         });
-            console.log(result);
+            
             /*for(var elt in result){
                 item.find('.p-'+elt).text(result[elt]);
                 console.log(elt +" : "+result[elt]);
