@@ -87,11 +87,11 @@
             success: function(data){
                  var elt = Object.entries(data);
                  console.log(elt);
-                 for(var i in elt){
+                /* for(var i in elt){
                      result.push(elt[i]);
                      console.log(i + " : " );
                      console.log(elt[i]);
-                 }
+                 }*/
 
             },
             error: function(){
