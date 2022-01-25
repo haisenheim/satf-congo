@@ -73,7 +73,8 @@
                 for(var i in elt){
                      //result.push(elt[i]);
                     // console.log(i + " : " );
-                    console.log(elt[i]);
+                    console.log(i);
+                    //item.find('.p-'+elt[i][0]).text(elt);
                  }
 
             },
@@ -81,7 +82,7 @@
                 console.log('something went wrong !!!');
             }
         });
-            
+
             /*for(var elt in result){
                 item.find('.p-'+elt).text(result[elt]);
                 console.log(elt +" : "+result[elt]);
