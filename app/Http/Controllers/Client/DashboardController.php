@@ -75,4 +75,16 @@ class DashboardController extends Controller
         return view('Client.wialon');
     }
 
+    public function getLastParams($id){
+        $service = new WialonService();
+        $session_data = $service->getSession();
+        if(isset($session_data['error'])){
+            return response()->json($session_data,500);
+        }
+        $sid = $session_data['session'];
+        $last_msg_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=unit/calc_last_message&params={"unitId":'. $id .',"flags":1}&sid='.$sid;
+        $last_msg = Http::post($last_msg_url);
+        return response()->json($last_msg);
+    }
+
 }

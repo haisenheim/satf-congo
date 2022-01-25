@@ -18,15 +18,25 @@
                     <div class="col-md-3">
                         <a href="/client/item/{{ $item['id'] }}">
                         <div class="card">
-                            <div class="card-body">
+                            <div data-id="{{$item['id']}}" class="card-body item">
                                 <img height="45" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
                                 <h6>{{ $item['nm'] }}</h6>
+                                <p class="param">IGNITION ON/OFF: <span class="p-1"></span></p>
+                                <p class="param">NIVEAU DE CARBURANT : <span class="p-2"></span></p>
+                                <p class="param">TENSION D'ALIMENTATION : <span class="p-3"></span></p>
+                                <p class="param">TENSION D'ALIMENTATION BAT. Int. : <span class="p-4"></span></p>
+                                <p class="param">GE ALLUME/ETEINT : <span class="p-5"></span></p>
+                                <p class="param">SIGNAL GSM : <span class="p-6"></span></p>
+                                <p class="param">TEMPERATURE : <span class="p-7"></span></p>
+                                <p class="param">NIVEAU DE BATTERIE SONDE B2T : <span class="p-8"></span></p>
+
                             </div>
                         </div>
                         </a>
                     </div>
             @endforeach
         </div>
+        @csrf
   </div>
 
 
@@ -37,8 +47,37 @@
 
     $( document ).ready(function() {
 
-        setInterval(()=>{console.log('every second!')},1000);
+        setInterval(
+            ()=>{
+
+        $('.item').each(function(){
+            var id = $(this).data('id');
+            getData(id);
+        });
+                },
+        120000);
     });
+
+    function getData(_id){
+        /* var ids = [];
+        $('.item').each(function(){
+            ids.push($(this).data('id'));
+        }); */
+
+        $.ajax({
+            url:'/client/item/get_last_params/'+_id,
+            dataType:'json',
+            type:'get',
+            //data:{id:_id,_token:$("input[name='_token']").val()},
+            success: function(data){
+                console.log(data);
+                return data;
+            },
+            error: function(){
+                console.log('something went wrong !!!');
+            }
+        });
+    }
 
 </script>
 @endsection

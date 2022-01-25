@@ -153,6 +153,7 @@ Route::prefix('admin')
         Route::resource('/unites', 'UniteController');
         Route::post('/unite/data','UniteController@loadData');
         Route::get('/unite/data/','UniteController@getData');
+        Route::get('/item/get_last_params/{id}','DashboardController@getLastParams');
         //Route::resource('/clients', 'ClientController');
 
         Route::get('/rapports', 'RapportController@index');
