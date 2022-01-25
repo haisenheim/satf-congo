@@ -76,7 +76,7 @@
         $('.item').each(function(){
             ids.push($(this).data('id'));
         }); */
-
+        var result ;
         $.ajax({
             url:'/client/item/get_last_params/'+_id,
             dataType:'json',
@@ -84,12 +84,14 @@
             //data:{id:_id,_token:$("input[name='_token']").val()},
             success: function(data){
                 //console.log(data);
-                return data;
+                result = data;
             },
             error: function(){
                 console.log('something went wrong !!!');
             }
         });
+
+        return result;
     }
 
 </script>
