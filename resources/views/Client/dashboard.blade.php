@@ -61,10 +61,14 @@
             ()=>{
 
         $('.item').each(function(){
-           // var this = $(this);
+            var item = $(this);
             var id = $(this).data('id');
             var result = getData(id);
-            console.log(result);
+            //console.log(result);
+            for(var elt in result){
+                item.find('.p-'+elt).text(result[elt]);
+            }
+            
 
         });
                 },
@@ -87,8 +91,8 @@
                 console.log('something went wrong !!!');
             }
         });
-        console.log("result after ajax : ")
-        console.log(result);
+        //console.log("result after ajax : ")
+        //console.log(result);
         return result;
     }
 
