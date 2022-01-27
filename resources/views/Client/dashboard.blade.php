@@ -30,16 +30,17 @@
                                     <div class="col-lg-6 col-md-6 col-sm-12">
                                         <div style="height:85px; width:85px;" class="card">
                                             <div class="card-body text-center percent-block">
-                                                <span style="font-weight: bold; font-size:18px; color:#FFFFFF" class="percent">-</span>
+                                                <span style="font-weight: bold; font-size:22px; color:#FFFFFF" class="percent">-</span>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12">
                                         <p style="display: none" class="param">IGNITION ON/OFF: <span class="p-1"></span></p>
+                                        <p class="param">GE A/E : <span class="p-5"></span></p>
                                         <p class="param">NIV. DE CARBURANT : <span class="p-2"></span></p>
                                         <p class="param">TENS. ALIM. : <span class="p-3"></span></p>
                                         <p style="display: none" class="param">TENS. ALIMENTATION BAT. Int. : <span class="p-4"></span></p>
-                                        <p class="param">GE A/E : <span class="p-5"></span></p>
+
                                         <p style="display: none" class="param">SIGNAL GSM : <span class="p-6"></span></p>
                                         <p style="display: none" class="param">TEMPERATURE : <span class="p-7"></span></p>
                                         <p style="display: none" class="param">NIVEAU DE BATTERIE SONDE B2T : <span class="p-8"></span></p>
