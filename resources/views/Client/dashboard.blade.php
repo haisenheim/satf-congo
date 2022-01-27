@@ -28,7 +28,7 @@
                                         <img height="45" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12">
-                                        <div style="height:75px; width:75px;" class="card">
+                                        <div style="height:100px; width:100px;" class="card">
                                             <div class="card-body text-center percent-block">
                                                 <span style="font-weight: bold; font-size:18px; color:#FFFFFF" class="percent">-</span>
                                             </div>
@@ -132,15 +132,15 @@
         //console.log("porcentage : "+r);
         var ret = {};
         if(r>= 0 && r<50){
-            ret = {'b':'#ff4444','f':'#cc0000','r':r.toFixed(2)+' %'}
+            ret = {'b':'#ff4444','f':'#cc0000','r':r.toFixed(0)+' %'}
             //console.log('rouge');
         }
         if(r>= 50 && r<75){
-            ret = {'b':'#ffbb33','f':'#ff8800','r':r.toFixed(2)+' %'}
+            ret = {'b':'#ffbb33','f':'#ff8800','r':r.toFixed(0)+' %'}
            // console.log('jaune');
         }
         if(r>= 75 && r<=100){
-            ret = {'b':'#00c851','f':'#007e33','r':r.toFixed(2)+' %'}
+            ret = {'b':'#00c851','f':'#007e33','r':r.toFixed(0)+' %'}
             //console.log('vert');
         }
         return ret;
