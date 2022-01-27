@@ -28,7 +28,7 @@
                                         <img height="45" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12">
-                                        <div style="height:100px; width:100px;" class="card">
+                                        <div style="height:85px; width:85px;" class="card">
                                             <div class="card-body text-center percent-block">
                                                 <span style="font-weight: bold; font-size:18px; color:#FFFFFF" class="percent">-</span>
                                             </div>
