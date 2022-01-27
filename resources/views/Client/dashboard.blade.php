@@ -131,15 +131,15 @@
         //console.log("valeur : "+vol);
         //console.log("porcentage : "+r);
         var ret = {};
-        if(r>= 0 && r<50){
+        if(r>= 0 && r<25){
             ret = {'b':'#ff4444','f':'#cc0000','r':r.toFixed(0)+' %'}
             //console.log('rouge');
         }
-        if(r>= 50 && r<75){
+        if(r>= 25 && r<50){
             ret = {'b':'#ffbb33','f':'#ff8800','r':r.toFixed(0)+' %'}
            // console.log('jaune');
         }
-        if(r>= 75 && r<=100){
+        if(r>= 50 && r<=100){
             ret = {'b':'#00c851','f':'#007e33','r':r.toFixed(0)+' %'}
             //console.log('vert');
         }
