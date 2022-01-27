@@ -119,7 +119,7 @@
 
         });
                 },
-        120000);
+        30000);
     });
 
     function getColors(max, value){
