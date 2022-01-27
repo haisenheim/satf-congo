@@ -2,8 +2,20 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 @include('includes.head')
+<?php
+    $active = \Illuminate\Support\Facades\Session::get('active');
+    use Carbon\Carbon;
+    $locale = app()->getLocale();
 
-<body class="hold-transition sidebar-mini layout-fixed">
+    Carbon::setlocale($locale);
+    $date = Carbon::now();
+    $translatedDate = $date->translatedFormat('D, j M Y, H:i:s');
+    //echo($translatedDate);
+    $frn = \Illuminate\Support\Facades\Session::get('client');
+
+?>
+
+<body class="hold-transition sidebar-mini sidebar-collapse layout-fixed">
 <div class="wrapper">
 
 
@@ -15,24 +27,16 @@
       <li class="nav-item">
         <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
       </li>
+      <li class="nav-item">
+            <a href="#" class="nav-link">{{ $frn }}</a>
+      </li>
     </ul>
 
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto">
       <li class="nav-item">
         <p>
-            <?php
-                $active = \Illuminate\Support\Facades\Session::get('active');
-                use Carbon\Carbon;
-                $locale = app()->getLocale();
-
-                Carbon::setlocale($locale);
-                $date = Carbon::now();
-                $translatedDate = $date->translatedFormat('D, j M Y, H:i:s');
-                echo($translatedDate);
-
-                 ?>
-
+            {{$translatedDate}}
         </p>
       </li>
     </ul>
@@ -43,10 +47,10 @@
   <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
 
-      <h3 style="text-align:center; font-weight:600" class="brand-text brand-link">clientISTRATION</h3>
-      <p style="text-align:center;">
-        <a style="color:#fff; font-size:1.4rem;" href="/logout">Se déconnecter</a>
-      </p>
+      <h4 style="text-align:center; font-weight:600" class="brand-text brand-link">{{$frn}}</h4>
+      <div style="text-align:left; padding: 0.5rem 1rem;">
+        <a style="color:rgb(248, 51, 2); font-size:1.4rem;" title="Se deconnecter" href="/logout"><i class="fa fa-arrow-left"></i></a>
+      </div>
 
       <!-- Sidebar Menu -->
       <nav class="mt-2">

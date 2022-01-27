@@ -13,23 +13,42 @@
   <div class="container-fluid">
         <div class="row">
             @foreach ($units as  $unit)
-                    <?php $item = $unit['item']; $tab = explode('-',$item['nm']); $str = isset($tab[1])?trim($tab[1]):0; $capa = explode(" ",$str); $cp = isset($capa[0])?trim($capa[0]):0;  ?>
+                    <?php $item = $unit['item']; $tab = explode('-',$item['nm']); $str = trim(end($tab)); $capa = explode(" ",$str); $cp = isset($capa[0])?trim($capa[0]):0;  ?>
 
                     <input type="hidden" class="unit_id" value="{{$item['id']}}">
                     <div class="col-md-3">
                         <a href="/client/item/{{ $item['id'] }}">
                         <div class="card">
-                            <div data-id="{{$item['id']}}" data-volume = {{ $cap}} class="card-body item">
-                                <img height="45" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
-                                <h6>{{ $item['nm'] }}</h6>
-                                <p class="param">IGNITION ON/OFF: <span class="p-1"></span></p>
-                                <p class="param">NIVEAU DE CARBURANT : <span class="p-2"></span></p>
-                                <p class="param">TENSION D'ALIMENTATION : <span class="p-3"></span></p>
-                                <p class="param">TENSION D'ALIMENTATION BAT. Int. : <span class="p-4"></span></p>
-                                <p class="param">GE ALLUME/ETEINT : <span class="p-5"></span></p>
-                                <p class="param">SIGNAL GSM : <span class="p-6"></span></p>
-                                <p class="param">TEMPERATURE : <span class="p-7"></span></p>
-                                <p class="param">NIVEAU DE BATTERIE SONDE B2T : <span class="p-8"></span></p>
+                            <div class="card-header">
+                                <h6 style="font-size: 1vw;" class="card-title">{{ $item['nm'] }}</h6>
+                            </div>
+                            <div data-id="{{$item['id']}}" data-volume = {{$cp}} class="card-body item">
+                                <div class="row">
+                                    <div class="col-md-6 col-lg-6 col-sm-12">
+                                        <img height="45" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="card">
+                                            <div class="card-body percent-block">
+                                                <span style="font-weight: bold; font-size:18px; color:#FFFFFF" class="percent">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <p style="display: none" class="param">IGNITION ON/OFF: <span class="p-1"></span></p>
+                                        <p class="param">NIV. DE CARBURANT : <span class="p-2"></span></p>
+                                        <p class="param">TENS. ALIM. : <span class="p-3"></span></p>
+                                        <p style="display: none" class="param">TENS. ALIMENTATION BAT. Int. : <span class="p-4"></span></p>
+                                        <p class="param">GE A/E : <span class="p-5"></span></p>
+                                        <p style="display: none" class="param">SIGNAL GSM : <span class="p-6"></span></p>
+                                        <p style="display: none" class="param">TEMPERATURE : <span class="p-7"></span></p>
+                                        <p style="display: none" class="param">NIVEAU DE BATTERIE SONDE B2T : <span class="p-8"></span></p>
+                                    </div>
+
+                                </div>
+
+
+
 
                             </div>
                         </div>
@@ -71,11 +90,19 @@
             type:'get',
             success: function(data){
                  var elt = Object.entries(data);
+                 var colr = getColors(item.data('volume'),elt[1][1]);
+                 item.parent().css({'background':colr.b});
+                 item.find('.percent-block').css({'background':colr.f});
+                 item.find('.percent').text(colr.r);
+                 item.find('.percent').css({'color':'#FFFFFF'});
+                 item.parent().find('.card-title').css({'color':'#FFFFFF'});
                 for(var i in elt){
                      //result.push(elt[i]);
                     // console.log(i + " : " );
-                    console.log(elt[i]);
+                    //console.log(elt[i]);
                     item.find('.p-'+elt[i][0]).text(elt[i][1]);
+                    item.find('.p-'+elt[i][0]).css({'color':'#FFFFFF','font-weight':'bold'});
+
                  }
 
             },
@@ -92,8 +119,32 @@
 
         });
                 },
-        30000);
+        120000);
     });
+
+    function getColors(max, value){
+        var m = parseFloat(max);
+        var vol = parseFloat(value);
+        var r = vol/m * 100;
+        //console.log('-------------');
+        //console.log("max : "+m);
+        //console.log("valeur : "+vol);
+        //console.log("porcentage : "+r);
+        var ret = {};
+        if(r>= 0 && r<50){
+            ret = {'b':'#ff4444','f':'#cc0000','r':r.toFixed(2)+' %'}
+            //console.log('rouge');
+        }
+        if(r>= 50 && r<75){
+            ret = {'b':'#ffbb33','f':'#ff8800','r':r.toFixed(2)+' %'}
+           // console.log('jaune');
+        }
+        if(r>= 75 && r<=100){
+            ret = {'b':'#00c851','f':'#007e33','r':r.toFixed(2)+' %'}
+            //console.log('vert');
+        }
+        return ret;
+    }
 
     function getData(_id){
 

@@ -6,7 +6,9 @@ use App\Helpers\WialonService;
 use App\Http\Controllers\Controller;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
+//use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
+use \Illuminate\Support\Facades\Session;
 
 class DashboardController extends Controller
 {
@@ -25,8 +27,10 @@ class DashboardController extends Controller
         }
         $sid = $session_data['session'];
         //dd($sid);
+
         $post = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_item&params={"id":'. $id .',"flags":25}&sid='.$sid);
         //dd($post->json());
+        Session::put('client',$post->json()['item']['nm']);
         if(isset($post->json()['item'])){
             $us = $post['item']['u'];
             $link = collect($us)->reduce(function($carry,$u){
