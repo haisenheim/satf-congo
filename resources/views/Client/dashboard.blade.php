@@ -16,7 +16,7 @@
                     <?php $item = $unit['item']; $tab = explode('-',$item['nm']); $str = trim(end($tab)); $capa = explode(" ",$str); $cp = isset($capa[0])?trim($capa[0]):0;  ?>
 
                     <input type="hidden" class="unit_id" value="{{$item['id']}}">
-                    <div class="col-md-3">
+                    <div class="col-md-3 col-lg-2">
                         <a href="/client/item/{{ $item['id'] }}">
                         <div class="card">
                             <div class="card-header">
@@ -28,8 +28,8 @@
                                         <img height="45" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12">
-                                        <div style="heigth:120px; width:120px;" class="card">
-                                            <div class="card-body percent-block">
+                                        <div style="height:75px; width:75px;" class="card">
+                                            <div class="card-body text-center percent-block">
                                                 <span style="font-weight: bold; font-size:18px; color:#FFFFFF" class="percent">-</span>
                                             </div>
                                         </div>
@@ -95,7 +95,7 @@
                  item.find('.percent-block').css({'background':colr.f});
                  item.find('.percent').text(colr.r);
                  item.find('.percent').css({'color':'#FFFFFF'});
-                 item.parent().find('.card-title').css({'color':'#FFFFFF'});
+                 item.parent().find('.card-title').css({'color':'#000'});
                 for(var i in elt){
                      //result.push(elt[i]);
                     // console.log(i + " : " );
