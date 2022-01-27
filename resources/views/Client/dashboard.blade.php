@@ -28,7 +28,7 @@
                                         <img height="45" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12">
-                                        <div class="card">
+                                        <div style="heigth:120px; width:120px;" class="card">
                                             <div class="card-body percent-block">
                                                 <span style="font-weight: bold; font-size:18px; color:#FFFFFF" class="percent">-</span>
                                             </div>
@@ -91,7 +91,7 @@
             success: function(data){
                  var elt = Object.entries(data);
                  var colr = getColors(item.data('volume'),elt[1][1]);
-                 item.parent().css({'background':colr.b});
+                 item.parent().css({'background':'#ffffff'});
                  item.find('.percent-block').css({'background':colr.f});
                  item.find('.percent').text(colr.r);
                  item.find('.percent').css({'color':'#FFFFFF'});
@@ -101,7 +101,7 @@
                     // console.log(i + " : " );
                     //console.log(elt[i]);
                     item.find('.p-'+elt[i][0]).text(elt[i][1]);
-                    item.find('.p-'+elt[i][0]).css({'color':'#FFFFFF','font-weight':'bold'});
+                    item.find('.p-'+elt[i][0]).css({'color':'#333333','font-weight':'bold'});
 
                  }
 
