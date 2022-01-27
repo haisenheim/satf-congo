@@ -93,10 +93,10 @@
                  var elt = Object.entries(data);
                  var colr = getColors(item.data('volume'),elt[1][1]);
                  item.parent().css({'background':'#ffffff'});
-                 item.find('.percent-block').css({'background':colr.f});
+                 item.find('.percent-block').css({'background':colr.b});
                  item.find('.percent').text(colr.r);
                  item.find('.percent').css({'color':'#FFFFFF'});
-                 item.parent().find('.card-title').css({'color':'#000'});
+                 item.parent().find('.card-header').css({'color':'#FFFFFF','backgroud':colr.b});
                 for(var i in elt){
                      //result.push(elt[i]);
                     // console.log(i + " : " );
