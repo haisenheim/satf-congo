@@ -25,12 +25,12 @@
                             <div data-id="{{$item['id']}}" data-volume = {{$cp}} class="card-body item">
                                 <div class="row">
                                     <div class="col-md-6 col-lg-6 col-sm-12">
-                                        <img height="45" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
+                                        <img height="75" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12">
                                         <div style="height:85px; width:85px;" class="card">
                                             <div class="card-body text-center percent-block">
-                                                <span style="font-weight: bold; font-size:22px; color:#FFFFFF" class="percent">-</span>
+                                                <span style="font-weight: bold; font-size:20px; color:#FFFFFF" class="percent">-</span>
                                             </div>
                                         </div>
                                     </div>
