@@ -1,5 +1,6 @@
 <?php
 
+use App\Helpers\WialonService;
 use App\Models\Session;
 use Illuminate\Support\Facades\Route;
 use Carbon\Carbon;
@@ -25,10 +26,57 @@ Route::get('/ip', function () {
 	dd(request());
 });
 
+function getRows($index,$from,$to,$level,$sessionId){
+    $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. $index .',"config":{"type":"range", "data":{ "from":'. $from .', "to":'. $to .',"level":'. $level .' }}}&sid='.$sessionId);
+    return $rows->json();
+}
+
+Route::get('/data', function(){
+    $service = new WialonService();
+    $session_data = $service->getSession();
+    if(isset($session_data['error'])){
+        //dd($session_data);
+        return redirect('/admin/wialon_login');
+    }else{
+        $sid = $session_data['session'];
+        $this->sid = $sid;
+    }
+
+    //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_items&params={"spec":{"itemsType":"avl_resource","propName":"sys_name","propValueMask":"*","sortType":"sys_name"},"force":1,"flags":25,"from":0,"to":0}&sid='.$sid);
+    //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/get_report_tables&params={}&sid='.$sid);
+    //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/get_report_data&params={"itemId":23100841,"col":[1,3,4]}&sid='.$sid);
+    $exec = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":3, "reportObjectId":23100861,"reportObjectSecId":0, "interval":{ "from":1642723256,"to":1642806056,"flags":0}}&sid='.$sid);
+
+    $isset = isset($exec->json()['error']);
+    if(!$isset){
+        //$isset = isset($data['error']);
+        if(!$isset){
+            $tabs = $exec->json()['reportResult']['tables'];
+            $tables=[];
+            for($i=0;$i<count($tabs);$i++){
+                //$index = $tabs[$i]['rows'];
+                //$level = $tabs[$i]['level'];
+                //$rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. $index .',"config":{"type":"range", "data":{ "from":'. $from .', "to":'. $to .',"level":'. $level .' }}}&sid='.$sessionId);
+                $lines = getRows($i,0,$tabs[$i]['rows'],$tabs[$i]['level'],$sid);
+                //$lines =$this->getRows($i,0,$tabs[$i]['rows'],$tabs[$i]['level'],$this->sid);
+                $tables[$i]=[
+                    'index'=>$i,
+                    'level'=>$tabs[$i]['level'],
+                    'label'=>$tabs[$i]['label'],
+                    'headers'=>$tabs[$i]['header'],
+                    'rows'=>$lines,
+                ];
+            }
+        }
+
+        return response()->json($tables);
+    }
+});
+
 Route::get('/test', function () {
 
     //$response = Http::get('http://example.com');
-    $session = Session::where('active',1)->first();
+   /* $session = Session::where('active',1)->first();
     $now = Carbon::now();
     $sid = '';
     if($session){
@@ -47,6 +95,23 @@ Route::get('/test', function () {
         //Session::updateOrCreate(['active'=>1],['active',0]);
         Session::create(['sid'=>$sid]);
     }
+*/
+    $service = new WialonService();
+    $session_data = $service->getSession();
+    if(isset($session_data['error'])){
+        //dd($session_data);
+        return redirect('/admin/wialon_login');
+    }else{
+        $sid = $session_data['session'];
+        $this->sid = $sid;
+    }
+
+    //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_items&params={"spec":{"itemsType":"avl_resource","propName":"sys_name","propValueMask":"*","sortType":"sys_name"},"force":1,"flags":25,"from":0,"to":0}&sid='.$sid);
+    //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/get_report_tables&params={}&sid='.$sid);
+    //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/get_report_data&params={"itemId":23100841,"col":[1,3,4]}&sid='.$sid);
+    $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":3, "reportObjectId":23100861,"reportObjectSecId":0, "interval":{ "from":1642723256,"to":1642806056,"flags":0}}&sid='.$sid);
+
+
     // ----> report : https://hst-api.wialon.com/wialon/ajax.html?svc=report%2Fexec_report&params=%7B%22reportResourceId%22%3A20564896%2C%22reportTemplateId%22%3A3%2C%20%22reportObjectId%22%3A20837054%2C%22reportObjectSecId%22%3A0%2C%20%22interval%22%3A%7B%20%22from%22%3A1357938000%2C%20%22to%22%3A1358715599%2C%20%22flags%22%3A0%20%7D%20%7D&sid=31e5b49c482a9e9cd7f81776b8628808
     //dd($sid);
    // $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report%2Fselect_result_rows&params={"tableIndex":1,"config":{"type":"range", "data":{ "from":0, "to":9,"level":2 }}}&sid=31eb77591548e88c146780b00accaf75');
@@ -57,7 +122,7 @@ Route::get('/test', function () {
    //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/get_report_tables&params={}&sid='.$sid);
     //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_items&params={"spec":{"itemsType":"avl_resource","propName":"sys_name","propValueMask":"*","sortType":"sys_name"},"force":1,"flags":25,"from":0,"to":0}&sid='.$sid);
     //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/get_report_data&params={"itemId":23045518,"col":[1,2]}&sid='.$sid);
-    $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23045518,"reportTemplateId":2, "reportObjectId":23045554,"reportObjectSecId":0, "interval":{ "from":1639703605,"to":1639782805,"flags":0}}&sid='.$sid);
+//    $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23045518,"reportTemplateId":2, "reportObjectId":23045554,"reportObjectSecId":0, "interval":{ "from":1639703605,"to":1639782805,"flags":0}}&sid='.$sid);
     //$rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":1,"config":{"type":"range", "data":{ "from":0, "to":9,"level":2 }}}&sid='.$sid);
    // dd($rows->json());
     // $post = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/batch&params=[{"svc":"core/search_item","params":{"id":23752993,"flags":1025}},{"svc":"core/search_item","params":{"id":23753002,"flags":1025}},{"svc":"core/search_item","params":{"id":23979299,"flags":1025}}]&sid='.$sid);

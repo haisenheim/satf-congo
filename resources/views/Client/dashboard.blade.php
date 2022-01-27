@@ -13,12 +13,13 @@
   <div class="container-fluid">
         <div class="row">
             @foreach ($units as  $unit)
-                    <?php $item = $unit['item']; ?>
+                    <?php $item = $unit['item']; $tab = explode('-',$item['nm']); $str = isset($tab[1])?trim($tab[1]):0; $capa = explode(" ",$str); $cp = isset($capa[0])?trim($capa[0]):0;  ?>
+
                     <input type="hidden" class="unit_id" value="{{$item['id']}}">
                     <div class="col-md-3">
                         <a href="/client/item/{{ $item['id'] }}">
                         <div class="card">
-                            <div data-id="{{$item['id']}}" class="card-body item">
+                            <div data-id="{{$item['id']}}" data-volume = {{ $cap}} class="card-body item">
                                 <img height="45" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
                                 <h6>{{ $item['nm'] }}</h6>
                                 <p class="param">IGNITION ON/OFF: <span class="p-1"></span></p>
