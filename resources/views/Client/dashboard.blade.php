@@ -17,7 +17,7 @@
 
                     <input type="hidden" class="unit_id" value="{{$item['id']}}">
                     <div class="col-md-3 col-lg-2">
-                        <a href="/client/item/{{ $item['id'] }}">
+                      {{--   <a href="/client/item/{{ $item['id'] }}">  --}}
                         <div class="card">
                             <div class="card-header">
                                 <h6 style="font-size: 1vw;" class="card-title">{{ $item['nm'] }}</h6>
@@ -29,32 +29,28 @@
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12">
                                         <div style="height:85px; width:85px;" class="card">
-                                            <div class="card-body text-center percent-block">
-                                                <span style="font-weight: bold; font-size:20px; color:#FFFFFF" class="percent">-</span>
+                                            <div style="display: table" class="card-body text-center percent-block">
+                                                <span style="font-weight: bold; font-size:20px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent">-</span>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12">
                                         <p style="display: none" class="param">IGNITION ON/OFF: <span class="p-1"></span></p>
-                                        <p class="param">GE A/E : <span class="p-5"></span></p>
+                                        <p class="param">GE A/E : <span class="pm-5 badge"></span></p>
 
-                                        <p class="param">TENS. ALIM. : <span class="p-3"></span> V</p>
-                                        <p class="param">NIV. DE CARBURANT : <span class="p-2"></span> L</p>
-                                        <p style="display: none" class="param">TENS. ALIMENTATION BAT. Int. : <span class="p-4"></span></p>
+                                        <p class="param">TENS. ALIM. : <span class="pm-3"></span><span style="font-weight: bold">V</span></p>
+                                        <p class="param">NIV. CARBURANT : <span class="pm-2"></span><span style="font-weight: bold">L</span></p>
+                                        <p style="display: none" class="param">TENS. ALIMENTATION BAT. Int. : <span class="pm-4"></span></p>
 
-                                        <p style="display: none" class="param">SIGNAL GSM : <span class="p-6"></span></p>
-                                        <p style="display: none" class="param">TEMPERATURE : <span class="p-7"></span></p>
-                                        <p style="display: none" class="param">NIVEAU DE BATTERIE SONDE B2T : <span class="p-8"></span></p>
+                                        <p style="display: none" class="param">SIGNAL GSM : <span class="pm-6"></span></p>
+                                        <p style="display: none" class="param">TEMPERATURE : <span class="pm-7"></span></p>
+                                        <p style="display: none" class="param">NIVEAU DE BATTERIE SONDE B2T : <span class="pm-8"></span></p>
                                     </div>
 
                                 </div>
-
-
-
-
                             </div>
                         </div>
-                        </a>
+                        {{-- </a> --}}
                     </div>
             @endforeach
         </div>
@@ -99,12 +95,20 @@
                  item.find('.percent').css({'color':'#FFFFFF'});
                  item.parent().find('.card-header').css({'color':'#FFFFFF','background':colr.b});
                 for(var i in elt){
-                     //result.push(elt[i]);
-                    // console.log(i + " : " );
-                    //console.log(elt[i]);
-                    item.find('.p-'+elt[i][0]).text(parseFloat(elt[i][1]).toFixed(0));
-                    item.find('.p-'+elt[i][0]).css({'color':'#333333','font-weight':'bold'});
 
+                    item.find('.pm-'+elt[i][0]).text(parseFloat(elt[i][1]).toFixed(0));
+                    item.find('.pm-'+elt[i][0]).css({'color':'#333333','font-weight':'bold'});
+                    if(elt[i][0]==5){
+                        if(elt[i][1]==0){
+                            item.find('.pm-5').text("éteint");
+                            item.find('.pm-5').addClass('badge-danger');
+                        }else{
+                            item.find('.pm-5').text("allumé");
+                            item.find('.pm-5').addClass('badge-success');
+                        }
+                        item.find('.pm-5').css({'color':'#FFFFFF','font-weight':'bold'});
+
+                    }
                  }
 
             },
