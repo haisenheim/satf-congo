@@ -81,7 +81,7 @@
         $('.item').each(function(){
             var item = $(this);
             var _id = $(this).data('id');
-            console.log(item.data('name'));
+           // console.log(item.data('name'));
         $.ajax({
             url:'/client/item/get_last_params/'+_id,
             dataType:'json',
@@ -89,6 +89,7 @@
             success: function(data){
                   //console.log(data);
                  var elt = Object.entries(data);
+                 console.log(item.data('name'));
                  console.log(elt);
                  var colr = getColors(elt[7][1],elt[1][1]);
                  item.parent().css({'background':'#ffffff'});
