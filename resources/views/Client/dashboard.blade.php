@@ -97,7 +97,7 @@
                  item.find('.percent').css({'color':'#FFFFFF'});
                  item.parent().find('.card-header').css({'color':'#FFFFFF','background':colr.b});
                 for(var i in elt){
-                     console.log(i);
+                    // console.log(i);
                     item.find('.pm-'+elt[i][0]).text(parseFloat(elt[i][1]).toFixed(0));
                     item.find('.pm-'+elt[i][0]).css({'color':'#333333','font-weight':'bold'});
                     if(elt[i][0]==5){
