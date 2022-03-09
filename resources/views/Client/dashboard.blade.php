@@ -39,7 +39,7 @@
                                         <p class="param">GE A/E : <span class="pm-5 badge"></span></p>
 
                                         <p class="param">TENS. ALIM. : <span class="pm-3"></span><span style="font-weight: bold">V</span></p>
-                                        <p class="param">NIV. CARBURANT : <span class="pm-2"></span><span style="font-weight: bold">L</span></p>
+                                        <p class="param niv-carb">NIV. CARBURANT : <span class="pm-2"></span><span style="font-weight: bold">L</span></p>
                                         <p style="display: none" class="param">TENS. ALIMENTATION BAT. Int. : <span class="pm-4"></span></p>
 
                                         <p style="display: none" class="param">SIGNAL GSM : <span class="pm-6"></span></p>
@@ -95,10 +95,11 @@
                  item.parent().css({'background':'#ffffff'});
                  item.find('.percent-block').css({'background':colr.b});
                  //item.find('.percent').text(colr.r);
-                 item.find('.percent').text(parseFloat(elt[6][1]).toFixed(1));
+                 item.find('.percent').text(parseFloat(elt[6][1]).toFixed(0));
                  item.find('.percent').css({'color':'#FFFFFF'});
                  item.parent().find('.card-header').css({'color':'#FFFFFF','background':colr.b});
-                for(var i in elt){
+
+                 for(var i in elt){
                      //console.log(i);
                     item.find('.pm-'+elt[i][0]).text(parseFloat(elt[i][1]).toFixed(0));
                     item.find('.pm-'+elt[i][0]).css({'color':'#333333','font-weight':'bold'});
@@ -114,6 +115,7 @@
 
                     }
                  }
+                 item.find('.niv-carb').text(parseFloat(elt[3][1]).toFixed(0));
 
             },
             error: function(){
