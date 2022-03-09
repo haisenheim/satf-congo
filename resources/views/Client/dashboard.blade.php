@@ -117,10 +117,10 @@
                  }*/
                  if(elt[2][1]==0){
                             item.find('.ge').text("éteint");
-                            item.find('.ge').addClass('badge-danger');
+                            item.find('.ge').addClass('badge badge-danger');
                         }else{
                             item.find('.ge').text("allumé");
-                            item.find('.ge').addClass('badge-success');
+                            item.find('.ge').addClass('badge badge-success');
                         }
                  item.find('.niv-carb').text(parseFloat(elt[3][1]).toFixed(0));
 
