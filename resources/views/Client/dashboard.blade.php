@@ -36,7 +36,7 @@
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12">
                                         <p style="display: none" class="param">IGNITION ON/OFF: <span class="p-1"></span></p>
-                                        <p class="param">GE A/E : <span class="pm-5 badge"></span></p>
+                                        <p class="param ge">GE A/E : <span class="pm-5 badge"></span></p>
 
                                         <p class="param">TENS. ALIM. : <span class="pm-3"></span><span style="font-weight: bold">V</span></p>
                                         <p class="param niv-carb">NIV. CARBURANT : <span class="pm-2"></span><span style="font-weight: bold">L</span></p>
@@ -99,7 +99,7 @@
                  item.find('.percent').css({'color':'#FFFFFF'});
                  item.parent().find('.card-header').css({'color':'#FFFFFF','background':colr.b});
 
-                 for(var i in elt){
+                 /*for(var i in elt){
                      //console.log(i);
                     item.find('.pm-'+elt[i][0]).text(parseFloat(elt[i][1]).toFixed(0));
                     item.find('.pm-'+elt[i][0]).css({'color':'#333333','font-weight':'bold'});
@@ -114,7 +114,14 @@
                         item.find('.pm-5').css({'color':'#FFFFFF','font-weight':'bold'});
 
                     }
-                 }
+                 }*/
+                 if(elt[2][1]==0){
+                            item.find('.ge').text("éteint");
+                            item.find('.ge').addClass('badge-danger');
+                        }else{
+                            item.find('.ge').text("allumé");
+                            item.find('.ge').addClass('badge-success');
+                        }
                  item.find('.niv-carb').text(parseFloat(elt[3][1]).toFixed(0));
 
             },
