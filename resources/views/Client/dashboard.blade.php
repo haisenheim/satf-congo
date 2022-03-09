@@ -36,11 +36,11 @@
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12">
                                         <p style="display: none" class="param">IGNITION ON/OFF: <span class="p-1"></span></p>
-                                        <p class="param">GE A/E : <span class="ge badge"></span></p>
+                                        <p class="param">GE A/E : <span class="ge badge" style="color: #FFFFFF"></span></p>
 
                                         <p class="param">TENS. ALIM. : <span class="pm-3"></span><span style="font-weight: bold">V</span></p>
                                         <p class="param">NIV. CARBURANT : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
-                                        <p style="display: none" class="param">TENS. ALIMENTATION BAT. Int. : <span class="pm-4"></span></p>
+                                        <p style="display: none" class="param">TENS. ALIMENTATION BAT. Int. : <span class="pm-4 tension-alim"></span></p>
 
                                         <p style="display: none" class="param">SIGNAL GSM : <span class="pm-6"></span></p>
                                         <p style="display: none" class="param">TEMPERATURE : <span class="pm-7"></span></p>
@@ -123,6 +123,7 @@
                             item.find('.ge').addClass('badge badge-success');
                         }
                  item.find('.niv-carb').text(parseFloat(elt[3][1]).toFixed(0));
+                 item.find('.tension-alim').text(parseFloat(elt[1][1]).toFixed(0));
 
             },
             error: function(){
