@@ -89,8 +89,8 @@
             success: function(data){
                   //console.log(data);
                  var elt = Object.entries(data);
-                 console.log(elt);
-                 var colr = getColors(elt[1][7],elt[1][1]);
+                 console.log(elt[1][8]);
+                 var colr = getColors(elt[1][8],elt[1][1]);
                  item.parent().css({'background':'#ffffff'});
                  item.find('.percent-block').css({'background':colr.b});
                  item.find('.percent').text(colr.r);
