@@ -87,6 +87,7 @@
             dataType:'json',
             type:'get',
             success: function(data){
+                  console.log(data);
                  var elt = Object.entries(data);
                  var colr = getColors(item.data('volume'),elt[1][1]);
                  item.parent().css({'background':'#ffffff'});
