@@ -89,7 +89,7 @@
             success: function(data){
                   //console.log(data);
                  var elt = Object.entries(data);
-                 console.log(elt[7]);
+                 console.log(elt);
                  var colr = getColors(elt[7][1],elt[1][1]);
                  item.parent().css({'background':'#ffffff'});
                  item.find('.percent-block').css({'background':colr.b});
@@ -97,7 +97,7 @@
                  item.find('.percent').css({'color':'#FFFFFF'});
                  item.parent().find('.card-header').css({'color':'#FFFFFF','background':colr.b});
                 for(var i in elt){
-                    // console.log(i);
+                     //console.log(i);
                     item.find('.pm-'+elt[i][0]).text(parseFloat(elt[i][1]).toFixed(0));
                     item.find('.pm-'+elt[i][0]).css({'color':'#333333','font-weight':'bold'});
                     if(elt[i][0]==5){
