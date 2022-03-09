@@ -81,7 +81,7 @@
         $('.item').each(function(){
             var item = $(this);
             var _id = $(this).data('id');
-            console.log(item);
+            console.log(item.data('name'));
         $.ajax({
             url:'/client/item/get_last_params/'+_id,
             dataType:'json',
