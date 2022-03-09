@@ -95,7 +95,7 @@
                  item.parent().css({'background':'#ffffff'});
                  item.find('.percent-block').css({'background':colr.b});
                  //item.find('.percent').text(colr.r);
-                 item.find('.percent').text(elt[6][1]);
+                 item.find('.percent').text(parseFloat(elt[6][1]).ceil());
                  item.find('.percent').css({'color':'#FFFFFF'});
                  item.parent().find('.card-header').css({'color':'#FFFFFF','background':colr.b});
                 for(var i in elt){
