@@ -22,7 +22,7 @@
                             <div class="card-header">
                                 <h6 style="font-size: 1vw;" class="card-title">{{ $item['nm'] }}</h6>
                             </div>
-                            <div data-id="{{$item['id']}}" data-volume = {{$cp}} class="card-body item">
+                            <div data-id="{{$item['id']}}" data-volume = {{$cp}} data-name={{ $item['nm'] }} class="card-body item">
                                 <div class="row">
                                     <div class="col-md-6 col-lg-6 col-sm-12">
                                         <img height="75" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
@@ -81,7 +81,7 @@
         $('.item').each(function(){
             var item = $(this);
             var _id = $(this).data('id');
-
+            console.log(item);
         $.ajax({
             url:'/client/item/get_last_params/'+_id,
             dataType:'json',
