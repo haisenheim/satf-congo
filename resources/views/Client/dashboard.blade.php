@@ -36,7 +36,7 @@
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12">
                                         <p style="display: none" class="param">IGNITION ON/OFF: <span class="p-1"></span></p>
-                                        <p class="param eau_ge">GE A/E : <span class="ge badge" style="color: #FFFFFF"></span></p>
+                                        <p class="param eau_ge"></p>
 
                                         <p class="param">TENS. ALIM. : <span class="pm-3 tension-alim"></span><span style="font-weight: bold">V</span></p>
                                         <p class="param">NIV. CARBURANT : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
@@ -91,7 +91,7 @@
                  var elt = Object.entries(data);
                  console.log(item.data('name'));
                  console.log(elt);
-                 var colr = getColors(elt[7][1],elt[1][1]);
+                 var colr = getColors(elt[7][1],elt[3][1]);
                  item.parent().css({'background':'#ffffff'});
                  item.find('.percent-block').css({'background':colr.b});
                  //item.find('.percent').text(colr.r);
@@ -131,12 +131,12 @@
                     $('.eau_ge').html('Capteur EAU : <span class="eau badge" style="color: #FFFFFF"></span>');
 
                     if(elt[2][1]==0){
-                    item.find('.eau').text("Pas d'eau");
-                    item.find('.eau').addClass('badge badge-success');
+                    item.find('.eau_ge .eau').text("Pas d'eau");
+                    item.find('.eau_ge .eau').addClass('badge badge-success');
                     }
                     else{
-                        item.find('.eau').text("Eau detectée");
-                        item.find('.eau').addClass('badge badge-danger');
+                        item.find('.eau_ge .eau').text("Eau detectée");
+                        item.find('.eau_ge .eau').addClass('badge badge-danger');
                     }
                 }
 
