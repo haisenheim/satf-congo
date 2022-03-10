@@ -158,7 +158,7 @@
         $('.ge').each(function(){
             var value = $(this).data('value');
             console.log('after ajax');
-            if(elt[2][1]==0){
+            if(value==0){
                         $(this).text("éteint");
                         $(this).addClass('badge badge-danger');
             }
