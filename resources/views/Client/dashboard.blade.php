@@ -116,7 +116,7 @@
                     }
                  }*/
                  if(elt[8][1]==2){
-                    $('.eau_ge').html('GE A/E : <span id="'+ _id +'_ge" class="ge badge" style="color: #FFFFFF"></span>');
+                    $('.eau_ge').html('GE A/E : <span id="'+ _id +'_ge" data-value="'+elt[2][1]+'" class="ge badge" style="color: #FFFFFF"></span>');
 
                     if(elt[2][1]==0){
                         $('#'+_id+'_ge').text("éteint");
@@ -128,7 +128,7 @@
                     }
                 }
                 if(elt[8][1]==1){
-                    $('.eau_ge').html('Capteur EAU : <span id="'+ _id +'_eau" class="eau badge" style="color: #FFFFFF"></span>');
+                    $('.eau_ge').html('Capteur EAU : <span id="'+ _id +'_eau" data-value="'+elt[2][1]+'" class="eau badge" style="color: #FFFFFF"></span>');
 
                     if(elt[2][1]==0){
                     $('#'+_id+'_eau').text("Pas d'eau");
