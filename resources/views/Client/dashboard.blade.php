@@ -36,7 +36,7 @@
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12">
                                         <p style="display: none" class="param">IGNITION ON/OFF: <span class="p-1"></span></p>
-                                        <p class="param">GE A/E : <span class="ge badge" style="color: #FFFFFF"></span></p>
+                                        <p class="param eau_ge">GE A/E : <span class="ge badge" style="color: #FFFFFF"></span></p>
 
                                         <p class="param">TENS. ALIM. : <span class="pm-3 tension-alim"></span><span style="font-weight: bold">V</span></p>
                                         <p class="param">NIV. CARBURANT : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
@@ -115,15 +115,33 @@
 
                     }
                  }*/
-                 if(elt[2][1]==0){
-                            item.find('.ge').text("éteint");
-                            item.find('.ge').addClass('badge badge-danger');
-                        }else{
-                            item.find('.ge').text("allumé");
-                            item.find('.ge').addClass('badge badge-success');
-                        }
-                 item.find('.niv-carb').text(parseFloat(elt[3][1]).toFixed(0));
-                 item.find('.tension-alim').text(parseFloat(elt[1][1]).toFixed(0));
+                 if(elt[8][1]==2){
+                    $('.eau_ge').html('GE A/E : <span class="ge badge" style="color: #FFFFFF"></span>');
+
+                    if(elt[2][1]==0){
+                    item.find('.ge').text("éteint");
+                    item.find('.ge').addClass('badge badge-danger');
+                    }
+                    else{
+                        item.find('.ge').text("allumé");
+                        item.find('.ge').addClass('badge badge-success');
+                    }
+                }
+                if(elt[8][1]==1){
+                    $('.eau_ge').html('Capteur EAU : <span class="eau badge" style="color: #FFFFFF"></span>');
+
+                    if(elt[2][1]==0){
+                    item.find('.eau').text("Pas d'eau");
+                    item.find('.eau').addClass('badge badge-success');
+                    }
+                    else{
+                        item.find('.eau').text("Eau detectée");
+                        item.find('.eau').addClass('badge badge-danger');
+                    }
+                }
+
+                item.find('.niv-carb').text(parseFloat(elt[3][1]).toFixed(0));
+                item.find('.tension-alim').text(parseFloat(elt[1][1]).toFixed(0));
 
             },
             error: function(){
