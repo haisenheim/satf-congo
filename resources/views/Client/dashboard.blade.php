@@ -196,7 +196,7 @@
        // var m = parseFloat(max);
        // var vol = parseFloat(value);
         //var r = vol/m * 100;
-        var r = parseFloat(value);
+        var r = parseFloat(value)>100?100:parseFloat(value);
         //console.log('-------------');
         //console.log("max : "+m);
         //console.log("valeur : "+vol);
