@@ -91,7 +91,7 @@
                  var elt = Object.entries(data);
                  console.log(item.data('name'));
                  console.log(elt);
-                 var colr = getColors(elt[6][1]).toFixed(0));
+                 var colr = getColors(elt[6][1]);
                  item.parent().css({'background':'#ffffff'});
                  item.find('.percent-block').css({'background':colr.b});
                  //item.find('.percent').text(colr.r);
