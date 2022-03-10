@@ -142,10 +142,22 @@
 
                 item.find('.niv-carb').text(parseFloat(elt[3][1]).toFixed(0));
                 item.find('.tension-alim').text(parseFloat(elt[1][1]).toFixed(0));
-
             },
             error: function(){
                 console.log('something went wrong !!!');
+            }
+        });
+
+        $('.ge').each(function(){
+            var value = $(this).data('value');
+            console.log('after ajax');
+            if(elt[2][1]==0){
+                        $(this).text("éteint");
+                        $(this).addClass('badge badge-danger');
+            }
+            else{
+                        $(this).text("allumé");
+                        $(this).addClass('badge badge-success');
             }
         });
 
