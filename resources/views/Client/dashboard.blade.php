@@ -91,11 +91,11 @@
                  var elt = Object.entries(data);
                  console.log(item.data('name'));
                  console.log(elt);
-                 var colr = getColors(elt[6][1]);
+                 var colr = elt[6]!='undefined'?getColors(elt[6][1]):getColors(0);
                  item.parent().css({'background':'#ffffff'});
                  item.find('.percent-block').css({'background':colr.b});
                  //item.find('.percent').text(colr.r);
-                 item.find('.percent').text(parseFloat(elt[6][1]).toFixed(0));
+                 item.find('.percent').text(elt[6]!='undefined'?parseFloat(elt[6][1]).toFixed(0):'-');
                  item.find('.percent').css({'color':'#FFFFFF'});
                  item.parent().find('.card-header').css({'color':'#FFFFFF','background':colr.b});
 
@@ -115,6 +115,7 @@
 
                     }
                  }*/
+                 if(elt[8]!='undefined'){
                  if(elt[8][1]==2){
                     $('.eau_ge').html('GE A/E : <span id="'+ _id +'_ge" data-value="'+elt[2][1]+'" class="ge badge" style="color: #FFFFFF"></span>');
 
@@ -138,6 +139,7 @@
                         $('#'+_id+'_eau').text("Eau detectée");
                         $('#'+_id+'_eau').addClass('badge badge-danger');
                     }
+                }
                 }
 
                 item.find('.niv-carb').text(parseFloat(elt[3][1]).toFixed(0));
