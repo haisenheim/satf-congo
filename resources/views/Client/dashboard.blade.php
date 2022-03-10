@@ -147,8 +147,8 @@
                 }
                 }
 
-                item.find('.niv-carb').text(parseFloat(elt[3][1]).toFixed(0));
-                item.find('.tension-alim').text(parseFloat(elt[1][1]).toFixed(0));
+                item.find('.niv-carb').text(parseFloat(elt[1][1]).toFixed(0));
+                item.find('.tension-alim').text(parseFloat(elt[3][1]).toFixed(0));
             },
             error: function(){
                 console.log('something went wrong !!!');
