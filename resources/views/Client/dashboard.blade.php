@@ -119,12 +119,12 @@
                     $('.eau_ge').html('GE A/E : <span id="'+ _id +'_ge" class="ge badge" style="color: #FFFFFF"></span>');
 
                     if(elt[2][1]==0){
-                    item.find('.ge').text("éteint");
-                    item.find('.ge').addClass('badge badge-danger');
+                        $('#'+_id+'_ge').text("éteint");
+                        $('#'+_id+'_ge').addClass('badge badge-danger');
                     }
                     else{
-                        item.find('.ge').text("allumé");
-                        item.find('.ge').addClass('badge badge-success');
+                        $('#'+_id+'_ge').text("allumé");
+                        $('#'+_id+'_ge').addClass('badge badge-success');
                     }
                 }
                 if(elt[8][1]==1){
