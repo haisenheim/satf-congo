@@ -91,7 +91,7 @@
                  var elt = Object.entries(data);
                  console.log(item.data('name'));
                  console.log(elt);
-                 if(elt[6]!=='undefined'){
+                 if(elt[6]!==undefined){
                     var colr = getColors(elt[6][1]);
                  }else{
                     var colr = getColors(0);
@@ -120,7 +120,7 @@
 
                     }
                  }*/
-                 if(elt[8]!=='undefined'){
+                 if(elt[8]!==undefined){
                  if(elt[8][1]==2){
                     $('.eau_ge').html('GE A/E : <span id="'+ _id +'_ge" data-value="'+elt[2][1]+'" class="ge badge" style="color: #FFFFFF"></span>');
 
