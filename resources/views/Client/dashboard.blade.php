@@ -91,7 +91,12 @@
                  var elt = Object.entries(data);
                  console.log(item.data('name'));
                  console.log(elt);
-                 var colr = elt[6]!='undefined'?getColors(elt[6][1]):getColors(0);
+                 if(elt[6]!='undefined'){
+                    var colr = getColors(elt[6][1]);
+                 }else{
+                    var colr = getColors(elt[6][1]);
+                 }
+
                  item.parent().css({'background':'#ffffff'});
                  item.find('.percent-block').css({'background':colr.b});
                  //item.find('.percent').text(colr.r);
