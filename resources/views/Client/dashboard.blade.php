@@ -91,7 +91,7 @@
                  var elt = Object.entries(data);
                  console.log(item.data('name'));
                  console.log(elt);
-                 var colr = getColors(elt[7][1],elt[3][1]);
+                 var colr = getColors(elt[6][1]).toFixed(0));
                  item.parent().css({'background':'#ffffff'});
                  item.find('.percent-block').css({'background':colr.b});
                  //item.find('.percent').text(colr.r);
@@ -160,10 +160,11 @@
         30000);
     });
 
-    function getColors(max, value){
-        var m = parseFloat(max);
-        var vol = parseFloat(value);
-        var r = vol/m * 100;
+    function getColors(value){
+       // var m = parseFloat(max);
+       // var vol = parseFloat(value);
+        //var r = vol/m * 100;
+        var r = parseFloat(value);
         //console.log('-------------');
         //console.log("max : "+m);
         //console.log("valeur : "+vol);
