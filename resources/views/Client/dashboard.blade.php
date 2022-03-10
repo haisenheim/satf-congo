@@ -159,12 +159,25 @@
             var value = $(this).data('value');
             console.log('after ajax');
             if(value==0){
-                        $(this).text("éteint");
-                        $(this).addClass('badge badge-danger');
+                $(this).text("éteint");
+                $(this).addClass('badge badge-danger');
             }
             else{
-                        $(this).text("allumé");
-                        $(this).addClass('badge badge-success');
+                $(this).text("allumé");
+                $(this).addClass('badge badge-success');
+            }
+        });
+
+        $('.eau').each(function(){
+            var value = $(this).data('value');
+            console.log('after ajax');
+            if(value==0){
+                $(this).text("Pas d'eau");
+                $(this).addClass('badge badge-success');
+            }
+            else{
+                $(this).text("Eau");
+                $(this).addClass('badge badge-danger');
             }
         });
 
