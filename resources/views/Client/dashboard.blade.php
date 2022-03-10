@@ -131,12 +131,12 @@
                     $('.eau_ge').html('Capteur EAU : <span id="'+ _id +'_eau" class="eau badge" style="color: #FFFFFF"></span>');
 
                     if(elt[2][1]==0){
-                    item.find('.eau_ge .eau').text("Pas d'eau");
-                    item.find('.eau_ge .eau').addClass('badge badge-success');
+                    $('#'+_id+'_eau').text("Pas d'eau");
+                    $('#'+_id+'_eau').addClass('badge badge-success');
                     }
                     else{
-                        item.find('.eau_ge .eau').text("Eau detectée");
-                        item.find('.eau_ge .eau').addClass('badge badge-danger');
+                        $('#'+_id+'_eau').text("Eau detectée");
+                        $('#'+_id+'_eau').addClass('badge badge-danger');
                     }
                 }
 
