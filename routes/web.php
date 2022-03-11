@@ -206,7 +206,7 @@ Route::prefix('admin')
         Route::get('/report/excel/hotel-elais-nuit','RapportController@hotelElaisNuitExcel');
     });
 
-    Route::get('/test/get_last_params/{id}','App\Http\Controllers\Client\DashboardController@testLastParams');
+    Route::get('/test/get_last_params/{id}','Client\DashboardController@testLastParams');
 
     Route::prefix('client')
     ->namespace('Client')
