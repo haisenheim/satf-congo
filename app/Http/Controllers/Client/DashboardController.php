@@ -50,6 +50,32 @@ class DashboardController extends Controller
         //return view('Client/dashboard');
 	}
 
+    public function getItemTest($id){
+        //$id = Auth()->user()->client_id;
+        $service = new WialonService();
+        $session_data = $service->getSession();
+        if(isset($session_data['error'])){
+            return redirect('/client/wialon_login');
+        }
+        $sid = $session_data['session'];
+        //$url = 'https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_item&params={"id":'. $id .',"flags":1025}&sid='.$sid;
+        $post = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_item&params={"id":'. $id .',"flags":1025}&sid='.$sid);
+        //dd($url);
+        //$temps = Carbon::now();
+        //$debut = $temps->subMinutes(10)->timestamp;
+        //$fin = $temps->timestamp;
+        //dd($temps->subMinutes(5));
+        //$clean_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=messages/unload&params={}';
+        //$clean = Http::post($clean_url);
+        //$msg_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=messages/load_interval&params={"itemId":'. $id .',"timeFrom":1642723256,"timeTo":1642806056,"flags":1,"flagsMask":65281,"loadCount":3}&sid='.$sid;
+       //$msgs = Http::post($msg_url);
+       $last_msg_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=unit/calc_last_message&params={"unitId":'. $id .',"flags":1}&sid='.$sid;
+       $last_msg = Http::post($last_msg_url);
+       $data = ['item'=>$post->json(),'last_msg'=>$last_msg->json()];
+       dd($data);
+       return response()->json($data);
+    }
+
     public function getItem($id){
         //$id = Auth()->user()->client_id;
         $service = new WialonService();
@@ -77,6 +103,19 @@ class DashboardController extends Controller
 
     public function wialon(){
         return view('Client.wialon');
+    }
+
+    public function testLastParams($id){
+        $service = new WialonService();
+        $session_data = $service->getSession();
+        if(isset($session_data['error'])){
+            return response()->json($session_data,500);
+        }
+        $sid = $session_data['session'];
+        $last_msg_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=unit/calc_last_message&params={"unitId":'. $id .',"flags":1}&sid='.$sid;
+        $last_msg = Http::post($last_msg_url);
+        dd($last_msg);
+        return response()->json($last_msg->json());
     }
 
     public function getLastParams($id){

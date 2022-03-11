@@ -206,6 +206,8 @@ Route::prefix('admin')
         Route::get('/report/excel/hotel-elais-nuit','RapportController@hotelElaisNuitExcel');
     });
 
+    Route::get('/test/get_last_params/{id}','App\Http\Controllers\Client\DashboardController@testLastParams');
+
     Route::prefix('client')
     ->namespace('Client')
     ->middleware(['auth','client'])
@@ -220,6 +222,7 @@ Route::prefix('admin')
         Route::get('/unite/data/','UniteController@getData');
         Route::get('/item/get_last_params/{id}','DashboardController@getLastParams');
         //Route::resource('/clients', 'ClientController');
+        Route::get('/test/item/get_last_params/{id}','DashboardController@testLastParams');
 
         Route::get('/rapports', 'RapportController@index');
         Route::get('/compte', 'CompteController@index');
