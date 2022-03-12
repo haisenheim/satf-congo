@@ -86,7 +86,7 @@ function getSensors(){ // construct sensors Select list for selected unit
 	var sens = unit.getSensors(); // get unit's sensors
 	for(var i in sens){
         $("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
-        console.log(sens[i].n + ' : '+sens[i]);
+        console.log(sens[i]);
     } // construct select list
 
 }
