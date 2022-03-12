@@ -52,9 +52,6 @@
 @section('scripts')
 <script>
 
-    $( document ).ready(function() {
-
-        // Print message to log
 function msg(text) { $("#log").prepend(text + "<br/>"); }
 
 function init() { // Execute after login succeed
@@ -118,8 +115,6 @@ $(document).ready(function () {
 		msg("Logged successfully"); init(); // when login suceed then run init() function
 	});
 });
-
-    }
 
 </script>
 @endsection
