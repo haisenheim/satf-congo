@@ -227,6 +227,7 @@ Route::prefix('admin')
         Route::get('/item/load_last_messages/{id}','DashboardController@loadLastMessages');
         //Route::resource('/clients', 'ClientController');
         Route::get('/test/item/get_last_params/{id}','DashboardController@testLastParams');
+        Route::get('/units','DashboardController@getUnits');
 
         Route::get('/rapports', 'RapportController@index');
         Route::get('/compte', 'CompteController@index');
