@@ -97,7 +97,7 @@
     <!-- Main content -->
     <section class="content">
         @yield('content')
-        @yield('scripts');
+        @yield('scripts')
     </section>
     <!-- /.content -->
   </div>
