@@ -208,7 +208,7 @@ Route::prefix('admin')
 
     Route::get('/test/get_last_params/{id}','Client\DashboardController@testLastParams');
     Route::get('/test', function(){
-        return view('Clients/test');
+        return view('Client/test');
     });
 
     Route::prefix('client')
