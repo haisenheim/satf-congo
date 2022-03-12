@@ -221,6 +221,7 @@ Route::prefix('admin')
         Route::post('/unite/data','UniteController@loadData');
         Route::get('/unite/data/','UniteController@getData');
         Route::get('/item/get_last_params/{id}','DashboardController@getLastParams');
+        Route::get('/item/load_last_messages/{id}','DashboardController@loadLastMessages');
         //Route::resource('/clients', 'ClientController');
         Route::get('/test/item/get_last_params/{id}','DashboardController@testLastParams');
 
@@ -243,7 +244,7 @@ Route::prefix('admin')
     });
 
 
-
+//Chargement des messages avec valeurs de capteurs deduits ->https://hst-api.wialon.com/wialon/ajax.html?svc=messages/load_last&params={"itemId":21678398,"loadCount":1,"lastCount":1,"lastTime":1647060932,"flags":0,"flagsMask":0}&sid=31928ef43f1a7c50394229b009b18413
 
 
 
