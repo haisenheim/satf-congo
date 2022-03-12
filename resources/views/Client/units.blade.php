@@ -155,6 +155,7 @@ function init() { // Execute after login succeed
             // bind actions to selects
 		    $("#units").change( getSensors );
 		    $("#sensors").change( getSensorInfo );
+            getSensorData(21678398);
 	});
 }
 
@@ -195,7 +196,7 @@ $(document).ready(function () {
     function (code) { // login callback
         if (code){ msg(wialon.core.Errors.getErrorText(code)); return; } // exit if error code
 		msg("Logged successfully"); init();
-        getSensorData(21678398); // when login suceed then run init() function
+         // when login suceed then run init() function
 	});
 });
 
