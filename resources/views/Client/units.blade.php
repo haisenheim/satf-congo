@@ -101,6 +101,38 @@
 
 function msg(text) { $("#log").prepend(text + "<br/>"); }
 
+function getUnitData(id){
+    var sess = wialon.core.Session.getInstance(); // get instance of current Session
+	var unit = sess.getItem(id); // get unit by id
+	var sens = unit.getSensors(); // get unit's sensors
+	for(var i in sens){
+        $("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
+        console.log(sens[i]);
+    }
+}
+
+function getSensorData(unit_id){ // get and show information about selected Sensor
+	//if(!$("#units").val()){ msg("Select unit"); return;} // exit if no unit selected
+	//if(!$("#sensors").val()) return; // exit if no unit selected
+	var sess = wialon.core.Session.getInstance(); // get instance of current Session
+	var unit = sess.getItem(unit_id); // get unit by id
+
+    var sensors = unit.getSensors(); // get unit's sensors
+	for(var i in sensors){
+        //$("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
+        var sens = unit.getSensor(sensors[i].id); // get sensor by id
+        var result = unit.calculateSensorValue(sens, unit.getLastMessage());
+        //console.log(sensors[i]);
+        console.log(sens[i].n +"--"+result);
+    }
+	var sens = unit.getSensor( $("#sensors").val() ); // get sensor by id
+	// calculate sensor value
+	var result = unit.calculateSensorValue(sens, unit.getLastMessage());
+	if(result == -348201.3876) result = "N/A"; // compare result with invalid sensor value constant
+	// print result message
+	msg("Value of "+ unit.getName() +" <b>'"+ sens.n +"'</b> sensor ("+ sens.t +"): "+ result + " ("+ sens.m +")");
+}
+
 function init() { // Execute after login succeed
 	var sess = wialon.core.Session.getInstance(); // get instance of current Session
 	// flags to specify what kind of data should be returned
@@ -162,7 +194,8 @@ $(document).ready(function () {
 	wialon.core.Session.getInstance().loginToken("b73b4f82d8c8ef7087c80bf2b094fc2c5ACC51C111CA25203A3D0563D904F07E8867DA1B", "", // try to login
     function (code) { // login callback
         if (code){ msg(wialon.core.Errors.getErrorText(code)); return; } // exit if error code
-		msg("Logged successfully"); init(); // when login suceed then run init() function
+		msg("Logged successfully"); init();
+        getUnitData(21678398); // when login suceed then run init() function
 	});
 });
 
