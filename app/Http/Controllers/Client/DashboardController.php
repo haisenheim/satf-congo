@@ -137,8 +137,9 @@ class DashboardController extends Controller
             return response()->json($session_data,500);
         }
         $sid = $session_data['session'];
+        $last_time = \Carbon\Carbon::now()->timestamp;
        // $last_msg_url= 'https://hst-api.wialon.com/wialon/ajax.html?svc=unit/calc_last_message&params={"unitId":'. $id .',"flags":1}&sid='.$sid;
-       $last_msg_url = 'https://hst-api.wialon.com/wialon/ajax.html?svc=messages/load_last&params={"itemId":'. $id .',"loadCount":1,"lastCount":1,"lastTime":0,"flags":0,"flagsMask":0}&sid='.$sid;
+       $last_msg_url = 'https://hst-api.wialon.com/wialon/ajax.html?svc=messages/load_last&params={"itemId":'. $id .',"loadCount":1,"lastCount":1,"lastTime":'. $last_time .',"flags":0,"flagsMask":0}&sid='.$sid;
        $last_msg = Http::post($last_msg_url);
         return response()->json($last_msg->json()['messages'][0]['p']);
     }
