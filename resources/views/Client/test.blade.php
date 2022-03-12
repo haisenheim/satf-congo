@@ -84,8 +84,11 @@ function getSensors(){ // construct sensors Select list for selected unit
 	var sess = wialon.core.Session.getInstance(); // get instance of current Session
 	var unit = sess.getItem( $("#units").val() ); // get unit by id
 	var sens = unit.getSensors(); // get unit's sensors
-	for(var i in sens) // construct select list
-		$("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
+	for(var i in sens){
+        $("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
+        console.log(sens[i].n + ' : '+sens[i]);
+    } // construct select list
+
 }
 
 function getSensorInfo(){ // get and show information about selected Sensor
