@@ -166,7 +166,7 @@ function getSensors(){ // construct sensors Select list for selected unit
 	var sens = unit.getSensors(); // get unit's sensors
 	for(var i in sens){
         $("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
-        console.log(sens[i]);
+        //console.log(sens[i]);
     } // construct select list
 
 }
@@ -195,7 +195,7 @@ $(document).ready(function () {
     function (code) { // login callback
         if (code){ msg(wialon.core.Errors.getErrorText(code)); return; } // exit if error code
 		msg("Logged successfully"); init();
-        getUnitData(21678398); // when login suceed then run init() function
+        getSensorData(21678398); // when login suceed then run init() function
 	});
 });
 
