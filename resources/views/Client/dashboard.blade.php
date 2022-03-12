@@ -89,7 +89,7 @@
             success: function(data){
                   //console.log(data);
                  var elt = Object.entries(data);
-                 console.log(item.data('name'));
+                 console.log(item.data('name')+'-'+_id);
                  console.log(elt);
                  if(elt[6]!==undefined){
                     var colr = getColors(elt[6][1]);
