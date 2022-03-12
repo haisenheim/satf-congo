@@ -116,7 +116,7 @@ function getSensorData(unit_id){ // get and show information about selected Sens
 	//if(!$("#sensors").val()) return; // exit if no unit selected
 	var sess = wialon.core.Session.getInstance(); // get instance of current Session
 	var unit = sess.getItem(unit_id); // get unit by id
-
+    console.log(unit);
     var sensors = unit.getSensors(); // get unit's sensors
 	for(var i in sensors){
         //$("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
