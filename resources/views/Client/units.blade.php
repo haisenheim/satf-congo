@@ -123,14 +123,14 @@ function getSensorData(unit_id){ // get and show information about selected Sens
         var sens = unit.getSensor(sensors[i].id); // get sensor by id
         var result = unit.calculateSensorValue(sens, unit.getLastMessage());
         //console.log(sensors[i]);
-        console.log(sens[i].n +"--"+result);
+        console.log(sensors[i].n +"--"+result);
     }
-	var sens = unit.getSensor( $("#sensors").val() ); // get sensor by id
+	//var sens = unit.getSensor( $("#sensors").val() ); // get sensor by id
 	// calculate sensor value
-	var result = unit.calculateSensorValue(sens, unit.getLastMessage());
-	if(result == -348201.3876) result = "N/A"; // compare result with invalid sensor value constant
+	//var result = unit.calculateSensorValue(sens, unit.getLastMessage());
+	//if(result == -348201.3876) result = "N/A"; // compare result with invalid sensor value constant
 	// print result message
-	msg("Value of "+ unit.getName() +" <b>'"+ sens.n +"'</b> sensor ("+ sens.t +"): "+ result + " ("+ sens.m +")");
+	//msg("Value of "+ unit.getName() +" <b>'"+ sens.n +"'</b> sensor ("+ sens.t +"): "+ result + " ("+ sens.m +")");
 }
 
 function init() { // Execute after login succeed
