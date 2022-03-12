@@ -1,0 +1,125 @@
+
+@extends('layouts.client')
+
+@section('content-header')
+<div class="row mb-2">
+    <div class="col-sm-6">
+      <h1 class="m-0">TEST WIALON PLAYGROUND</h1>
+    </div><!-- /.col -->
+  </div><!-- /.row -->
+@endsection
+
+@section('content')
+@csrf
+  <div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="units">UNITE</label>
+                <select name="" id="units" class="form-control">
+
+                </select>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="sensors">CAPTEURS</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card bg-info">
+                <div id="log" class="card-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <style>
+      .param{
+          font-size: 11px;
+          color:#555;
+      }
+      .param span{
+          font-size: 13px;
+          color: #143b02;
+      }
+  </style>
+
+@endsection
+
+@section('scripts')
+<script>
+
+    $( document ).ready(function() {
+
+        // Print message to log
+function msg(text) { $("#log").prepend(text + "<br/>"); }
+
+function init() { // Execute after login succeed
+	var sess = wialon.core.Session.getInstance(); // get instance of current Session
+	// flags to specify what kind of data should be returned
+	var flags = wialon.item.Item.dataFlag.base |
+	            wialon.item.Unit.dataFlag.sensors |
+	            wialon.item.Unit.dataFlag.lastMessage;
+	sess.loadLibrary("unitSensors"); // load Sensor Library
+	sess.updateDataFlags( // load items to current session
+	    [{type: "type", data: "avl_unit", flags: flags, mode: 0}], // Items specification
+    	function (code) { // updateDataFlags callback
+		    if (code) { msg(wialon.core.Errors.getErrorText(code)); return; } // exit if error code
+
+		    var units = sess.getItems("avl_unit"); // get loaded 'avl_unit's items
+		    if (!units || !units.length){ msg("No units found"); return; } // check if units found
+
+		    for(var i=0; i<units.length; i++) // construct Select list using found units
+			    $("#units").append("<option value='"+ units[i].getId() +"'>"+ units[i].getName() +"</option>");
+
+		    getSensors(); // get Sensors for currently selected unit
+            // bind actions to selects
+		    $("#units").change( getSensors );
+		    $("#sensors").change( getSensorInfo );
+	});
+}
+
+function getSensors(){ // construct sensors Select list for selected unit
+	if(!$("#units").val()){ msg("Select unit"); return;} // exit if no unit selected
+	$("#sensors").html("<option></option>"); // add first empty element
+	var sess = wialon.core.Session.getInstance(); // get instance of current Session
+	var unit = sess.getItem( $("#units").val() ); // get unit by id
+	var sens = unit.getSensors(); // get unit's sensors
+	for(var i in sens) // construct select list
+		$("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
+}
+
+function getSensorInfo(){ // get and show information about selected Sensor
+	if(!$("#units").val()){ msg("Select unit"); return;} // exit if no unit selected
+	if(!$("#sensors").val()) return; // exit if no unit selected
+	var sess = wialon.core.Session.getInstance(); // get instance of current Session
+	var unit = sess.getItem( $("#units").val() ); // get unit by id
+	var sens = unit.getSensor( $("#sensors").val() ); // get sensor by id
+	// calculate sensor value
+	var result = unit.calculateSensorValue(sens, unit.getLastMessage());
+	if(result == -348201.3876) result = "N/A"; // compare result with invalid sensor value constant
+	// print result message
+	msg("Value of "+ unit.getName() +" <b>'"+ sens.n +"'</b> sensor ("+ sens.t +"): "+ result + " ("+ sens.m +")");
+}
+
+// execute when DOM ready
+$(document).ready(function () {
+	msg("Trying to login");
+	wialon.core.Session.getInstance().initSession("https://hst-api.wialon.com"); // init session
+    // For more info about how to generate token check
+    // http://sdk.wialon.com/playground/demo/app_auth_token
+    // Token : b73b4f82d8c8ef7087c80bf2b094fc2c5ACC51C111CA25203A3D0563D904F07E8867DA1B
+	wialon.core.Session.getInstance().loginToken("b73b4f82d8c8ef7087c80bf2b094fc2c5ACC51C111CA25203A3D0563D904F07E8867DA1B", "", // try to login
+    function (code) { // login callback
+        if (code){ msg(wialon.core.Errors.getErrorText(code)); return; } // exit if error code
+		msg("Logged successfully"); init(); // when login suceed then run init() function
+	});
+});
+
+    }
+
+</script>
+@endsection
