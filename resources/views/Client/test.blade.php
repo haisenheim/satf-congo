@@ -16,14 +16,13 @@
         <div class="col-md-3">
             <div class="form-group">
                 <label for="units">UNITE</label>
-                <select name="" id="units" class="form-control">
-
-                </select>
+                <select name="" id="units" class="form-control"></select>
             </div>
         </div>
         <div class="col-md-3">
             <div class="form-group">
                 <label for="sensors">CAPTEURS</label>
+                <select name="" id="sensors" class="form-control"></select>
             </div>
         </div>
         <div class="col-md-6">
