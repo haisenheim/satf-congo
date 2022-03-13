@@ -114,17 +114,24 @@ function getUnitData(id){
 function getSensorData(unit_id){ // get and show information about selected Sensor
 	//if(!$("#units").val()){ msg("Select unit"); return;} // exit if no unit selected
 	//if(!$("#sensors").val()) return; // exit if no unit selected
-	var sess = wialon.core.Session.getInstance(); // get instance of current Session
-	var unit = sess.getItem(unit_id); // get unit by id
-    console.log(unit);
-    var sensors = unit.getSensors(); // get unit's sensors
-	for(var i in sensors){
-        //$("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
-        var sens = unit.getSensor(sensors[i].id); // get sensor by id
-        var result = unit.calculateSensorValue(sens, unit.getLastMessage());
-        //console.log(sensors[i]);
-        console.log(sensors[i].n +"--"+result);
-    }
+	$('.item').each(function(){
+        var item = $(this);
+        var id = item.data('id');
+        var sess = wialon.core.Session.getInstance(); // get instance of current Session
+        var unit = sess.getItem(id); // get unit by id
+        console.log(unit);
+        var sensors = unit.getSensors(); // get unit's sensors
+        for(var i in sensors){
+            //$("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
+            var sens = unit.getSensor(sensors[i].id); // get sensor by id
+            var result = unit.calculateSensorValue(sens, unit.getLastMessage());
+            //console.log(sensors[i]);
+            console.log(sensors[i].n +"--"+result);
+        }
+        console.log('----------------Fin de section ------------------------');
+
+    });
+
 	//var sens = unit.getSensor( $("#sensors").val() ); // get sensor by id
 	// calculate sensor value
 	//var result = unit.calculateSensorValue(sens, unit.getLastMessage());
@@ -155,6 +162,7 @@ function init() { // Execute after login succeed
             // bind actions to selects
 		    $("#units").change( getSensors );
 		    $("#sensors").change( getSensorInfo );
+
             getSensorData(21678398);
 	});
 }
