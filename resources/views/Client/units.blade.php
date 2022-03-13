@@ -135,10 +135,10 @@ function getSensorData(){ // get and show information about selected Sensor
             }
            // if(convertToSlug(sensors[i].n)==='indice-capteur'&&result===1){
                 if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===0){
-                    item.find('.eau_ge').html('<span>EAU: </span><span class="badge badge-success">Pas d\'eau</span>');
+                    item.find('.eau_ge').html('<span>EAU: </span><span style="color:#FFF" class="badge badge-success">Pas d\'eau</span>');
                 }
                 if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===1){
-                    item.find('.eau_ge').html('<span>EAU:</span><span class="badge badge-danger">Eau</span>');
+                    item.find('.eau_ge').html('<span>EAU:</span><span style="color:#FFF" class="badge badge-danger">Eau</span>');
                 }
            // }
             if(convertToSlug(sensors[i].n)==='volume-restant'){
