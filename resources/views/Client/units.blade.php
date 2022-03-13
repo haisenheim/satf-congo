@@ -19,7 +19,7 @@
                     <div class="col-md-3 col-lg-2">
                       {{--   <a href="/client/item/{{ $item['id'] }}">  --}}
                         <div class="card">
-                            <div class="card-header">
+                            <div class="card-header item-header">
                                 <h6 style="font-size: 1vw;" class="card-title">{{ $item['nm'] }}</h6>
                             </div>
                             <div data-id="{{$item['id']}}"  data-name="{{ $item['nm'] }}" class="card-body item">
@@ -133,12 +133,15 @@ function getSensorData(unit_id){ // get and show information about selected Sens
             if(convertToSlug(sensors[i].n)==='tension-dalimentation'){
                 item.find('.tension-alim').text(parseFloat(result).toFixed(0));
             }
+            if(convertToSlug(sensors[i].n)==='indice-capteur'&&result===1){
+                item.find('.eau_ge').html('<span>EAU:</span><span badge badge-success>Pas d\'eau</span>');
+            }
             if(convertToSlug(sensors[i].n)==='volume-restant'){
                 var val = parseFloat(result).toFixed(0);
                 var col = getColors(val);
                 item.find('.percent').text(col.r);
                 item.find('.percent-block').css({'background-color':col.b});
-                item.find('.card>card-header').css({'background':col.b});
+                item.find('.item-header').css({'background':col.b});
             }
         }
         console.log('----------------Fin de section ------------------------');
