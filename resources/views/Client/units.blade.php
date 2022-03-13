@@ -134,8 +134,8 @@ function getSensorData(unit_id){ // get and show information about selected Sens
                 var val = parseFloat(result).toFixed(0);
                 var col = getColors(val);
                 item.find('.percent').text(col.r);
-                item.find('.percent').css({'background-color':col.b,'color':col.f});
-                item.find('.card-header').css({'background-color':col.b,'color':col.f});
+                item.find('.percent-block').css({'background-color':col.b});
+                item.find('.card-header').css({'background-color':col.b});
             }
         }
         console.log('----------------Fin de section ------------------------');
