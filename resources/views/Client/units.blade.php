@@ -130,12 +130,15 @@ function getSensorData(unit_id){ // get and show information about selected Sens
             if(convertToSlug(sensors[i].n)==='niveau-de-carburant-reservoir-1'){
                 item.find('.niv-carb').text(parseFloat(result).toFixed(0));
             }
+            if(convertToSlug(sensors[i].n)==='tension-dalimentation'){
+                item.find('.tension-alim').text(parseFloat(result).toFixed(0));
+            }
             if(convertToSlug(sensors[i].n)==='volume-restant'){
                 var val = parseFloat(result).toFixed(0);
                 var col = getColors(val);
                 item.find('.percent').text(col.r);
                 item.find('.percent-block').css({'background-color':col.b});
-                item.find('.card-header').css({'background-color':col.b});
+                item.find('.card>card-header').css({'background':col.b});
             }
         }
         console.log('----------------Fin de section ------------------------');
