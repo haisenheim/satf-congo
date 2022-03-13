@@ -131,7 +131,11 @@ function getSensorData(unit_id){ // get and show information about selected Sens
                 item.find('.niv-carb').text(parseFloat(result).toFixed(0));
             }
             if(convertToSlug(sensors[i].n)==='volume-restant'){
-                item.find('.percent').text(parseFloat(result).toFixed(0));
+                var val = parseFloat(result).toFixed(0);
+                var col = getColors(val);
+                item.find('.percent').text(col.r);
+                item.find('.percent').css({'background-color':col.b,'color':col.f});
+                item.find('.card-header').css({'background-color':col.b,'color':col.f});
             }
         }
         console.log('----------------Fin de section ------------------------');
@@ -142,6 +146,24 @@ function getSensorData(unit_id){ // get and show information about selected Sens
         return Text.toLowerCase()
                     .replace(/ /g, '-')
                     .replace(/[^\w-]+/g, '');
+    }
+
+    function getColors(value){
+        var r = parseFloat(value)>100?100:parseFloat(value);
+        var ret = {};
+        if(r>= 0 && r<25){
+            ret = {'b':'#ff4444','f':'#cc0000','r':r.toFixed(0)+' %'}
+            //console.log('rouge');
+        }
+        if(r>= 25 && r<50){
+            ret = {'b':'#ffbb33','f':'#ff8800','r':r.toFixed(0)+' %'}
+           // console.log('jaune');
+        }
+        if(r>= 50 && r<=100){
+            ret = {'b':'#00c851','f':'#007e33','r':r.toFixed(0)+' %'}
+            //console.log('vert');
+        }
+        return ret;
     }
 
 	//var sens = unit.getSensor( $("#sensors").val() ); // get sensor by id
