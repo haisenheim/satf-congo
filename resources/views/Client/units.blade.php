@@ -128,7 +128,10 @@ function getSensorData(unit_id){ // get and show information about selected Sens
             console.log(convertToSlug(sensors[i].n));
             console.log(sensors[i].n +"--"+result+sensors[i].m);
             if(convertToSlug(sensors[i].n)==='niveau-de-carburant-reservoir-1'){
-                item.find('.niv-carb').text(result+' L');
+                item.find('.niv-carb').text(parseFloat(result).toFixed(0));
+            }
+            if(convertToSlug(sensors[i].n)==='volume-restant'){
+                item.find('.percent').text(parseFloat(result).toFixed(0));
             }
         }
         console.log('----------------Fin de section ------------------------');
