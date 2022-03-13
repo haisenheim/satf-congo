@@ -133,14 +133,14 @@ function getSensorData(unit_id){ // get and show information about selected Sens
             if(convertToSlug(sensors[i].n)==='tension-dalimentation'){
                 item.find('.tension-alim').text(parseFloat(result).toFixed(0));
             }
-            if(convertToSlug(sensors[i].n)==='indice-capteur'&&result===1){
-                    if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===0){
+           // if(convertToSlug(sensors[i].n)==='indice-capteur'&&result===1){
+                if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===0){
                     item.find('.eau_ge').html('<span>EAU:</span><span class="badge badge-success">Pas d\'eau</span>');
                 }
-                    if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===1){
+                if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===1){
                     item.find('.eau_ge').html('<span>EAU:</span><span class="badge badge-danger">Eau</span>');
                 }
-            }
+           // }
             if(convertToSlug(sensors[i].n)==='volume-restant'){
                 var val = parseFloat(result).toFixed(0);
                 var col = getColors(val);
