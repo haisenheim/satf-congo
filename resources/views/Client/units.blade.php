@@ -125,12 +125,18 @@ function getSensorData(unit_id){ // get and show information about selected Sens
             //$("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
             var sens = unit.getSensor(sensors[i].id); // get sensor by id
             var result = unit.calculateSensorValue(sens, unit.getLastMessage());
-            //console.log(sensors[i]);
-            console.log(sensors[i].n +"--"+result);
+            console.log(convertToSlug(sensors[i].n));
+            console.log(sensors[i].n +"--"+result+sensors[i].m);
         }
         console.log('----------------Fin de section ------------------------');
 
     });
+
+    function convertToSlug(Text) {
+        return Text.toLowerCase()
+                    .replace(/ /g, '-')
+                    .replace(/[^\w-]+/g, '');
+    }
 
 	//var sens = unit.getSensor( $("#sensors").val() ); // get sensor by id
 	// calculate sensor value
