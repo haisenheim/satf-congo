@@ -133,12 +133,19 @@ function getSensorData(){ // get and show information about selected Sensor
             if(convertToSlug(sensors[i].n)==='tension-dalimentation'){
                 item.find('.tension-alim').text(parseFloat(result).toFixed(0));
             }
-           // if(convertToSlug(sensors[i].n)==='indice-capteur'&&result===1){
+           // ge-allumteint if(convertToSlug(sensors[i].n)==='indice-capteur'&&result===1){
                 if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===0){
-                    item.find('.eau_ge').html('<span>EAU: </span><span style="color:#FFF" class="badge badge-success">Pas d\'eau</span>');
+                    item.find('.eau_ge').html('<span>PRESENCE D\'EAU: </span><span style="color:#FFF" class="badge badge-success">Pas d\'eau</span>');
                 }
                 if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===1){
-                    item.find('.eau_ge').html('<span>EAU:</span><span style="color:#FFF" class="badge badge-danger">Eau</span>');
+                    item.find('.eau_ge').html('<span>PRESENCE D\'EAU:</span><span style="color:#FFF" class="badge badge-danger">Eau</span>');
+                }
+
+                if(convertToSlug(sensors[i].n)==='ge-allumteint'&&result===1){
+                    item.find('.eau_ge').html('<span>GE: </span><span style="color:#FFF" class="badge badge-success">allumé</span>');
+                }
+                if(convertToSlug(sensors[i].n)==='ge-allumteint'&&result===0){
+                    item.find('.eau_ge').html('<span>GE:</span><span style="color:#FFF" class="badge badge-danger">éteint</span>');
                 }
            // }
             if(convertToSlug(sensors[i].n)==='volume-restant'){
@@ -146,7 +153,7 @@ function getSensorData(){ // get and show information about selected Sensor
                 var col = getColors(val);
                 item.find('.percent').text(col.r);
                 item.find('.percent-block').css({'background-color':col.b});
-                item.find('.item-header').css({'background':col.b});
+                item.parent().find('.item-header').css({'background':col.b, 'color':'#FFF'});
             }
         }
         console.log('----------------Fin de section ------------------------');
