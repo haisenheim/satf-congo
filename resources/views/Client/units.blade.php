@@ -111,7 +111,7 @@ function getUnitData(id){
     }
 }
 
-function getSensorData(unit_id){ // get and show information about selected Sensor
+function getSensorData(){ // get and show information about selected Sensor
 	//if(!$("#units").val()){ msg("Select unit"); return;} // exit if no unit selected
 	//if(!$("#sensors").val()) return; // exit if no unit selected
 	$('.item').each(function(){
@@ -135,7 +135,7 @@ function getSensorData(unit_id){ // get and show information about selected Sens
             }
            // if(convertToSlug(sensors[i].n)==='indice-capteur'&&result===1){
                 if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===0){
-                    item.find('.eau_ge').html('<span>EAU:</span><span class="badge badge-success">Pas d\'eau</span>');
+                    item.find('.eau_ge').html('<span>EAU: </span><span class="badge badge-success">Pas d\'eau</span>');
                 }
                 if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===1){
                     item.find('.eau_ge').html('<span>EAU:</span><span class="badge badge-danger">Eau</span>');
@@ -208,7 +208,11 @@ function init() { // Execute after login succeed
 		    $("#units").change( getSensors );
 		    $("#sensors").change( getSensorInfo );
 
-            getSensorData(21678398);
+            getSensorData();
+            setInterval(
+            ()=>{
+                getSensorData();
+            },30000);
 	});
 }
 
