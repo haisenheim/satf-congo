@@ -87,10 +87,15 @@
   <!-- Content Wrapper. Contains page content -->
   <div style="background: #fff" class="content-wrapper">
     <!-- Content Header (Page header) -->
-    <div style="object-fit:cover; margin-bottom:25px; height:190px; background: url('{{ asset('img/banniere.png')}}'); background-repeat: no-repeat;background-position:center;" class="content-header">
-      <div class="container-fluid">
-        @yield('content-header')
-      </div><!-- /.container-fluid -->
+    <div style="margin-bottom:25px; height:200px;" class="content-header">
+        <div class="row">
+            <div style="object-fit:cover;height:190px; background: url('{{ asset('img/logo.png')}}'); background-repeat: no-repeat;background-position:center;" class="col-lg-2 col-md-3 col-sm-12">
+
+            </div>
+            <div style="object-fit:cover;height:190px; background: url('{{ asset('img/header.png')}}'); background-repeat: no-repeat;background-position:center;" class="col-lg-10 col-md-9 col-sm-12">
+
+            </div>
+        </div>
     </div>
     <!-- /.content-header -->
 
