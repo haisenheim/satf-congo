@@ -4,7 +4,7 @@
 @section('content-header')
 <div class="row mb-2">
     <div class="col-sm-6">
-      <h1 class="m-0">TABLEAU DE BORD DES UNITES</h1>
+
     </div><!-- /.col -->
 </div><!-- /.row -->
 @endsection
@@ -148,10 +148,10 @@ function getSensorData(){ // get and show information about selected Sensor
             }
            // ge-allumteint if(convertToSlug(sensors[i].n)==='indice-capteur'&&result===1){
                 if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===0){
-                    item.find('.eau_ge').html('<span>PRESENCE D\'EAU: </span><span style="color:#FFF" class="badge badge-success">Pas d\'eau</span>');
+                    item.find('.eau_ge').html('<span>CAPTEUR D\'EAU: </span><span style="color:#FFF" class="badge badge-success">Pas d’eau</span>');
                 }
                 if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===1){
-                    item.find('.eau_ge').html('<span>PRESENCE D\'EAU:</span><span style="color:#FFF" class="badge badge-danger">Eau</span>');
+                    item.find('.eau_ge').html('<span>CAPTEUR D\'EAU:</span><span style="color:#FFF" class="badge badge-danger">Eau détectée</span>');
                 }
 
                 if(convertToSlug(sensors[i].n)==='ge-allumteint'&&result===1){
