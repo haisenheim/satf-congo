@@ -2,11 +2,11 @@
 @extends('layouts.client')
 
 @section('content-header')
-<div class="row mb-2">
+<div class="row mb-2" style="object-fit:cover; background: {{ asset('img/banniere.png')}}">
     <div class="col-sm-6">
       <h1 class="m-0">TABLEAU DE BORD DES UNITES</h1>
     </div><!-- /.col -->
-  </div><!-- /.row -->
+</div><!-- /.row -->
 @endsection
 
 @section('content')
