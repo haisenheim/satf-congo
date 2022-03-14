@@ -40,6 +40,7 @@
 
                                         <p class="param">TENS. ALIM. : <span class="pm-3 tension-alim"></span><span style="font-weight: bold">V</span></p>
                                         <p class="param">NIV. CARBURANT : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
+                                        <p class="param">VOL. A PREVOIR : <span class="pm-2 vol-prev"></span><span style="font-weight: bold">L</span></p>
                                         <p style="display: none" class="param">TENS. ALIMENTATION BAT. Int. : <span class="pm-4"></span></p>
 
                                         <p style="display: none" class="param">SIGNAL GSM : <span class="pm-6"></span></p>
@@ -127,8 +128,14 @@ function getSensorData(){ // get and show information about selected Sensor
             var result = unit.calculateSensorValue(sens, unit.getLastMessage());
             console.log(convertToSlug(sensors[i].n));
             console.log(sensors[i].n +"--"+result+sensors[i].m);
+            var v1 = 0;
+            var v2 = 0;
             if(convertToSlug(sensors[i].n)==='niveau-de-carburant-reservoir-1'){
                 item.find('.niv-carb').text(parseFloat(result).toFixed(0));
+                v2 = parseFloat(result).toFixed(0);
+            }
+            if(convertToSlug(sensors[i].n)==='volume-de-la-cuve'){
+                v1 = parseFloat(result).toFixed(0);
             }
             if(convertToSlug(sensors[i].n)==='tension-dalimentation'){
                 item.find('.tension-alim').text(parseFloat(result).toFixed(0));
@@ -147,7 +154,8 @@ function getSensorData(){ // get and show information about selected Sensor
                 if(convertToSlug(sensors[i].n)==='ge-allumteint'&&result===0){
                     item.find('.eau_ge').html('<span>GE:</span><span style="color:#FFF" class="badge badge-danger">éteint</span>');
                 }
-           // }
+                item.find('.vol-prev').text(v1-v2);
+           //vol-prev }
             if(convertToSlug(sensors[i].n)==='volume-restant'){
                 var val = parseFloat(result).toFixed(0);
                 var col = getColors(val);
