@@ -92,7 +92,7 @@
             <div style="object-fit:cover;height:190px; background: url('{{ asset('img/logo.png')}}'); background-repeat: no-repeat;background-position:center; background-size:contain;" class="col-lg-2 col-md-3 col-sm-12">
 
             </div>
-            <div style="object-fit:cover;height:190px; background: url('{{ asset('img/header.png')}}'); background-repeat: no-repeat;background-position:center; background-size:contain;" class="col-lg-10 col-md-9 col-sm-12">
+            <div style="object-fit:cover;height:190px; background: url('{{ asset('img/head.png')}}'); background-repeat: no-repeat;background-position:center; background-size:contain;" class="col-lg-10 col-md-9 col-sm-12">
 
             </div>
         </div>
