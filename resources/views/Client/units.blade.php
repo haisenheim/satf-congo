@@ -154,7 +154,7 @@ function getSensorData(){ // get and show information about selected Sensor
                 if(convertToSlug(sensors[i].n)==='ge-allumteint'&&result===0){
                     item.find('.eau_ge').html('<span>GE:</span><span style="color:#FFF" class="badge badge-danger">éteint</span>');
                 }
-                item.find('.vol-prev').text(v1-v2);
+
            //vol-prev }
             if(convertToSlug(sensors[i].n)==='volume-restant'){
                 var val = parseFloat(result).toFixed(0);
@@ -164,6 +164,7 @@ function getSensorData(){ // get and show information about selected Sensor
                 item.parent().find('.item-header').css({'background':col.b, 'color':'#FFF'});
             }
         }
+        item.find('.vol-prev').text(v1-v2);
         console.log('----------------Fin de section ------------------------');
 
     });
