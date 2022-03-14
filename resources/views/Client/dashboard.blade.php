@@ -16,6 +16,7 @@
         @foreach ($units as $unit)
             <?php $item = $unit['item'] ?>
                 <input type="hidden" class="unit_id" value="{{$item['id']}}">
+                    @if($item['id']!=23387040)
                     <div class="col-md-3 col-lg-2">
                       {{--   <a href="/client/item/{{ $item['id'] }}">  --}}
                         <div class="card">
@@ -53,7 +54,7 @@
                         </div>
                         {{-- </a> --}}
                     </div>
-
+                    @endif
           @endforeach
       </div>
   </div>
