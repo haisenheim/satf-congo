@@ -148,17 +148,17 @@ function getSensorData(){ // get and show information about selected Sensor
             }
            // ge-allumteint if(convertToSlug(sensors[i].n)==='indice-capteur'&&result===1){
                 if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===0){
-                    item.find('.eau_ge').html('<span class="param">CAPTEUR D\'EAU: </span><span style="color:#FFF" class="badge badge-success">Pas d’eau</span>');
+                    item.find('.eau_ge').html('<span style="font-size:11px">CAPTEUR D\'EAU: </span><span style="color:#FFF" class="badge badge-success">Pas d’eau</span>');
                 }
                 if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===1){
-                    item.find('.eau_ge').html('<span class="param">CAPTEUR D\'EAU: </span><span style="color:#FFF" class="badge badge-danger">Eau détectée</span>');
+                    item.find('.eau_ge').html('<span style="font-size:11px">CAPTEUR D\'EAU: </span><span style="color:#FFF" class="badge badge-danger">Eau détectée</span>');
                 }
 
                 if(convertToSlug(sensors[i].n)==='ge-allumteint'&&result===1){
-                    item.find('.eau_ge').html('<span class="param">GE: </span><span style="color:#FFF" class="badge badge-success">allumé</span>');
+                    item.find('.eau_ge').html('<span style="font-size:11px">GE: </span><span style="color:#FFF" class="badge badge-success">allumé</span>');
                 }
                 if(convertToSlug(sensors[i].n)==='ge-allumteint'&&result===0){
-                    item.find('.eau_ge').html('<span class="param">GE: </span><span style="color:#FFF" class="badge badge-danger">éteint</span>');
+                    item.find('.eau_ge').html('<span style="font-size:11px">GE: </span><span style="color:#FFF" class="badge badge-danger">éteint</span>');
                 }
 
            //vol-prev }
