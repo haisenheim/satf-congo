@@ -87,12 +87,12 @@
   <!-- Content Wrapper. Contains page content -->
   <div style="background: #fff" class="content-wrapper">
     <!-- Content Header (Page header) -->
-    <div style="margin-bottom:25px; height:200px;" class="content-header">
+    <div style="margin-bottom:25px; height:250px;" class="content-header">
         <div class="row">
-            <div style="object-fit:cover;height:190px; background: url('{{ asset('img/logo.png')}}'); background-repeat: no-repeat;background-position:center; background-size:contain;" class="col-lg-2 col-md-3 col-sm-12">
+            <div style="object-fit:cover;height:250px; background: url('{{ asset('img/logo.png')}}'); background-repeat: no-repeat;background-position:center; background-size:contain;" class="col-lg-2 col-md-3 col-sm-12">
 
             </div>
-            <div style="object-fit:cover;height:190px; background: url('{{ asset('img/head.png')}}'); background-repeat: no-repeat;background-position:center; background-size:contain;" class="col-lg-10 col-md-9 col-sm-12">
+            <div style="object-fit:cover;height:250px; background: url('{{ asset('img/head.png')}}'); background-repeat: no-repeat;background-position:center; background-size:contain;" class="col-lg-10 col-md-9 col-sm-12">
 
             </div>
         </div>
