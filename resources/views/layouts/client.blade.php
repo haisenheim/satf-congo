@@ -87,7 +87,7 @@
   <!-- Content Wrapper. Contains page content -->
   <div style="background: #fff" class="content-wrapper">
     <!-- Content Header (Page header) -->
-    <div style="object-fit:cover; margin-bottom:10px; height:190px; background: url('{{ asset('img/banniere.png')}}'); background-repeat: no-repeat;" class="content-header">
+    <div style="object-fit:cover; margin-bottom:10px; height:190px; background: url('{{ asset('img/banniere.png')}}'); background-repeat: no-repeat;background-position:center;" class="content-header">
       <div class="container-fluid">
         @yield('content-header')
       </div><!-- /.container-fluid -->
