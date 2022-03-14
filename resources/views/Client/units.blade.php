@@ -121,15 +121,17 @@ function getSensorData(){ // get and show information about selected Sensor
         var sess = wialon.core.Session.getInstance(); // get instance of current Session
         var unit = sess.getItem(id); // get unit by id
         console.log(unit);
-        var sensors = unit.getSensors(); // get unit's sensors
+        var sensors = unit.getSensors();
+         // get unit's sensors
+        var v1 = 0;
+        var v2 = 0;
         for(var i in sensors){
             //$("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
             var sens = unit.getSensor(sensors[i].id); // get sensor by id
             var result = unit.calculateSensorValue(sens, unit.getLastMessage());
             console.log(convertToSlug(sensors[i].n));
             console.log(sensors[i].n +"--"+result+sensors[i].m);
-            var v1 = 0;
-            var v2 = 0;
+
             if(convertToSlug(sensors[i].n)==='niveau-de-carburant-reservoir-1'){
                 item.find('.niv-carb').text(parseFloat(result).toFixed(0));
                 v2 = parseFloat(result).toFixed(0);
