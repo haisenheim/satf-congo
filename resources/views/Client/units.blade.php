@@ -93,6 +93,10 @@
           font-size: 13px;
           color: #143b02;
       }
+
+      .item p{
+          margin-bottom:0
+      }
   </style>
 
 @endsection
