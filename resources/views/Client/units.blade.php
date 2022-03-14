@@ -36,7 +36,7 @@
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12">
                                         <p style="display: none" class="param">IGNITION ON/OFF: <span class="p-1"></span></p>
-                                        <p class="param eau_ge">GE A/E : <span  class="ge badge" style="color: #FFFFFF"></span></p>
+                                        <p class="param eau_ge"><span  class="ge badge" style="color: #FFFFFF"></span></p>
 
                                         <p class="param">TENS. ALIM. : <span class="pm-3 tension-alim"></span><span style="font-weight: bold">V</span></p>
                                         <p class="param">NIV. CARBURANT : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
@@ -148,17 +148,17 @@ function getSensorData(){ // get and show information about selected Sensor
             }
            // ge-allumteint if(convertToSlug(sensors[i].n)==='indice-capteur'&&result===1){
                 if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===0){
-                    item.find('.eau_ge').html('<span>CAPTEUR D\'EAU: </span><span style="color:#FFF" class="badge badge-success">Pas d’eau</span>');
+                    item.find('.eau_ge').html('<span class="param">CAPTEUR D\'EAU: </span><span style="color:#FFF" class="badge badge-success">Pas d’eau</span>');
                 }
                 if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===1){
-                    item.find('.eau_ge').html('<span>CAPTEUR D\'EAU: </span><span style="color:#FFF" class="badge badge-danger">Eau détectée</span>');
+                    item.find('.eau_ge').html('<span class="param">CAPTEUR D\'EAU: </span><span style="color:#FFF" class="badge badge-danger">Eau détectée</span>');
                 }
 
                 if(convertToSlug(sensors[i].n)==='ge-allumteint'&&result===1){
-                    item.find('.eau_ge').html('<span>GE: </span><span style="color:#FFF" class="badge badge-success">allumé</span>');
+                    item.find('.eau_ge').html('<span class="param">GE: </span><span style="color:#FFF" class="badge badge-success">allumé</span>');
                 }
                 if(convertToSlug(sensors[i].n)==='ge-allumteint'&&result===0){
-                    item.find('.eau_ge').html('<span>GE: </span><span style="color:#FFF" class="badge badge-danger">éteint</span>');
+                    item.find('.eau_ge').html('<span class="param">GE: </span><span style="color:#FFF" class="badge badge-danger">éteint</span>');
                 }
 
            //vol-prev }
