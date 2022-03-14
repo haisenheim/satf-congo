@@ -40,7 +40,7 @@
 
                                         <p class="param">TENS. ALIM. : <span class="pm-3 tension-alim"></span><span style="font-weight: bold">V</span></p>
                                         <p class="param">NIV. CARBURANT : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
-                                        <p class="param">VOL. A PREVOIR : <span class="pm-2 vol-prev"></span><span style="font-weight: bold">L</span></p>
+                                        <p class="param">VOLUME A PREVOIR : <span class="pm-2 vol-prev"></span><span style="font-weight: bold">L</span></p>
                                         <p style="display: none" class="param">TENS. ALIMENTATION BAT. Int. : <span class="pm-4"></span></p>
 
                                         <p style="display: none" class="param">SIGNAL GSM : <span class="pm-6"></span></p>
