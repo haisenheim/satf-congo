@@ -4,25 +4,25 @@
 @section('content-header')
 <div class="row mb-2">
     <div class="col-sm-6">
-      <h1 class="m-0">TABLEAU DE BORD</h1>
+
     </div><!-- /.col -->
-  </div><!-- /.row -->
+</div><!-- /.row -->
 @endsection
 
 @section('content')
+@csrf
   <div class="container-fluid">
-        <div class="row">
-            @foreach ($units as  $unit)
-                    <?php $item = $unit['item']; $tab = explode('-',$item['nm']); $str = trim(end($tab)); $capa = explode(" ",$str); $cp = isset($capa[0])?trim($capa[0]):0;  ?>
-
-                    <input type="hidden" class="unit_id" value="{{$item['id']}}">
+      <div class="row">
+        @foreach ($units as $unit)
+            <?php $item = $unit['item'] ?>
+                <input type="hidden" class="unit_id" value="{{$item['id']}}">
                     <div class="col-md-3 col-lg-2">
                       {{--   <a href="/client/item/{{ $item['id'] }}">  --}}
                         <div class="card">
-                            <div class="card-header">
+                            <div class="card-header item-header">
                                 <h6 style="font-size: 1vw;" class="card-title">{{ $item['nm'] }}</h6>
                             </div>
-                            <div data-id="{{$item['id']}}" data-volume = {{$cp}} data-name="{{ $item['nm'] }}" class="card-body item">
+                            <div data-id="{{$item['id']}}"  data-name="{{ $item['nm'] }}" class="card-body item">
                                 <div class="row">
                                     <div class="col-md-6 col-lg-6 col-sm-12">
                                         <img height="75" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
@@ -36,10 +36,11 @@
                                     </div>
                                     <div class="col-lg-12 col-md-12 col-sm-12">
                                         <p style="display: none" class="param">IGNITION ON/OFF: <span class="p-1"></span></p>
-                                        <p class="param eau_ge">GE A/E : <span  class="ge badge" style="color: #FFFFFF"></span></p>
+                                        <p class="param eau_ge"><span  class="ge badge" style="color: #FFFFFF"></span></p>
 
                                         <p class="param">TENS. ALIM. : <span class="pm-3 tension-alim"></span><span style="font-weight: bold">V</span></p>
                                         <p class="param">NIV. CARBURANT : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
+                                        <p class="param">VOLUME A PREVOIR : <span class="pm-2 vol-prev"></span><span style="font-weight: bold">L</span></p>
                                         <p style="display: none" class="param">TENS. ALIMENTATION BAT. Int. : <span class="pm-4"></span></p>
 
                                         <p style="display: none" class="param">SIGNAL GSM : <span class="pm-6"></span></p>
@@ -52,9 +53,9 @@
                         </div>
                         {{-- </a> --}}
                     </div>
-            @endforeach
-        </div>
-        @csrf
+
+          @endforeach
+      </div>
   </div>
 
   <style>
@@ -66,6 +67,10 @@
           font-size: 13px;
           color: #143b02;
       }
+
+      .item p{
+          margin-bottom:0
+      }
   </style>
 
 @endsection
@@ -73,134 +78,85 @@
 @section('scripts')
 <script>
 
-    $( document ).ready(function() {
+function msg(text) { $("#log").prepend(text + "<br/>"); }
 
-        setInterval(
-            ()=>{
+function getUnitData(id){
+    var sess = wialon.core.Session.getInstance(); // get instance of current Session
+	var unit = sess.getItem(id); // get unit by id
+	var sens = unit.getSensors(); // get unit's sensors
+	for(var i in sens){
+        $("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
+        console.log(sens[i]);
+    }
+}
 
-        $('.item').each(function(){
-            var item = $(this);
-            var _id = $(this).data('id');
-           // console.log(item.data('name'));
-        $.ajax({
-            url:'/client/item/get_last_params/'+_id,
-            dataType:'json',
-            type:'get',
-            success: function(data){
-                  //console.log(data);
-                 var elt = Object.entries(data);
-                 console.log(item.data('name')+'-'+_id);
-                 console.log(elt);
-                 if(elt[6]!==undefined){
-                    var colr = getColors(elt[6][1]);
-                 }else{
-                    var colr = getColors(0);
-                 }
+function getSensorData(){ // get and show information about selected Sensor
+	//if(!$("#units").val()){ msg("Select unit"); return;} // exit if no unit selected
+	//if(!$("#sensors").val()) return; // exit if no unit selected
+	$('.item').each(function(){
+        var item = $(this);
+        var id = item.data('id');
+        var sess = wialon.core.Session.getInstance(); // get instance of current Session
+        var unit = sess.getItem(id); // get unit by id
+        console.log(unit);
+        var sensors = unit.getSensors();
+         // get unit's sensors
+        var v1 = 0;
+        var v2 = 0;
+        for(var i in sensors){
+            //$("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
+            var sens = unit.getSensor(sensors[i].id); // get sensor by id
+            var result = unit.calculateSensorValue(sens, unit.getLastMessage());
+            console.log(convertToSlug(sensors[i].n));
+            console.log(sensors[i].n +"--"+result+sensors[i].m);
 
-                 item.parent().css({'background':'#ffffff'});
-                 item.find('.percent-block').css({'background':colr.b});
-                 //item.find('.percent').text(colr.r);
-                 item.find('.percent').text(elt[6]!==undefined?parseFloat(elt[6][1]).toFixed(0):'-');
-                 item.find('.percent').css({'color':'#FFFFFF'});
-                 item.parent().find('.card-header').css({'color':'#FFFFFF','background':colr.b});
-
-                 /*for(var i in elt){
-                     //console.log(i);
-                    item.find('.pm-'+elt[i][0]).text(parseFloat(elt[i][1]).toFixed(0));
-                    item.find('.pm-'+elt[i][0]).css({'color':'#333333','font-weight':'bold'});
-                    if(elt[i][0]==5){
-                        if(elt[i][1]==0){
-                            item.find('.pm-5').text("éteint");
-                            item.find('.pm-5').addClass('badge-danger');
-                        }else{
-                            item.find('.pm-5').text("allumé");
-                            item.find('.pm-5').addClass('badge-success');
-                        }
-                        item.find('.pm-5').css({'color':'#FFFFFF','font-weight':'bold'});
-
-                    }
-                 }*/
-                 if(elt[8]!==undefined){
-                 if(elt[8][1]==2){
-                   // $('.eau_ge').html('GE A/E : <span id="'+ _id +'_ge" data-value="'+elt[2][1]+'" class="ge badge" style="color: #FFFFFF"></span>');
-
-                    if(elt[4][1]==0){
-                        $('#'+_id+'_ge').text("éteint");
-                        $('#'+_id+'_ge').addClass('badge badge-danger');
-                    }
-                    else{
-                        $('#'+_id+'_ge').text("allumé");
-                        $('#'+_id+'_ge').addClass('badge badge-success');
-                    }
+            if(convertToSlug(sensors[i].n)==='niveau-de-carburant-reservoir-1'){
+                item.find('.niv-carb').text(parseFloat(result).toFixed(0));
+                v2 = parseFloat(result).toFixed(0);
+            }
+            if(convertToSlug(sensors[i].n)==='volume-de-la-cuve'){
+                v1 = parseFloat(result).toFixed(0);
+            }
+            if(convertToSlug(sensors[i].n)==='tension-dalimentation'){
+                item.find('.tension-alim').text(parseFloat(result).toFixed(0));
+            }
+           // ge-allumteint if(convertToSlug(sensors[i].n)==='indice-capteur'&&result===1){
+                if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===0){
+                    item.find('.eau_ge').html('<span style="font-size:11px">CAPTEUR D\'EAU: </span><span style="color:#FFF" class="badge badge-success">Pas d’eau</span>');
                 }
-                if(elt[8][1]==1){
-                   // $('.eau_ge').html('Capteur EAU : <span id="'+ _id +'_eau" data-value="'+elt[2][1]+'" class="eau badge" style="color: #FFFFFF"></span>');
-
-                    if(elt[4][1]==0){
-                    $('#'+_id+'_eau').text("Pas d'eau");
-                    $('#'+_id+'_eau').addClass('badge badge-success');
-                    }
-                    else{
-                        $('#'+_id+'_eau').text("Eau detectée");
-                        $('#'+_id+'_eau').addClass('badge badge-danger');
-                    }
-                }
+                if(convertToSlug(sensors[i].n)==='capteur-detection-eau'&&result===1){
+                    item.find('.eau_ge').html('<span style="font-size:11px">CAPTEUR D\'EAU: </span><span style="color:#FFF" class="badge badge-danger">Eau détectée</span>');
                 }
 
-                item.find('.niv-carb').text(parseFloat(elt[1][1]).toFixed(0));
-                item.find('.tension-alim').text(parseFloat(elt[2][1]).toFixed(0));
-            },
-            error: function(){
-                console.log('something went wrong !!!');
-            }
-        });
+                if(convertToSlug(sensors[i].n)==='ge-allumteint'&&result===1){
+                    item.find('.eau_ge').html('<span style="font-size:11px">GE: </span><span style="color:#FFF" class="badge badge-success">allumé</span>');
+                }
+                if(convertToSlug(sensors[i].n)==='ge-allumteint'&&result===0){
+                    item.find('.eau_ge').html('<span style="font-size:11px">GE: </span><span style="color:#FFF" class="badge badge-danger">éteint</span>');
+                }
 
-        $('.ge').each(function(){
-            var value = $(this).data('value');
-            console.log('after ajax');
-            if(value==0){
-                $(this).text("éteint");
-                $(this).addClass('badge badge-danger');
+           //vol-prev }
+            if(convertToSlug(sensors[i].n)==='volume-restant'){
+                var val = parseFloat(result).toFixed(0);
+                var col = getColors(val);
+                item.find('.percent').text(col.r);
+                item.find('.percent-block').css({'background-color':col.b});
+                item.parent().find('.item-header').css({'background':col.b, 'color':'#FFF'});
             }
-            else{
-                $(this).text("allumé");
-                $(this).addClass('badge badge-success');
-            }
-        });
+        }
+        item.find('.vol-prev').text(v1-v2);
+        console.log('----------------Fin de section ------------------------');
 
-        $('.eau').each(function(){
-            var value = $(this).data('value');
-            console.log('after ajax');
-            if(value==0){
-                $(this).text("Pas d'eau");
-                $(this).addClass('badge badge-success');
-            }
-            else{
-                $(this).text("Eau");
-                $(this).addClass('badge badge-danger');
-            }
-        });
-
-            /*for(var elt in result){
-                item.find('.p-'+elt).text(result[elt]);
-                console.log(elt +" : "+result[elt]);
-            }*/
-
-
-        });
-                },
-        30000);
     });
 
+    function convertToSlug(Text) {
+        return Text.toLowerCase()
+                    .replace(/ /g, '-')
+                    .replace(/[^\w-]+/g, '');
+    }
+
     function getColors(value){
-       // var m = parseFloat(max);
-       // var vol = parseFloat(value);
-        //var r = vol/m * 100;
         var r = parseFloat(value)>100?100:parseFloat(value);
-        //console.log('-------------');
-        //console.log("max : "+m);
-        //console.log("valeur : "+vol);
-        //console.log("porcentage : "+r);
         var ret = {};
         if(r>= 0 && r<25){
             ret = {'b':'#ff4444','f':'#cc0000','r':r.toFixed(0)+' %'}
@@ -217,32 +173,85 @@
         return ret;
     }
 
-    function getData(_id){
+	//var sens = unit.getSensor( $("#sensors").val() ); // get sensor by id
+	// calculate sensor value
+	//var result = unit.calculateSensorValue(sens, unit.getLastMessage());
+	//if(result == -348201.3876) result = "N/A"; // compare result with invalid sensor value constant
+	// print result message
+	//msg("Value of "+ unit.getName() +" <b>'"+ sens.n +"'</b> sensor ("+ sens.t +"): "+ result + " ("+ sens.m +")");
+}
 
-        var result;
-        $.ajax({
-            url:'/client/item/get_last_params/'+_id,
-            dataType:'json',
-            type:'get',
-            //data:{id:_id,_token:$("input[name='_token']").val()},
-            success: function(data){
-                 var elt = Object.entries(data);
-                 //console.log(elt);
-                for(var i in elt){
-                     result.push(elt[i]);
-                    // console.log(i + " : " );
-                     //console.log(elt[i]);
-                 }
+function init() { // Execute after login succeed
+	var sess = wialon.core.Session.getInstance(); // get instance of current Session
+	// flags to specify what kind of data should be returned
+	var flags = wialon.item.Item.dataFlag.base |
+	            wialon.item.Unit.dataFlag.sensors |
+	            wialon.item.Unit.dataFlag.lastMessage;
+	sess.loadLibrary("unitSensors"); // load Sensor Library
+	sess.updateDataFlags( // load items to current session
+	    [{type: "type", data: "avl_unit", flags: flags, mode: 0}], // Items specification
+    	function (code) { // updateDataFlags callback
+		    if (code) { msg(wialon.core.Errors.getErrorText(code)); return; } // exit if error code
+/*
+		    var units = sess.getItems("avl_unit"); // get loaded 'avl_unit's items
+		    if (!units || !units.length){ msg("No units found"); return; } // check if units found
 
-            },
-            error: function(){
-                console.log('something went wrong !!!');
-            }
-        });
-        //console.log("result after ajax : ")
-        //console.log(result);
-        return result;
-    }
+		    for(var i=0; i<units.length; i++) // construct Select list using found units
+			    $("#units").append("<option value='"+ units[i].getId() +"'>"+ units[i].getName() +"</option>");
+ */
+		    getSensors(); // get Sensors for currently selected unit
+            // bind actions to selects
+		    $("#units").change( getSensors );
+		    $("#sensors").change( getSensorInfo );
+
+            getSensorData();
+            setInterval(
+            ()=>{
+                getSensorData();
+            },30000);
+	});
+}
+
+function getSensors(){ // construct sensors Select list for selected unit
+	if(!$("#units").val()){ msg("Select unit"); return;} // exit if no unit selected
+	$("#sensors").html("<option></option>"); // add first empty element
+	var sess = wialon.core.Session.getInstance(); // get instance of current Session
+	var unit = sess.getItem( $("#units").val() ); // get unit by id
+	var sens = unit.getSensors(); // get unit's sensors
+	for(var i in sens){
+        $("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
+        //console.log(sens[i]);
+    } // construct select list
+
+}
+
+function getSensorInfo(){ // get and show information about selected Sensor
+	if(!$("#units").val()){ msg("Select unit"); return;} // exit if no unit selected
+	if(!$("#sensors").val()) return; // exit if no unit selected
+	var sess = wialon.core.Session.getInstance(); // get instance of current Session
+	var unit = sess.getItem( $("#units").val() ); // get unit by id
+	var sens = unit.getSensor( $("#sensors").val() ); // get sensor by id
+	// calculate sensor value
+	var result = unit.calculateSensorValue(sens, unit.getLastMessage());
+	if(result == -348201.3876) result = "N/A"; // compare result with invalid sensor value constant
+	// print result message
+	msg("Value of "+ unit.getName() +" <b>'"+ sens.n +"'</b> sensor ("+ sens.t +"): "+ result + " ("+ sens.m +")");
+}
+
+// execute when DOM ready
+$(document).ready(function () {
+	msg("Trying to login");
+	wialon.core.Session.getInstance().initSession("https://hst-api.wialon.com"); // init session
+    // For more info about how to generate token check
+    // http://sdk.wialon.com/playground/demo/app_auth_token
+    // Token : b73b4f82d8c8ef7087c80bf2b094fc2c5ACC51C111CA25203A3D0563D904F07E8867DA1B
+	wialon.core.Session.getInstance().loginToken("b73b4f82d8c8ef7087c80bf2b094fc2c5ACC51C111CA25203A3D0563D904F07E8867DA1B", "", // try to login
+    function (code) { // login callback
+        if (code){ msg(wialon.core.Errors.getErrorText(code)); return; } // exit if error code
+		msg("Logged successfully"); init();
+         // when login suceed then run init() function
+	});
+});
 
 </script>
 @endsection
