@@ -72,6 +72,7 @@
         <div class="col-md-7 col-sm-12">
             <div class="row">
                 @foreach ($units as  $unit)
+                    <p style="display: none">{{ json_encode($unit) }}</p>
                     <?php $item = $unit['item']; ?>
                     <div class="col-md-3">
                         <div class="card">

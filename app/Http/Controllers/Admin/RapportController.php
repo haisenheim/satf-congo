@@ -995,7 +995,8 @@ class RapportController extends Controller
             else{
                 return response()->json('Une erreur est survenue. Code : '. $exec->json()['error'],486);
             }
-        }else{
+        }
+        else{
             //dd($exec->json());
             if($exec->json()['error']==1){
                 $response = $this->connect();
