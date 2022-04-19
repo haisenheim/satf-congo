@@ -7,10 +7,10 @@ use App\Exports\CmConvoiExport;
 use App\Exports\ElaisEcoExport;
 use App\Exports\ElaisExport;
 use App\Exports\ElaisNuitExport;
-use App\Exports\ElaisParcoursExport;
 use App\Exports\ElaisParkingsExport;
 use App\Exports\ElaisViolationsExport;
 use App\Exports\ElaisWeekendExport;
+use App\Exports\Sporafric\GroupByWeekExport;
 use App\Helpers\WialonService;
 use App\Http\Controllers\Controller;
 use App\Models\Parametre;
@@ -18,8 +18,8 @@ use App\Models\Session;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Redirect;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Str;
 use PDF;
 
 class RapportController extends Controller
@@ -1015,6 +1015,59 @@ class RapportController extends Controller
             }
             return response()->json('Une erreur est survenue lors de l\'execution du rapport. Code : '. $exec->json()['error'],486);
         }
+    }
+
+    public function sporafricExcel(Request $request){
+        $service = new WialonService();
+        $session_data = $service->getSession();
+        if(isset($session_data['error'])){
+            //dd($session_data);
+            return redirect('/admin/wialon_login');
+        }else{
+            $sid = $session_data['session'];
+            $this->sid = $sid;
+        }
+        $reportResourceId = 23045518;
+        //$reportObjectId = 23045554;
+        $this->getSession();
+        $debut = $request->debut;
+        $fin = $request->fin;
+        $debut = Carbon::parse($debut);
+        $from = $debut->timestamp;
+        $fin = Carbon::parse($fin);
+        $to = $fin->timestamp;
+        Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/cleanup_result&params={}&sid='.$sid);
+        Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=render/set_locale&params={"tzOffset":3600,"language":"fr"}&sid='.$sid);
+        //return $ret;
+        $id = 23100861;
+        $post = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_item&params={"id":'. $id .',"flags":25}&sid='.$sid);
+         $us = $post['item']['u'];
+         //return $us;
+         $link = collect($us)->reduce(function($carry,$u){
+             return Str::length($carry)?$carry.',{"svc":"core/search_item","params":{"id":'.$u.',"flags":27}}':$carry.'{"svc":"core/search_item","params":{"id":'.$u.',"flags":27}}';
+          });
+           $link = 'https://hst-api.wialon.com/wialon/ajax.html?svc=core/batch&params=['.$link.']&sid='.$sid;
+           $items = Http::post($link);
+           $units = $items->json();
+         $data = [];
+         foreach($units as $unit){
+             $u = $unit['item']['id'];
+             $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":1, "reportObjectId":'. $u .',"reportObjectSecId":0, "interval":{ "from":1640995200,"to":1643673599,"flags":0}}&sid='.$sid);
+             $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":0,"config":{"type":"range", "data":{ "from":0, "to":6,"level":3 }}}&sid='.$sid);
+             //$data[$unit['item']['nm']] = $rows->json();
+             $elt['name'] = $unit['item']['nm'];
+             $elt['data'] = $rows->json();
+             $data[] = $elt;
+         }
+         $this->data = $data;
+        // return $data;
+        // die();
+        //$dbt = Carbon::parse($debut);
+        //$dt = date_format($dbt,'d-m-y');
+        //$fn = Carbon::parse($fin);
+        //$f = date_format($fn,'d-m-y');
+        return (new GroupByWeekExport($this->data))->download('Rapport suivi carburant SPORAFRIC.xlsx');
+
     }
 
 

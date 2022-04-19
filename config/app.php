@@ -67,8 +67,8 @@ return [
     |
     */
 
-    //'timezone' => 'Africa/Brazzaville',
-    'timezone'=>'UTC',
+    'timezone' => 'Africa/Brazzaville',
+    //'timezone'=>'UTC',
 
     /*
     |--------------------------------------------------------------------------
