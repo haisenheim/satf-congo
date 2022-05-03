@@ -39,7 +39,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach ($unit['data'] as $week)
+                        @foreach ($unit['data']['consommation'] as $week)
                             @if(isset($week['r']))
                             @foreach ($week['r'] as $day)
                                 <tr>
