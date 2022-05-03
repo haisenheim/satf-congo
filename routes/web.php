@@ -208,9 +208,9 @@ Route::get('/get/unit/data/{id}',function($id){
                 $value = str_replace(' ','',$ajout);
                 $value = str_replace('l','',$value);
                 $value = str_replace('L','',$value);
-                //$s[] = $value;
+                $s[] = $value;
                 $value = str_replace(',','.',$value);
-                $somme = $somme + $value;
+               // $somme = $somme + $value;
             }
             $reduced[$date] = $somme;
         }
