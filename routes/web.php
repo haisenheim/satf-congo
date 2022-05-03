@@ -180,6 +180,7 @@ Route::get('/get/unit/data/{id}',function($id){
         //$coll = collect();
         $i=0;
         foreach($rempls as $rempl){
+            dd($rempl);
             $donnees[$i]['date'] = $rempl['c'][0]['t'];
             $donnees[$i]['ajout'] = $rempl['c'][2];
             $i++;
