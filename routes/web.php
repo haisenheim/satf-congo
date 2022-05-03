@@ -183,6 +183,8 @@ Route::get('/get/unit/data/{id}',function($id){
            // dd($rempl);
            if(isset($rempl['c'][0]['t'])){
             $donnees[$i]['date'] = $rempl['c'][0]['t'];
+           }else{
+            $donnees[$i]['date'] = '';
            }
             $donnees[$i]['ajout'] = $rempl['c'][2];
             $i++;
