@@ -1055,6 +1055,9 @@ class RapportController extends Controller
              $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":1, "reportObjectId":'. $u .',"reportObjectSecId":0, "interval":{ "from":1640995200,"to":1643673599,"flags":0}}&sid='.$sid);
              $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":0,"config":{"type":"range", "data":{ "from":0, "to":6,"level":3 }}}&sid='.$sid);
              //$data[$unit['item']['nm']] = $rows->json();
+             $rows0 = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":0,"config":{"type":"range", "data":{ "from":0, "to":6,"level":3 }}}&sid='.$sid);
+            $rows1 = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":1,"config":{"type":"range", "data":{ "from":0, "to":6,"level":3 }}}&sid='.$sid);
+            $rows2 = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":2,"config":{"type":"range", "data":{ "from":0, "to":6,"level":5 }}}&sid='.$sid);
              $elt['name'] = $unit['item']['nm'];
              $elt['data'] = $rows->json();
              $data[] = $elt;
