@@ -163,7 +163,7 @@ Route::get('/get/unit/data/{id}',function($id){
                             $elt[$j]['consommation'][$k]['fin']=$conso['c'][4];
                             $elt[$j]['consommation'][$k]['initial']=$conso['c'][6];
                             $elt[$j]['consommation'][$k]['final']=$conso['c'][7];
-                            $elt[$j]['consommation'][$k]['ajout']=$conso['c'][5];
+                            $elt[$j]['consommation'][$k]['consomme']=$conso['c'][5];
                             $k++;
                         }
                     }
