@@ -217,7 +217,7 @@ Route::get('/get/unit/data/{id}',function($id){
 
         $data['rempl_format'] = $group;
         $data['rempl_reduced'] = $reduced;
-
+        $data['ss'] = $s;
         $data['baisse'] = $rows2->json();
 
         dd($data);
