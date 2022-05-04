@@ -288,7 +288,7 @@ Route::get('/data/test', function () {
         $rows0 = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":0,"config":{"type":"range", "data":{ "from":0, "to":6,"level":3 }}}&sid='.$sid);
         $rows1 = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":1,"config":{"type":"range", "data":{ "from":0, "to":6,"level":3 }}}&sid='.$sid);
         $rows2 = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":2,"config":{"type":"range", "data":{ "from":0, "to":6,"level":5 }}}&sid='.$sid);
-        return $tables->json();
+        return $tables->json()[0];
         $data[$unit['item']['nm']]['consommation'] = $rows0->json();
         $data[$unit['item']['nm']]['remplissage'] = $rows1->json();
         $data[$unit['item']['nm']]['baisse'] = $rows2->json();
