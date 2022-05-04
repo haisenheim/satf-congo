@@ -277,12 +277,12 @@ Route::get('/data/test', function () {
         return Str::length($carry)?$carry.',{"svc":"core/search_item","params":{"id":'.$u.',"flags":27}}':$carry.'{"svc":"core/search_item","params":{"id":'.$u.',"flags":27}}';
      });
 
-     // $sid = WialonService::getCurrentSession();
+     // $sid = WialonService::getCurrentSession(); 23104622
       $link = 'https://hst-api.wialon.com/wialon/ajax.html?svc=core/batch&params=['.$link.']&sid='.$sid;
       $items = Http::post($link);
       $units = $items->json();
     $data = [];
-    foreach($units as $unit){
+   /* foreach($units as $unit){
         $u = $unit['item']['id'];
         $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":'. $u .',"reportObjectSecId":0, "interval":{ "from":1640995200,"to":1646413232,"flags":0}}&sid='.$sid);
         $rows0 = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":0,"config":{"type":"range", "data":{ "from":0, "to":6,"level":4 }}}&sid='.$sid);
@@ -292,7 +292,15 @@ Route::get('/data/test', function () {
         $data[$unit['item']['nm']]['consommation'] = $rows0->json();
         $data[$unit['item']['nm']]['remplissage'] = $rows1->json();
         $data[$unit['item']['nm']]['baisse'] = $rows2->json();
-    }
+    } */
+    $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":23104622,"reportObjectSecId":0, "interval":{ "from":1640995200,"to":1646413232,"flags":0}}&sid='.$sid);
+        $rows0 = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":0,"config":{"type":"range", "data":{ "from":0, "to":6,"level":4 }}}&sid='.$sid);
+        $rows1 = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":1,"config":{"type":"range", "data":{ "from":0, "to":6,"level":3 }}}&sid='.$sid);
+        $rows2 = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":2,"config":{"type":"range", "data":{ "from":0, "to":6,"level":2 }}}&sid='.$sid);
+        return $tables->json();
+        $data['consommation'] = $rows0->json();
+        $data['remplissage'] = $rows1->json();
+        $data['baisse'] = $rows2->json();
     return $data;
 
     Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=render/set_locale&params={"tzOffset":3600,"language":"fr"}&sid='.$sid);
