@@ -1050,6 +1050,7 @@ class RapportController extends Controller
            $items = Http::post($link);
            $units = $items->json();
          $data = [];
+         $remplissages =[];
          foreach($units as $unit){
              $u = $unit['item']['id'];
              $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":1, "reportObjectId":'. $u .',"reportObjectSecId":0, "interval":{ "from":1640995200,"to":1643673599,"flags":0}}&sid='.$sid);
@@ -1063,7 +1064,9 @@ class RapportController extends Controller
              $elt['data']['remplissage'] = $rows1->json();
              $data['data']['baisse'] = $rows2->json();
              $data[] = $elt;
+             $remplissages[] = $rows1->json();
          }
+         dd($remplissages);
          $this->data = $data;
         // return $data;
         // die();
