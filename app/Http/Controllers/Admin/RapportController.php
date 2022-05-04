@@ -1064,9 +1064,9 @@ class RapportController extends Controller
              $elt['data']['remplissage'] = $rows1->json();
              $data['data']['baisse'] = $rows2->json();
              $data[] = $elt;
-             $remplissages[] = $rows1->json();
+             $remplissages[] = ['data'=>$rows1->json(),'name'=>$unit['item']['nm']];
          }
-         dd($remplissages);
+         return response()->json($remplissages);
          $this->data = $data;
         // return $data;
         // die();
