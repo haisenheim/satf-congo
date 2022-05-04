@@ -264,8 +264,8 @@ Route::get('/data/test', function () {
     //dd($tables->json());
    // $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/get_report_tables&params={}&sid='.$sid);
 
-    //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/get_report_data&params={"itemId":23100841,"col":[1,3,4]}&sid='.$sid);
-   // return $tables->json();
+    $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/get_report_data&params={"itemId":23100841,"col":[1,3,4]}&sid='.$sid);
+    return $tables->json();
     Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/cleanup_result&params={}&sid='.$sid);
    Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=render/set_locale&params={"tzOffset":3600,"language":"fr"}&sid='.$sid);
    //return $ret;
