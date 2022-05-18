@@ -21,6 +21,8 @@ use Illuminate\Support\Facades\Http;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Str;
 use PDF;
+use App\Helpers\DateTime;
+use App\Exports\Sporafric\UnitConsoByWeekExport;
 
 class RapportController extends Controller
 {
@@ -1078,6 +1080,119 @@ class RapportController extends Controller
 
     }
 
+
+
+    public function getGroupConso(Request $request){
+    $service = new WialonService();
+    $session_data = $service->getSession();
+    if(isset($session_data['error'])){
+        //dd($session_data);
+        return redirect('/admin/wialon_login');
+    }else{
+
+        $sid = $session_data['session'];
+        $this->sid = $sid;
+    }
+    Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/cleanup_result&params={}&sid='.$sid);
+   Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=render/set_locale&params={"tzOffset":3600,"language":"fr"}&sid='.$sid);
+        $unit_id = $request->unit_id;
+        $debut = $request->debut;
+        $fin = $request->fin;
+        $debut = Carbon::parse($debut);
+        $from = $debut->timestamp;
+        $fin = Carbon::parse($fin);
+        $to = $fin->timestamp;
+       // $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":'. $unit_id .',"reportObjectSecId":0, "interval":{ "from":1640995200,"to":1646413232,"flags":0}}&sid='.$sid);
+       $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":'. $unit_id .',"reportObjectSecId":0, "interval":{ "from":'. $from .',"to":'. $to .',"flags":0}}&sid='.$sid);
+
+        $tabs = $tables['reportResult']['tables'];
+       // return $tabs;
+        $ts = [];
+        for($i=0;$i<count($tabs);$i++){
+            $elt['name'] = $tabs[$i]['name'];
+            $elt['index'] = $i;
+            $elt['label'] = $tabs[$i]['label'];
+            $elt['level'] = $tabs[$i]['level'];
+            $ts[] = $elt;
+        }
+       // return $ts;
+        foreach($ts as $elt){
+            $i = $elt['index'];
+            //return $i;
+            $label = explode(' ',$elt['label'])[0];
+            $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. $i .',"config":{"type":"range", "data":{ "from":0, "to":6,"level":'. $elt['level'].' }}}&sid='.$sid);
+            $data[$label] = $rows->json()[0];
+        }
+      // return $data;
+        $donnees=[];
+        if(isset($data['Consommation'])){
+            $donnees['Consommation'] = $data['Consommation']['r'][0];
+            if(isset($data['Remplissages'])){
+                $remplissages = $data['Remplissages']['r'][0]['r'];
+                $rempl = [];
+                foreach($remplissages as $remplissage){
+                    $c = $remplissage['c'];
+                    if(isset($c[1]['t'])){
+                        $rempl[] = ['time'=>$c[1]['t'],'value'=>$c[5]];
+                    }
+                    //$rempl[] = ['time'=>$c[1]['t'],'value'=>$c[5]];
+                }
+                $rempl = collect($rempl);
+                $donnees['Remplissages'] = $rempl->groupBy(function($item){
+                    $ils = explode(' ',$item['time']);
+                    return $ils[0];
+                });
+            }
+            if(isset($data['Baisses'])){
+                $baisses = $data['Baisses']['r'];
+                $bs = [];
+               // dd($baisses);
+                foreach($baisses as $baisse){
+                    $c = $baisse['c'];
+                    if(isset($c[1]['t'])){
+                        $bs[] = ['time'=>$c[1]['t'],'value'=>$c[4]];
+                    }
+                }
+                $bs = collect($bs);
+                $donnees['Baisses'] = $bs->groupBy(function($item){
+                    $ils = explode(' ',$item['time']);
+                    return $ils[0];
+                });
+            }
+            if(isset($data['Heures'])){
+                $heures = $data['Heures']['r'];
+                if(isset($heures[0]['r'])){
+                    $hours = $heures[0]['r'];
+                    $biem = [];
+                    foreach($hours as $hour){
+                        $c = $hour['c'];
+                        if(isset($c[2]['t'])){
+                            $d = explode(' ',$c[2]['t'])[0];
+                            $v = DateTime::timeToSeconds($c[3]);
+
+                            if(isset($biem[$d])){
+                                $seconds = $biem[$d]['seconds'] + $v;
+                                $interval = DateTime::secondsToTime($seconds);
+                                $biem[$d] = ['seconds'=>$seconds,'interval'=>$interval];
+                            }else{
+                            $seconds = $v;
+                            $interval = DateTime::secondsToTime($seconds);
+                            $biem[$d] = ['seconds'=>$seconds,'interval'=>$interval];
+                            }
+                        }
+                    }
+                    $donnees['Heures'] = $biem;
+                }
+            }
+
+
+        }
+       return (new UnitConsoByWeekExport($donnees))->download('unit_test-.xlsx');
+       // return $donnees;
+        $unit = $donnees;
+        //return view('Rapports.Excel.Sporafric.unit_conso_by_week')->with(compact('unit'));
+
+}
 
     /**
      * Show the form for creating a new resource.

@@ -1,10 +1,13 @@
 <?php
 
+
+use App\Exports\Sporafric\UnitConsoByWeekExport;
 use App\Helpers\WialonService;
 use App\Models\Session;
 use Illuminate\Support\Facades\Route;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
+use Maatwebsite\Excel\Facades\Excel;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,7 +21,27 @@ use Illuminate\Support\Str;
 */
 
 //Route::get('/login','UserController@login')->name('login');
+
 use Illuminate\Support\Facades\Http;
+function timeToSeconds($string){
+    $parts = explode(':',$string);
+    return (int)$parts[0]*3600 + (int)$parts[1]*60 + (int)$parts[2];
+}
+
+function secondsToTime($seconds){
+    $ds = 3600*24;
+    $days = intdiv($seconds, $ds);
+    $seconds = $seconds % $ds;
+    $hours = intdiv($seconds,3600);
+    $seconds = $seconds % 3600;
+    $minutes = intdiv($seconds,60);
+    $seconds = $seconds % 60;
+    $d = $days>0? $days.' jour(s)':'';
+    $h = $hours>9?$hours:'0'.$hours;
+    $m = $minutes>9?$minutes:'0'.$minutes;
+    $s = $seconds>9?$seconds:'0'.$seconds;
+    return $d.' '.$h.':'.$m.':'.$s;
+}
 Route::get('/', function () {
 	return view('auth/login');
 });
@@ -225,7 +248,7 @@ Route::get('/get/unit/data/{id}',function($id){
 });
 
 Route::get('/data/test', function () {
-
+    //return view('test');
     //$response = Http::get('http://example.com');
    /* $session = Session::where('active',1)->first();
     $now = Carbon::now();
@@ -294,10 +317,110 @@ Route::get('/data/test', function () {
         $data[$unit['item']['nm']]['baisse'] = $rows2->json();
     } */
     $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":23104622,"reportObjectSecId":0, "interval":{ "from":1640995200,"to":1646413232,"flags":0}}&sid='.$sid);
+
+        $tabs = $tables['reportResult']['tables'];
+       // return $tabs;
+        $ts = [];
+        for($i=0;$i<count($tabs);$i++){
+            $elt['name'] = $tabs[$i]['name'];
+            $elt['index'] = $i;
+            $elt['label'] = $tabs[$i]['label'];
+            $elt['level'] = $tabs[$i]['level'];
+            $ts[] = $elt;
+        }
+       // return $ts;
+        foreach($ts as $elt){
+            $i = $elt['index'];
+            //return $i;
+            $label = explode(' ',$elt['label'])[0];
+            $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. $i .',"config":{"type":"range", "data":{ "from":0, "to":6,"level":'. $elt['level'].' }}}&sid='.$sid);
+            $data[$label] = $rows->json()[0];
+        }
+      // return $data;
+        $donnees=[];
+        if(isset($data['Consommation'])){
+            $donnees['Consommation'] = $data['Consommation']['r'][0];
+            if(isset($data['Remplissages'])){
+                //$donnees['Remplissages'] = $data['Remplissages']['r'][0];
+                $remplissages = $data['Remplissages']['r'][0]['r'];
+                $rempl = [];
+                foreach($remplissages as $remplissage){
+                    $c = $remplissage['c'];
+                    $rempl[] = ['time'=>$c[1]['t'],'value'=>$c[5]];
+                   // $donnees['Remplissages'][$c[1]['t']] = $c[5];
+                }
+                $rempl = collect($rempl);
+                $donnees['Remplissages'] = $rempl->groupBy(function($item){
+                    $ils = explode(' ',$item['time']);
+                    return $ils[0];
+                });
+            }
+            if(isset($data['Baisses'])){
+                $baisses = $data['Baisses']['r'];
+                $bs = [];
+                foreach($baisses as $baisse){
+                    $c = $baisse['c'];
+                    $bs[] = ['time'=>$c[1]['t'],'value'=>$c[4]];
+                    //$date = Carbon::parse($c[1]['t']);
+                    //$donnees['Baisses'][$c[1]['t']] = $c[4];
+                }
+                $bs = collect($bs);
+                $donnees['Baisses'] = $bs->groupBy(function($item){
+                    $ils = explode(' ',$item['time']);
+                    return $ils[0];
+                });
+            }
+            if(isset($data['Heures'])){
+                $heures = $data['Heures']['r'];
+                if(isset($heures[0]['r'])){
+                    $hours = $heures[0]['r'];
+                    $biem = [];
+                    foreach($hours as $hour){
+                        $c = $hour['c'];
+                        //$date = Carbon::parse($c[1]['t']);
+                        $d = explode(' ',$c[2]['t'])[0];
+                        $v = timeToSeconds($c[3]);
+                       // $d = Carbon::createFromFormat('H:i:s',$a)->addHours(intval($b))->addHours((intval($c)));
+                        if(isset($biem[$d])){
+                            $seconds = $biem[$d]['seconds'] + $v;
+                            $interval = secondsToTime($seconds);
+                            $biem[$d] = ['seconds'=>$seconds,'interval'=>$interval];
+                          // $dt = Carbon::parse($biem[$d])->format('H:i:s');
+                           //$biem[$d] = Carbon::createFromFormat('H:i:s',$biem[$d])->addHours(intval($c[3]));
+                        }else{
+                          $seconds = $v;
+                          $interval =secondsToTime($seconds);
+                          $biem[$d] = ['seconds'=>$seconds,'interval'=>$interval];
+                         // $biem[$d] = $v;
+                          //$biem[$d] = $c[3];
+                        }
+
+                        //$donnees['Heures'][$c[2]['t']] = timeToSeconds($c[3]);
+                    }
+                    //$biem = collect($biem);
+                  /*  $donnees['Heures'] = [];
+                    foreach($biem as $k=>$v){
+                        if(isset($donnees['Heures'][$k])){
+                            $donnees['Heures'][$k] = $donnees['Heures'][$k] + $v;
+                        }else{
+                            $donnees['Heures'][$k] = $v;
+                        }
+                    }
+                    */
+                    $donnees['Heures'] = $biem;
+                }
+
+            }
+
+
+        }
+      // return (new UnitConsoByWeekExport($donnees))->download('unit_test.xlsx');
+       // return $donnees;
+        $unit = $donnees;
+        return view('Rapports.Excel.Sporafric.unit_conso_by_week')->with(compact('unit'));
         $rows0 = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":0,"config":{"type":"range", "data":{ "from":0, "to":6,"level":4 }}}&sid='.$sid);
         $rows1 = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":1,"config":{"type":"range", "data":{ "from":0, "to":6,"level":3 }}}&sid='.$sid);
         $rows2 = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":2,"config":{"type":"range", "data":{ "from":0, "to":6,"level":2 }}}&sid='.$sid);
-        return $tables->json();
         $data['consommation'] = $rows0->json();
         $data['remplissage'] = $rows1->json();
         $data['baisse'] = $rows2->json();
@@ -345,6 +468,7 @@ Route::get('/data/test', function () {
     //dd($tables->json());
     //dd($clear_session->json()['error']==0);
 });
+
 
 Route::get('units/groups/','UnitController@getGroups');
 
@@ -403,6 +527,7 @@ Route::prefix('admin')
         Route::get('/report/excel/hotel-elais-violations','RapportController@hotelElaisViolationsExcel');
         Route::get('/report/excel/hotel-elais-eco','RapportController@hotelElaisEcoExcel');
         Route::get('/report/excel/hotel-elais-nuit','RapportController@hotelElaisNuitExcel');
+        Route::post('/report/excel/conso','RapportController@getGroupConso');
     });
 
     Route::get('/test/get_last_params/{id}','Client\DashboardController@testLastParams');

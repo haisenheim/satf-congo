@@ -29,6 +29,7 @@
                     </div>
                     <h5>GROUPE : {{ $group['nm']   }}</h5>
                     <h6>{{ number_format( count($group['u']),0,',','.' )}} UNITE(S)</h6>
+                    <a href="#" data-target="#conso" data-toggle="modal" class="btn btn-primary btn-sm">Rapport de consommation</a>
                 </div>
             </div>
             <div class="card">
@@ -133,6 +134,58 @@
         </div>
         <div class="modal-footer justify-content-between">
           <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+        </form>
+      </div>
+      <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+  </div>
+
+  <div class="modal fade" id="conso">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">CRITERES DE RECHERCHE</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form method="POST" action="/admin/report/excel/conso">
+        <div class="modal-body">
+            @csrf
+          <fieldset>
+              <legend>PERIODE DE RECHERCHE</legend>
+              <div class="row">
+                  <input type="hidden" name="group_id" value="{{$group['id']}}">
+                    <div class="col-md-6 col-sm-12">
+                        <div class="form-group">
+                            <label for="">DU</label>
+                            <input type="date" name="debut" required=true placeholder="DU" class="form-control">
+                        </div>
+                    </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        <label for="">AU</label>
+                        <input type="date" name="fin" required=true placeholder="AU" class="form-control">
+                    </div>
+                </div>
+              </div>
+          </fieldset>
+          <fieldset>
+              <legend>CHOIX D'UNITE</legend>
+              <div class="form-group">
+                  <select name="unit_id" id="" class="form-control">
+                      <option value="0">GROUPE TOUT ENTIER</option>
+                      @foreach ($units as  $unit)
+                        <option value="{{ $unit['item']['id'] }}">{{ $unit['item']['nm'] }}</option>
+                      @endforeach
+                  </select>
+              </div>
+          </fieldset>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <button type="submit" class="btn btn-primary">GENERER</button>
         </div>
         </form>
       </div>

@@ -19,7 +19,7 @@ class ElaisExport implements WithMultipleSheets
     use Exportable;
     protected $data;
 
-    public function __construct($data)
+    public function __construct($data)  
     {
         $this->data = $data;
     }
