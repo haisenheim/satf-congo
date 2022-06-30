@@ -67,5 +67,6 @@ class Kernel extends HttpKernel
         'client' => \App\Http\Middleware\Client::class,
         'admin' => \App\Http\Middleware\Admin::class,
         'jwt.verify' => \App\Http\Middleware\JwtMiddleware::class,
+        'check.active' => \App\Http\Middleware\CheckBanned::class,
     ];
 }

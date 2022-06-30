@@ -537,7 +537,7 @@ Route::prefix('admin')
 
     Route::prefix('client')
     ->namespace('Client')
-    ->middleware(['auth','client'])
+    ->middleware(['auth','client','check.active'])
     ->name('client.')
     ->group(function(){
         Route::get('/dashboard','DashboardController@index');
