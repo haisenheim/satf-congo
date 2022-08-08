@@ -388,32 +388,37 @@ class RapportController extends Controller
             foreach($vehicules as $vehicule){
                 $vc = $vehicule['c'];
                 $vr = $vehicule['r'];
-                $this->data['weekend']['data'][]=[
-                    $vc[0],
-                   Carbon::parse($vc[1]['t']),
-                    $vc[2]['t'],
-                    Carbon::parse($vc[3]['t']),
-                    $vc[4]['t'],
-                    $vc[5],
-                    $vc[6],
-                    $vc[7],
-                    $vc[8]['t'],
-                ];
+                if(is_array($vc[1])){
+                    $this->data['weekend']['data'][]=[
+                        $vc[0],
+                       Carbon::parse($vc[1]['t']),
+                        $vc[2]['t'],
+                        Carbon::parse($vc[3]['t']),
+                        $vc[4]['t'],
+                        $vc[5],
+                        $vc[6],
+                        $vc[7],
+                        $vc[8]['t'],
+                    ];
+                }
                 //dd($vr);
                 foreach($vr as $vls){
                    // $vlc = $vls['c'];
                     $vl = $vls['c'];
-                    $this->data['weekend']['data'][]=[
-                        $vl[0],
-                       Carbon::parse($vl[1]['t']),
-                        $vl[2]['t'],
-                        Carbon::parse($vl[3]['t']),
-                        $vl[4]['t'],
-                        $vl[5],
-                        $vl[6],
-                        $vl[7],
-                        $vl[8]['t'],
-                    ];
+                    if(is_array($vl[1])){
+                        $this->data['weekend']['data'][]=[
+                            $vl[0],
+                           Carbon::parse($vl[1]['t']),
+                            $vl[2]['t'],
+                            Carbon::parse($vl[3]['t']),
+                            $vl[4]['t'],
+                            $vl[5],
+                            $vl[6],
+                            $vl[7],
+                            $vl[8]['t'],
+                        ];
+                    }
+
                 }
             }
         }
