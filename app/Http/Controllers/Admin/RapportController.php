@@ -333,7 +333,7 @@ class RapportController extends Controller
         $this->data['parkings']['style']=[];
             $i = 4;
             foreach($rows as $row){
-                var_dump($row);
+                //var_dump($row);
                echo is_array($row);
             }
             die();
