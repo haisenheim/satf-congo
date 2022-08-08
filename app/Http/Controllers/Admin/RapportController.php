@@ -333,14 +333,10 @@ class RapportController extends Controller
         $this->data['parkings']['style']=[];
             $i = 4;
             foreach($rows as $row){
-                //var_dump($row);
-               if(is_array(5)){
-                die('cest un tableau');
-               }else{
-                die('pas tableau');
-               }
+                var_dump($row);
+
             }
-           // die();
+           die();
     }
 
     private function getWeekend($rows){
