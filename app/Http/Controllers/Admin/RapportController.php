@@ -334,9 +334,13 @@ class RapportController extends Controller
             $i = 4;
             foreach($rows as $row){
                 //var_dump($row);
-               echo is_array($row);
+               if(is_array($row)){
+                die('cest un tableau');
+               }else{
+                die('pas tableau');
+               }
             }
-            die();
+           // die();
     }
 
     private function getWeekend($rows){
