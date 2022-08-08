@@ -371,7 +371,8 @@ class RapportController extends Controller
             $groupe = $row['c'];
             $vehicules = $row['r'];
             $this->data['weekend']['style'][] = $i;
-            dd($groupe[1]);
+           // dd($groupe[1]);
+           if(is_array($groupe[1])){
             $this->data['weekend']['data'][]=[
                 $groupe[0],
                Carbon::parse($groupe[1]['t']),
@@ -383,6 +384,7 @@ class RapportController extends Controller
                 $groupe[7],
                 $groupe[8]['t'],
             ];
+        }
             foreach($vehicules as $vehicule){
                 $vc = $vehicule['c'];
                 $vr = $vehicule['r'];
