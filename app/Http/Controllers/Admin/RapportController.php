@@ -334,7 +334,7 @@ class RapportController extends Controller
             $i = 4;
             foreach($rows as $row){
                 var_dump($row);
-
+                is_array($row);
             }
             die();
     }
