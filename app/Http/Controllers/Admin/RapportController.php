@@ -333,33 +333,10 @@ class RapportController extends Controller
         $this->data['parkings']['style']=[];
             $i = 4;
             foreach($rows as $row){
-                if(is_array($row)){
-                    $groupe = $row['c'];
-                $ls = $row['r'];
-                $this->data['parkings']['style'][] = $i;
-                $i = $i + count($ls)+1;
-                $this->data['parkings']['data'][]=[
-                    $groupe[0],
-                   Carbon::parse($groupe[1]['t']),
-                   Carbon::parse($groupe[2]['t']),
-                    $groupe[3],
-                    $groupe[4],
-                    $groupe[5]['t']
-                ];
-                foreach($ls as $lr){
-                    $l = $lr['c'];
-                    $this->data['parkings']['data'][]=[
-                        $l[0],
-                       Carbon::parse($l[1]['t']),
-                       Carbon::parse($l[2]['t']),
-                        $l[3],
-                        $l[4],
-                        $l[5]['t']
-                    ];
-                }
-                }
+                var_dump($row);
 
             }
+            die();
     }
 
     private function getWeekend($rows){
