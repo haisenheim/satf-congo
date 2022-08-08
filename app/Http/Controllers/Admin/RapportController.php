@@ -335,7 +335,7 @@ class RapportController extends Controller
             foreach($rows as $row){
                 var_dump($row);
                 if(is_array($row)){
-                    echo '------------- tableau -------------------- <br>\n'
+                    echo '------------- tableau -------------------- <br>\n';
                   /*  $groupe = $row['c'];
                     $ls = $row['r'];
                     $this->data['parkings']['style'][] = $i;
