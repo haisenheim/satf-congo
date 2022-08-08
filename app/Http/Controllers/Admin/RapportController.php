@@ -333,10 +333,10 @@ class RapportController extends Controller
         $this->data['parkings']['style']=[];
             $i = 4;
             foreach($rows as $row){
-                var_dump($row);
+               // var_dump($row);
                 if(is_array($row)){
-                    echo '------------- tableau -------------------- <br>\n';
-                  /*  $groupe = $row['c'];
+                    //echo '------------- tableau -------------------- <br>\n';
+                   $groupe = $row['c'];
                     $ls = $row['r'];
                     $this->data['parkings']['style'][] = $i;
                     $i = $i + count($ls)+1;
@@ -358,7 +358,7 @@ class RapportController extends Controller
                             $l[4],
                             $l[5]['t']
                         ];
-                    } */
+                    }
                 }
 
             }
