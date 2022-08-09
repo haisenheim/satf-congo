@@ -359,6 +359,8 @@ class RapportController extends Controller
                             $l[5]['t']
                         ];
                     }
+                }else{
+                    $this->data['parkings']['data']=[];
                 }
 
             }
@@ -447,6 +449,8 @@ class RapportController extends Controller
                 $r = $row['r'];
                 $this->getViolations($r);
             }
+        }else{
+            $this->data['violations']['data']=[];
         }
      }
     }
@@ -468,6 +472,8 @@ class RapportController extends Controller
                 $r = $row['r'];
                 $this->getEco($r);
             }
+         }else{
+            $this->data['eco']['data'] =[];
          }
         }
     }
@@ -491,6 +497,8 @@ class RapportController extends Controller
                 $r = $row['r'];
                 $this->getNuit($r);
             }
+            }else{
+                $this->data['nuit']['data'] =[];
             }
         }
     }
