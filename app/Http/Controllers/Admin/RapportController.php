@@ -376,18 +376,20 @@ class RapportController extends Controller
             $this->data['weekend']['style'][] = $i;
            // dd($groupe[1]);
            if(is_array($groupe[1])){
-            $this->data['weekend']['data'][]=[
-                $groupe[0],
-               Carbon::parse($groupe[1]['t']),
-                $groupe[2]['t'],
-                Carbon::parse($groupe[3]['t']),
-                $groupe[4]['t'],
-                $groupe[5],
-                $groupe[6],
-                $groupe[7],
-                $groupe[8]['t'],
-            ];
-        }
+                $this->data['weekend']['data'][]=[
+                    $groupe[0],
+                Carbon::parse($groupe[1]['t']),
+                    $groupe[2]['t'],
+                    Carbon::parse($groupe[3]['t']),
+                    $groupe[4]['t'],
+                    $groupe[5],
+                    $groupe[6],
+                    $groupe[7],
+                    $groupe[8]['t'],
+                ];
+            }else{
+                $this->data['weekend']['data']=[];
+            }
             foreach($vehicules as $vehicule){
                 $vc = $vehicule['c'];
                 $vr = $vehicule['r'];
