@@ -454,6 +454,7 @@ class RapportController extends Controller
     private function getEco($rows){
         $this->data['eco']['style'] = [];
         foreach($rows as $row){
+            if(is_array($row)){
             $c = $row['c'];
             $this->data['eco']['data'][]= [
                 $c[0],
@@ -467,12 +468,14 @@ class RapportController extends Controller
                 $r = $row['r'];
                 $this->getEco($r);
             }
+         }
         }
     }
 
     private function getNuit($rows){
         $this->data['nuit']['style']=[];
         foreach($rows as $row){
+            if(is_array($row)){
             $c = $row['c'];
             $this->data['nuit']['data'][] = [
                 $c[0],
@@ -487,6 +490,7 @@ class RapportController extends Controller
             if(isset($row['r'])){
                 $r = $row['r'];
                 $this->getNuit($r);
+            }
             }
         }
     }
