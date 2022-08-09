@@ -429,6 +429,7 @@ class RapportController extends Controller
 
     private function getViolations($rows){
         foreach($rows as $row){
+            if(is_array($row)){
             $c = $row['c'];
             if(strlen($c[4]['t'])==0){
                 $this->data['violations']['style'][]=$this->position;
@@ -446,8 +447,8 @@ class RapportController extends Controller
                 $r = $row['r'];
                 $this->getViolations($r);
             }
-
         }
+     }
     }
 
     private function getEco($rows){
