@@ -388,7 +388,7 @@ class RapportController extends Controller
                     $groupe[8]['t'],
                 ];
             }else{
-                $this->data['weekend']['data']=[];
+
             }
             foreach($vehicules as $vehicule){
                 $vc = $vehicule['c'];
@@ -426,6 +426,8 @@ class RapportController extends Controller
 
                 }
             }
+        }else{
+            $this->data['weekend']['data']=[];
         }
 
         }
