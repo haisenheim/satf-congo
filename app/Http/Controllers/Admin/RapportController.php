@@ -368,6 +368,7 @@ class RapportController extends Controller
         $this->data['weekend']['style']=[];
         $i = 4;
         foreach($rows as $row){
+            if(is_array($row)){
             $groupe = $row['c'];
             $vehicules = $row['r'];
             $this->data['weekend']['style'][] = $i;
@@ -421,6 +422,8 @@ class RapportController extends Controller
 
                 }
             }
+        }
+
         }
     }
 
