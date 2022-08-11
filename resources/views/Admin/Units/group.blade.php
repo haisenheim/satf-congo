@@ -142,11 +142,7 @@
     <!-- /.modal-dialog -->
   </div>
 
-  <script>
-    $('#unit_id').change(function(){
-        $('#unit_name').val($('#unit_id option:selected').text());
-    });
-  </script>
+
 
   <div class="modal fade" id="conso">
     <div class="modal-dialog">
@@ -201,6 +197,14 @@
     </div>
     <!-- /.modal-dialog -->
   </div>
+
+  <script>
+    $('#unit_id').change(function(){
+        var name = $('#unit_id option:selected').text();
+        console.log(name);
+        $('#unit_name').val(name);
+    });
+  </script>
 
 
   <!-- /.modal -->
