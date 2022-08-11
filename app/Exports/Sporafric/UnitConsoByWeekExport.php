@@ -37,7 +37,7 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
 
     public function title(): string
     {
-        return 'Rapport de consommation';
+        return 'Rapport de consommation - '.$this->donnees['unit'];
     }
 
     public function styles(Worksheet $sheet)

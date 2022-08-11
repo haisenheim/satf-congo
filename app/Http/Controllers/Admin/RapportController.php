@@ -1225,7 +1225,7 @@ class RapportController extends Controller
 
 
         }
-       return (new UnitConsoByWeekExport($donnees))->download($request->group_name.'_conso_'. date('dmYhis') .'.xlsx');
+       return (new UnitConsoByWeekExport($donnees))->download($request->group_name.'_conso_'. $request->unit_name .'.xlsx');
        // return $donnees;
         $unit = $donnees;
         //return view('Rapports.Excel.Sporafric.unit_conso_by_week')->with(compact('unit'));
