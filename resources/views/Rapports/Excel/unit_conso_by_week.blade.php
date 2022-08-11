@@ -18,8 +18,8 @@
                         <td>{{ $unit['group'] }}</td>
                     </tr>
                     <tr>
-                        <td>-</td>
-                        <td>-</td>
+                        <td>UNITE : </td>
+                        <td>{{ $unit['unit'] }}</td>
                     </tr>
                 </tbody>
             </table>

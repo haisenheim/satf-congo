@@ -142,18 +142,25 @@
     <!-- /.modal-dialog -->
   </div>
 
+  <script>
+    $('#unit_id').change(function(){
+        $('#unit_name').val($('#unit_id option:selected').text());
+    });
+  </script>
+
   <div class="modal fade" id="conso">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h4 class="modal-title">CRITERES DE RECHERCHE</h4>
+          <h5 class="modal-title">CRITERES DE RECHERCHE</h5>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
         <form method="POST" action="/admin/report/excel/conso">
          <input type="hidden" name="group_name" value="{{ $group['nm'] }}">
-        <div class="modal-body">
+         <input type="hidden" name="unit_name" id="unit_name">
+         <div class="modal-body">
             @csrf
           <fieldset>
               <legend>PERIODE DE RECHERCHE</legend>
@@ -176,7 +183,7 @@
           <fieldset>
               <legend>CHOIX D'UNITE</legend>
               <div class="form-group">
-                  <select name="unit_id" id="" class="form-control">
+                  <select name="unit_id" id="unit_id" class="form-control">
                       <option value="0">GROUPE TOUT ENTIER</option>
                       @foreach ($units as  $unit)
                         <option value="{{ $unit['item']['id'] }}">{{ $unit['item']['nm'] }}</option>
