@@ -1140,7 +1140,8 @@ class RapportController extends Controller
        //$pst = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_item&params={"id":'. $group_id .',"flags":25}&sid='.$sid);
        $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":'. $unit_id .',"reportObjectSecId":0, "interval":{ "from":'. $from .',"to":'. $to .',"flags":0}}&sid='.$sid);
 
-        $tabs = $tables['reportResult']['tables'];
+      dd($tables);
+       $tabs = $tables['reportResult']['tables'];
        // return $tabs;
         $ts = [];
         for($i=0;$i<count($tabs);$i++){
