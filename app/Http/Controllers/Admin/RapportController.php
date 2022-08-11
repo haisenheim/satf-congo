@@ -1135,6 +1135,7 @@ class RapportController extends Controller
         $from = $debut->timestamp;
         $fin = Carbon::parse($fin);
         $to = $fin->timestamp;
+
        // $group_id = $request->group_id;
        // $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":'. $unit_id .',"reportObjectSecId":0, "interval":{ "from":1640995200,"to":1646413232,"flags":0}}&sid='.$sid);
        //$pst = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_item&params={"id":'. $group_id .',"flags":25}&sid='.$sid);
@@ -1225,7 +1226,7 @@ class RapportController extends Controller
 
 
         }
-       return (new UnitConsoByWeekExport($donnees))->download($request->group_name.'_conso_'. $request->unit_name .'.xlsx');
+       return (new UnitConsoByWeekExport($donnees))->download($request->group_name.'_conso_'. $request->unit_name .'_'.str_replace('/','_',$debut).'_'.str_replace('/','_',$fin).'.xlsx');
        // return $donnees;
         $unit = $donnees;
         //return view('Rapports.Excel.Sporafric.unit_conso_by_week')->with(compact('unit'));
