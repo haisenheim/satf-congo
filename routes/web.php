@@ -508,6 +508,7 @@ Route::prefix('admin')
         Route::get('/categories', 'UniteController@getCategories');
         Route::get('/rapports', 'RapportController@index');
         Route::get('/compte', 'CompteController@index');
+       // Route::get('/compte/enable/{id}', 'CompteController@enable');
         Route::post('/comptes', 'CompteController@store');
         Route::get('/compte/enable/{id}', 'CompteController@enable');
         Route::get('/compte/disable/{id}', 'CompteController@disable');

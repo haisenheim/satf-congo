@@ -30,14 +30,14 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
     public function view(): View
     {
         //dd($this->table);
-        return view('Rapports.Excel.Sporafric.unit_conso_by_week', [
+        return view('Rapports.Excel.unit_conso_by_week', [
             'unit' => $this->donnees
         ]);
     }
 
     public function title(): string
     {
-        return 'Unite de test';
+        return 'Rapport de consommation';
     }
 
     public function styles(Worksheet $sheet)

@@ -152,6 +152,7 @@
           </button>
         </div>
         <form method="POST" action="/admin/report/excel/conso">
+         <input type="hidden" name="group_name" value="{{ $group['nm'] }}">
         <div class="modal-body">
             @csrf
           <fieldset>
