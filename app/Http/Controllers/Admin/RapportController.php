@@ -305,12 +305,12 @@ class RapportController extends Controller
                 $groupe[0],
                 $groupe[1],
                 $groupe[2],
-                $groupe[3]['t'],
-                $groupe[4]['t'],
+                isset($groupe[3]['t'])?$groupe[3]['t']:'-',
+                isset($groupe[4]['t'])?$groupe[4]['t']:'-',
                 $groupe[5],
                 $groupe[6],
                 $groupe[7],
-                $groupe[8]['t']
+                isset($groupe[8]['t'])?$groupe[8]['t']:'-'
             ];
             foreach($ls as $lr){
                 $l = $lr['c'];
@@ -318,12 +318,12 @@ class RapportController extends Controller
                     $l[0],
                     $l[1],
                     $l[2],
-                    Carbon::parse($l[3]['t']),
-                    Carbon::parse($l[4]['t']),
+                    isset($l[3]['t'])?Carbon::parse($l[3]['t']):'-',
+                    isset($l[4]['t'])?Carbon::parse($l[4]['t']):'-',
                     $l[5],
                     $l[6],
                     $l[7],
-                    $l[8]['t']
+                    isset($l[8]['t'])?$l[8]['t']:'-',
                 ];
             }
         }
