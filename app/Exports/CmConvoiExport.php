@@ -24,35 +24,46 @@ class CmConvoiExport implements FromView, ShouldAutoSize, WithStyles
 
     public function styles(Worksheet $sheet)
     {
+        $rows = [];
         $sheet->getStyle('C1')
         ->getFill()
         ->applyFromArray(
             [
                 'fillType' => 'solid','rotation' => 0,
-                'color' => ['rgb' => 'FFC300'],
+                'color' => ['rgb' => 'FFFF99'],
                 'font'=>['bold'=>true, 'size'=>28],
+                'alignment'=>'center'
+            ]
+        );
+        $sheet->getStyle('A3:D3')
+        ->getFill()
+        ->applyFromArray(
+            [
+                'fillType' => 'solid','rotation' => 0,
+                'color' => ['rgb' => 'E0E0E0'],
+                'font'=>['bold'=>true, 'size'=>22],
                 'alignment'=>'center'
             ]
         );
         $sheet->getStyle('C1')
          ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
         foreach($this->bold as $b){
-            $sheet->getStyle($b)
+            $rows['A'.$b.':D'.$b]=['font' => ['bold' => true, 'size'=>14]];
+            $sheet->getStyle('A'.$b.':D'.$b)
             ->getFill()
         ->applyFromArray(
             [
-                'fillType' => 'solid','rotation' => 0,
-                'color' => ['rgb' => 'DDDDDD'],
-                'font'=>['bold'=>true, 'size'=>16],
+                'fillType' => 'solid',
+                'rotation' => 0,
+                'color' => ['rgb' => 'FFFF66'],
+                'font'=>['bold'=>true, 'size'=>20],
+                'alignment'=>'center',
             ]
         );
         }
-         return [
-            // Style the first row as bold text.
-
-            3    => ['font' => ['bold' => true, 'size'=>14]],
-            'C1' => ['font'=>['bold'=>true, 'size'=>28],],
-        ];
+        $rows['A3:D3']=['font' => ['bold' => true, 'size'=>16]];
+        $rows['C1'] = ['font'=>['bold'=>true, 'size'=>28]];
+         return $rows;
     }
 
 

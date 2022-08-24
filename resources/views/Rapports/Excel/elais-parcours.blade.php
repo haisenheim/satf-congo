@@ -10,7 +10,7 @@
                         <td colspan="2">
                             <img src="{{public_path('img/satf_logo.jpg')}}" height="240" alt="">
                         </td>
-                        <td colspan="3">Rapport des Parcours</td>
+                        <td colspan="7">Rapport des Parcours</td>
                     </tr>
                 </tbody>
             </table>

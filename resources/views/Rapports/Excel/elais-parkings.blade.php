@@ -10,7 +10,7 @@
                         <td colspan="2">
                             <img src="{{public_path('img/satf_logo.jpg')}}" height="240" alt="">
                         </td>
-                        <td colspan="3">Rapport des Parkings</td>
+                        <td colspan="4">Rapport des Parkings</td>
                     </tr>
                 </tbody>
             </table>
@@ -38,7 +38,5 @@
                         @endforeach
                     </tbody>
                 </table>
-
-
     </body>
 </html>

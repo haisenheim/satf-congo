@@ -10,7 +10,7 @@
                         <td colspan="2">
                             <img src="{{public_path('img/satf_logo.jpg')}}" height="240" alt="">
                         </td>
-                        <td colspan="3">Rapport de Conduite le Week-End</td>
+                        <td colspan="7">Rapport de Conduite le Week-End</td>
                     </tr>
                 </tbody>
             </table>

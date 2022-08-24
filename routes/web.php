@@ -460,7 +460,6 @@ Route::get('/data/test', function () {
 
     //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_items&params={"spec":{"itemsType":"avl_resource","propName":"sys_name","propValueMask":"*","sortType":"sys_name"},"force":1,"flags":25,"from":0,"to":0}&sid='.$sid);
 
-
    return response()->json($tables->json());
 
 
