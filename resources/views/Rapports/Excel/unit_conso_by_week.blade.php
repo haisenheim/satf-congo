@@ -11,15 +11,14 @@
                         <td colspan="2">
                             <img src="{{public_path('img/satf_logo.jpg')}}" height="240" alt="">
                         </td>
-                        <td colspan="3"></td>
                     </tr>
                     <tr>
-                        <td>Client : </td>
-                        <td>{{ $unit['group'] }}</td>
+                        <th>Client : </th>
+                        <th>{{ $unit['group'] }}</th>
                     </tr>
                     <tr>
-                        <td>UNITE : </td>
-                        <td>{{ $unit['unit'] }}</td>
+                        <th>SITE : </th>
+                        <th>{{ $unit['unit'] }}</th>
                     </tr>
                 </tbody>
             </table>

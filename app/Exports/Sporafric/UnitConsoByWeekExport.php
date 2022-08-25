@@ -82,20 +82,7 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
             $sheet->mergeCells($marge2);
             $begin = $end +3;
         }
-       /* $sheet->getStyle('B5')
-        ->getFill()
-        ->applyFromArray(
-            [
-                'fillType' => 'solid','rotation' => 0,
-                'color' => ['rgb' => 'CCC'],
-                'font'=>['bold'=>true, 'size'=>28],
-                'alignment'=>'center'
-            ]
-        );*/
-       // $sheet->getStyle('C1')
-       //  ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
 
-        //$sheet->getStyle(3)->getFont()->setColor(new Color('DDDDDD'));
 
         $sheet->getStyle('M5:N6')
             ->getFill()
@@ -166,7 +153,7 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
                 ]
             );
 
-        $sheet->getStyle('5:6')
+       /* $sheet->getStyle('5:6')
 
             ->getFill()->applyFromArray(
                 [
@@ -176,6 +163,7 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
                     'alignment'=>'center'
                 ]
             );
+            */
         $sheet->getStyle('A0:N80')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
 
         $sheet->getStyle('A0:N80')
@@ -193,8 +181,19 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
         ->mergeCells('K5:K6')
         ->mergeCells('L5:L6')
         ->mergeCells('M5:M6')
-        ->mergeCells('N5:N6')
-        ;
+        ->mergeCells('N5:N6');
+
+        $sheet->getStyle('B5:B6')
+            ->getFill()
+
+            ->applyFromArray(
+                [
+                    'fillType' => 'solid',
+                    'rotation' => 45,
+                    'color' => ['rgb' => 'B4C6E7'],
+                    'alignment'=>'center'
+                ]
+            );
 
         /*  foreach($this->bold as $b){
             $sheet->getStyle($b)
@@ -211,11 +210,11 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
             // Style the first row as bold text.
 
                     5   => [
-                        'font' => ['bold' => true, 'size'=>11],
+                        'font' => ['bold' => true, 'size'=>14],
                         'color' => ['rgb' => 'FFC300'],
                     ],
                     6   => [
-                        'font' => ['bold' => true, 'size'=>11],
+                        'font' => ['bold' => true, 'size'=>14],
                         'color' => ['rgb' => 'FFC300'],
                     ],
 
