@@ -40,7 +40,7 @@ class ElaisWeekendExport implements FromView, ShouldAutoSize, WithStyles, WithTi
         $sheet->getStyle(3)->getFont()->setColor(new Color('DDDDDD'));
 
          foreach($this->bold as $b){
-            $sheet->getStyle($b)
+            $sheet->getStyle('A'.$b.':I'.$b)
             ->getFill()
         ->applyFromArray(
             [
@@ -49,16 +49,14 @@ class ElaisWeekendExport implements FromView, ShouldAutoSize, WithStyles, WithTi
                 'font'=>['bold'=>true, 'size'=>12],
             ]
         );
+        $rows['A'.$b.':I'.$b] = ['font'=>['bold'=>true, 'size'=>16]];
         }
-         return [
-            // Style the first row as bold text.
-
-            3    => [
-                        'font' => ['bold' => true, 'size'=>13],
-                        'color' => ['rgb' => 'DDDDDD'],
-                    ],
-            'C1' => ['font'=>['bold'=>true, 'size'=>28],],
+        $rows[3] = [
+            'font' => ['bold' => true, 'size'=>18],
+            'color' => ['rgb' => $this->colors['black']],
         ];
+        $rows['C1'] = ['font'=>['bold'=>true, 'size'=>28]];
+         return $rows;
     }
 
 

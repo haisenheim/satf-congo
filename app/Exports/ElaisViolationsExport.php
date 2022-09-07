@@ -1,44 +1,39 @@
 <?php
 namespace App\Exports;
 
-use App\Invoice;
+use App\Helpers\Colors;
 use Illuminate\Contracts\View\View;
 use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
-use Maatwebsite\Excel\Concerns\WithColumnLimit;
-use Maatwebsite\Excel\Concerns\WithColumnWidths;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use PhpOffice\PhpSpreadsheet\Style\Color;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class ElaisViolationsExport implements FromView, ShouldAutoSize, WithStyles, WithTitle, WithColumnWidths
+class ElaisViolationsExport implements FromView, ShouldAutoSize, WithStyles, WithTitle
 {
 
     protected $table;
     protected $bold;
+    protected $colors;
 
     public function __construct($table,$bold)
     {
         $this->table = $table;
         $this->bold = $bold;
+        $this->colors = Colors::getColors();
     }
 
-    public function columnWidths(): array
-    {
-        return [
-            'E' => 50,
-        ];
-    }
 
     public function styles(Worksheet $sheet)
     {
+        $rows = [];
         $sheet->getStyle('C1')
         ->getFill()
         ->applyFromArray(
             [
                 'fillType' => 'solid','rotation' => 0,
-                'color' => ['rgb' => 'FFC300'],
+                'color' => ['rgb' => $this->colors['orange']],
                 'font'=>['bold'=>true, 'size'=>28],
                 'alignment'=>'center'
             ]
@@ -49,25 +44,23 @@ class ElaisViolationsExport implements FromView, ShouldAutoSize, WithStyles, Wit
         $sheet->getStyle(3)->getFont()->setColor(new Color('DDDDDD'));
 
          foreach($this->bold as $b){
-            $sheet->getStyle($b)
+            $sheet->getStyle('A'.$b.':F'.$b)
             ->getFill()
         ->applyFromArray(
             [
                 'fillType' => 'solid','rotation' => 0,
-                'color' => ['rgb' => 'FFC300'],
+                'color' => ['rgb' => $this->colors['yellow']],
                 'font'=>['bold'=>true, 'size'=>12],
             ]
         );
+        $rows['A'.$b.':F'.$b] = ['font'=>['bold'=>true, 'size'=>16]];
         }
-         return [
-            // Style the first row as bold text.
-
-            3    => [
-                        'font' => ['bold' => true, 'size'=>13],
-                        'color' => ['rgb' => 'DDDDDD'],
-                    ],
-            'C1' => ['font'=>['bold'=>true, 'size'=>28],],
+        $rows[3] = [
+            'font' => ['bold' => true, 'size'=>18],
+            'color' => ['rgb' => $this->colors['black']],
         ];
+        $rows['C1'] = ['font'=>['bold'=>true, 'size'=>28]];
+        return $rows;
     }
 
 
