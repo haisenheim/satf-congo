@@ -22,6 +22,10 @@ class CmConvoiExport implements FromView, ShouldAutoSize, WithStyles
         $this->bold = $b;
     }
 
+    private function getColors(){
+        return ['orange'=>'FCE4D6','grey'=>'B4C6E7','green'=>'E1EDD9','yellow'=>'FDFD01','red'=>'FF3000'];
+    }
+
     public function styles(Worksheet $sheet)
     {
         $rows = [];
@@ -30,7 +34,7 @@ class CmConvoiExport implements FromView, ShouldAutoSize, WithStyles
         ->applyFromArray(
             [
                 'fillType' => 'solid','rotation' => 0,
-                'color' => ['rgb' => 'FFFF99'],
+                'color' => ['rgb' => $this->getColors()['orange']],
                 'font'=>['bold'=>true, 'size'=>28],
                 'alignment'=>'center'
             ]

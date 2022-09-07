@@ -22,14 +22,19 @@ class ElaisParcoursExport implements FromView, ShouldAutoSize, WithStyles, WithT
         $this->bold = $bold;
     }
 
+    private function getColors(){
+        return ['orange'=>'FF3D00','grey'=>'B4C6E7','green'=>'E1EDD9','yellow'=>'FDFD01','red'=>'FF3000'];
+    }
+
     public function styles(Worksheet $sheet)
     {
+        $rows = [];
         $sheet->getStyle('C1')
         ->getFill()
         ->applyFromArray(
             [
                 'fillType' => 'solid','rotation' => 0,
-                'color' => ['rgb' => 'FFC300'],
+                'color' => ['rgb' => $this->getColors()['orange']],
                 'font'=>['bold'=>true, 'size'=>28],
                 'alignment'=>'center'
             ]
@@ -37,20 +42,27 @@ class ElaisParcoursExport implements FromView, ShouldAutoSize, WithStyles, WithT
         $sheet->getStyle('C1')
          ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
 
-        $sheet->getStyle(3)->getFont()->setColor(new Color('DDDDDD'));
+        $sheet->getStyle(3)->getFont()->setColor(new Color('555555'));
 
          foreach($this->bold as $b){
-            $sheet->getStyle($b)
+            $sheet->getStyle('A'.$b.':I'.$b)
             ->getFill()
         ->applyFromArray(
             [
                 'fillType' => 'solid','rotation' => 0,
                 'color' => ['rgb' => 'FFC300'],
-                'font'=>['bold'=>true, 'size'=>12],
+                'font'=>['bold'=>true, 'size'=>16],
             ]
         );
+        $rows['A'.$b.':I'.$b] = ['font'=>['bold'=>true, 'size'=>16]];
         }
-         return [
+        $rows[3] = [
+            'font' => ['bold' => true, 'size'=>18],
+            'color' => ['rgb' => '000000'],
+        ];
+       $rows['C1'] = ['font'=>['bold'=>true, 'size'=>28]];
+        return $rows;
+        /* return [
             // Style the first row as bold text.
 
             3    => [
@@ -58,7 +70,7 @@ class ElaisParcoursExport implements FromView, ShouldAutoSize, WithStyles, WithT
                         'color' => ['rgb' => 'DDDDDD'],
                     ],
             'C1' => ['font'=>['bold'=>true, 'size'=>28],],
-        ];
+        ];*/
     }
 
 

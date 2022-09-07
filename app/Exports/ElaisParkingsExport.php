@@ -9,27 +9,31 @@ use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use PhpOffice\PhpSpreadsheet\Style\Color;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use App\Helpers\Colors;
 
 class ElaisParkingsExport implements FromView, ShouldAutoSize, WithStyles, WithTitle
 {
 
     protected $table;
     protected $bold;
+    protected $colors;
 
     public function __construct($table,$bold)
     {
         $this->table = $table;
         $this->bold = $bold;
+        $this->colors = Colors::getColors();
     }
 
     public function styles(Worksheet $sheet)
     {
+        $rows = [];
         $sheet->getStyle('C1')
         ->getFill()
         ->applyFromArray(
             [
                 'fillType' => 'solid','rotation' => 0,
-                'color' => ['rgb' => 'FFC300'],
+                'color' => ['rgb' => $this->colors['orange']],
                 'font'=>['bold'=>true, 'size'=>28],
                 'alignment'=>'center'
             ]
@@ -40,7 +44,7 @@ class ElaisParkingsExport implements FromView, ShouldAutoSize, WithStyles, WithT
         $sheet->getStyle(3)->getFont()->setColor(new Color('DDDDDD'));
 
          foreach($this->bold as $b){
-            $sheet->getStyle($b)
+            $sheet->getStyle('A'.$b.':F'.$b)
             ->getFill()
         ->applyFromArray(
             [
@@ -49,8 +53,15 @@ class ElaisParkingsExport implements FromView, ShouldAutoSize, WithStyles, WithT
                 'font'=>['bold'=>true, 'size'=>12],
             ]
         );
+        $rows['A'.$b.':F'.$b] = ['font'=>['bold'=>true, 'size'=>16]];
         }
-         return [
+        $rows[3] = [
+            'font' => ['bold' => true, 'size'=>18],
+            'color' => ['rgb' => $this->colors['black']],
+        ];
+        $rows['C1'] = ['font'=>['bold'=>true, 'size'=>28]];
+        return $rows;
+        /* return [
             // Style the first row as bold text.
 
             3    => [
@@ -58,7 +69,7 @@ class ElaisParkingsExport implements FromView, ShouldAutoSize, WithStyles, WithT
                         'color' => ['rgb' => 'DDDDDD'],
                     ],
             'C1' => ['font'=>['bold'=>true, 'size'=>28],],
-        ];
+        ]; */
     }
 
 

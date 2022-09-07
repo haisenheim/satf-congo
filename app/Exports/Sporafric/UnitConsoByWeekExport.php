@@ -35,6 +35,25 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
         ]);
     }
 
+    private function getColors(){
+        return ['orange'=>'FCE4D6','grey'=>'B4C6E7','green'=>'E1EDD9','yellow'=>'FDFD01','red'=>'FF3000'];
+    }
+
+    private function fillCells(Worksheet $sheet, $marge,$color){
+       return $sheet->getStyle($marge)
+        ->getFill()
+
+        ->applyFromArray(
+            [
+                'fillType' => 'solid',
+                'rotation' => 45,
+                'color' => ['rgb' => $color],
+                'font'=>['bold'=>true, 'size'=>15],
+                'alignment'=>'center'
+            ]
+        );
+    }
+
     public function title(): string
     {
         return 'Rapport de consommation - '.$this->donnees['unit'];
@@ -51,6 +70,13 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
             $t1 = $end+1;
             $t2=$end+2;
             $marge2 =  'A'.$t1.':A'.$t2;
+            $m_b = 'B'.$t1.':B'.$t2;
+            $m_c = 'C'.$t1.':C'.$t2;
+            $m_dh = 'D'.$t1.':H'.$t2;
+            $m_ij = 'I'.$t1.':J'.$t2;
+            $m_k = 'K'.$t1.':K'.$t2;
+            $m_l = 'L'.$t1.':L'.$t2;
+            $m_mn = 'M'.$t1.':N'.$t2;
 
             $sheet->getStyle('A'.$begin.':A'.$end)->getFont()
             ->setColor(new Color('FE4800'))
@@ -71,9 +97,17 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
                     'alignment'=>'center'
                 ]
             );
+
+            $this->fillCells($sheet,$m_b,$this->getColors()['orange']);
+            $this->fillCells($sheet,$m_c,$this->getColors()['orange']);
+            $this->fillCells($sheet,$m_dh,$this->getColors()['green']);
+            $this->fillCells($sheet,$m_ij,$this->getColors()['yellow']);
+            $this->fillCells($sheet,$m_k,$this->getColors()['orange']);
+            $this->fillCells($sheet,$m_l,$this->getColors()['yellow']);
+            $this->fillCells($sheet,$m_mn,$this->getColors()['grey']);
+
            $sheet->mergeCells($marge);
            $sheet->getStyle($marge)
-
             ->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER)
             ->setTextRotation(45)
             ->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
@@ -82,88 +116,13 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
             $sheet->mergeCells($marge2);
             $begin = $end +3;
         }
+        $this->fillCells($sheet,'M5:N6',$this->getColors()['grey']);
+        $this->fillCells($sheet,'C5:C6',$this->getColors()['orange']);
+        $this->fillCells($sheet,'K5:K6',$this->getColors()['orange']);
+        $this->fillCells($sheet,'D5:H6',$this->getColors()['green']);
+        $this->fillCells($sheet,'I5:J6',$this->getColors()['yellow']);
+        $this->fillCells($sheet,'L5:L6',$this->getColors()['yellow']);
 
-
-        $sheet->getStyle('M5:N6')
-            ->getFill()
-            ->applyFromArray(
-                [
-                    'fillType' => 'solid',
-                    'rotation' => 0,
-                    'color' => ['rgb' => 'B4C6E7'],
-                    'alignment'=>'center'
-                ]
-        );
-
-        $sheet->getStyle('C5:C6')
-
-            ->getFill()
-
-            ->applyFromArray(
-                [
-                    'fillType' => 'solid',
-                    'rotation' => 0,
-                    'color' => ['rgb' => 'FCE4D6'],
-                    'alignment'=>'center'
-                ]
-            );
-
-        $sheet->getStyle('K5:K6')
-
-            ->getFill()
-
-            ->applyFromArray(
-                [
-                    'fillType' => 'solid',
-                    'rotation' => 0,
-                    'color' => ['rgb' => 'FCE4D6'],
-                    'alignment'=>'center'
-                ]
-            );
-
-        $sheet->getStyle('D5:H6')
-            ->getFill()
-            ->applyFromArray(
-                [
-                    'fillType' => 'solid',
-                    'rotation' => 0,
-                    'color' => ['rgb' => 'C6E0B4'],
-                    'alignment'=>'center'
-                ]
-            );
-
-        $sheet->getStyle('I5:J6')
-            ->getFill()
-            ->applyFromArray(
-                [
-                    'fillType' => 'solid',
-                    'rotation' => 0,
-                    'color' => ['rgb' => 'C6E0B4'],
-                    'alignment'=>'center'
-                ]
-            );
-        $sheet->getStyle('L5:L6')
-            ->getFill()
-            ->applyFromArray(
-                [
-                    'fillType' => 'solid',
-                    'rotation' => 0,
-                    'color' => ['rgb' => 'C6E0B4'],
-                    'alignment'=>'center'
-                ]
-            );
-
-       /* $sheet->getStyle('5:6')
-
-            ->getFill()->applyFromArray(
-                [
-                    'fillType' => 'solid',
-                    'rotation' => 0,
-                    'color' => ['rgb' => 'FCE4D6'],
-                    'alignment'=>'center'
-                ]
-            );
-            */
         $sheet->getStyle('A0:N80')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
 
         $sheet->getStyle('A0:N80')
@@ -195,17 +154,6 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
                 ]
             );
 
-        /*  foreach($this->bold as $b){
-            $sheet->getStyle($b)
-            ->getFill()
-        ->applyFromArray(
-            [
-                'fillType' => 'solid','rotation' => 0,
-                'color' => ['rgb' => 'FFC300'],
-                'font'=>['bold'=>true, 'size'=>12],
-            ]
-        );
-        } */
          return [
             // Style the first row as bold text.
 
