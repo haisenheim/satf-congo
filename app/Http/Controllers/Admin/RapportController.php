@@ -367,18 +367,42 @@ class RapportController extends Controller
     }
 
     private function getWeekend($rows){
+        //dd($rows);
         $this->data['weekend']['style']=[];
-        $i = 4;
+        $days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+        $jours = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+        $jrs = 3;
+        $gvs = 0;
+        $vs = 0;
         foreach($rows as $row){
+
+            $this->data['weekend']['style'][] = ++$jrs;
             if(is_array($row)){
             $groupe = $row['c'];
             $vehicules = $row['r'];
-            $this->data['weekend']['style'][] = $i;
+            //$gvs = count($vehicules);
+            //$jrs++;
            // dd($groupe[1]);
+           //$i++;
+
            if(is_array($groupe[1])){
+                //dd($groupe);
+
+                if(in_array($groupe[0],$days)){
+                   // $this->data['weekend']['style'][] = $i;
+                   // $this->data['weekend']['style'][] = $d+1;
+                    //$i=0;
+                    $p = array_search($groupe[0],$days);
+                    $cell1 = $jours[$p];
+                }
+                else{
+                    $cell1 = $groupe[0];
+                }
+               // $i = count($vehicules) + $i;
+               // $this->data['weekend']['style'][] = $i;
                 $this->data['weekend']['data'][]=[
-                    $groupe[0],
-                Carbon::parse($groupe[1]['t']),
+                    $cell1,
+                    Carbon::parse($groupe[1]['t']),
                     $groupe[2]['t'],
                     Carbon::parse($groupe[3]['t']),
                     $groupe[4]['t'],
@@ -387,12 +411,16 @@ class RapportController extends Controller
                     $groupe[7],
                     $groupe[8]['t'],
                 ];
-            }else{
+            }
+            else{
 
             }
             foreach($vehicules as $vehicule){
+
                 $vc = $vehicule['c'];
                 $vr = $vehicule['r'];
+                $this->data['weekend']['style'][] = ++$jrs;
+                $jrs = count($vr) + $jrs;
                 if(is_array($vc[1])){
                     $this->data['weekend']['data'][]=[
                         $vc[0],
@@ -409,6 +437,7 @@ class RapportController extends Controller
                 //dd($vr);
                 foreach($vr as $vls){
                    // $vlc = $vls['c'];
+                   //$i++;
                     $vl = $vls['c'];
                     if(is_array($vl[1])){
                         $this->data['weekend']['data'][]=[
@@ -434,12 +463,16 @@ class RapportController extends Controller
     }
 
     private function getViolations($rows){
+        $i = 4;
         foreach($rows as $row){
             $this->data['violations']['style']=[];
             if(is_array($row)){
             $c = $row['c'];
-            if(strlen($c[4]['t'])==0){
-                $this->data['violations']['style'][]=$this->position;
+            //$ls = $row['r'];
+            if(isset($row['r'])){
+                $this->data['violations']['style'][]=$i;
+                $ls = $row['r'];
+                $i = $i + count($ls)+1;
             }
             $this->position = $this->position + 1;
             $this->data['violations']['data'][] = [
@@ -461,10 +494,18 @@ class RapportController extends Controller
     }
 
     private function getEco($rows){
+        $this->position = 4;
         $this->data['eco']['style'] = [];
+       // dd($rows);
         foreach($rows as $row){
+           // dd($row['r'][0]['r']);
+
             if(is_array($row)){
             $c = $row['c'];
+            if(!is_array($c[3])){
+                $this->data['eco']['style'][]=$this->position;
+            }
+            $this->position = $this->position + 1;
             $this->data['eco']['data'][]= [
                 $c[0],
                 $c[1],
@@ -484,10 +525,17 @@ class RapportController extends Controller
     }
 
     private function getNuit($rows){
+        $this->position = 4;
         $this->data['nuit']['style']=[];
+       // dd($rows);
         foreach($rows as $row){
+            //dd($row);
             if(is_array($row)){
             $c = $row['c'];
+            if(isset($row['r'])){
+                $this->data['nuit']['style'][]=$this->position;
+            }
+            $this->position = $this->position + 1;
             $this->data['nuit']['data'][] = [
                 $c[0],
                 isset($c[1]['t'])?$c[1]['t']:$c[1],

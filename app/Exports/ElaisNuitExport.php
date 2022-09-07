@@ -41,7 +41,7 @@ class ElaisNuitExport implements FromView, ShouldAutoSize, WithStyles, WithTitle
         $sheet->getStyle('C1')
          ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
 
-        $sheet->getStyle(3)->getFont()->setColor(new Color('DDDDDD'));
+        $sheet->getStyle(3)->getFont()->setColor(new Color($this->colors['black']));
 
          foreach($this->bold as $b){
             $sheet->getStyle('A'.$b.':H'.$b)

@@ -45,7 +45,7 @@ class ElaisEcoExport implements FromView, ShouldAutoSize, WithStyles, WithTitle
         $sheet->getStyle('C1')
          ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
 
-        $sheet->getStyle(3)->getFont()->setColor(new Color('DDDDDD'));
+        $sheet->getStyle(3)->getFont()->setColor(new Color($this->colors['black']));
 
          foreach($this->bold as $b){
             $sheet->getStyle('A'.$b.':F'.$b)
@@ -61,7 +61,6 @@ class ElaisEcoExport implements FromView, ShouldAutoSize, WithStyles, WithTitle
         }
         $rows[3] = [
             'font' => ['bold' => true, 'size'=>18],
-            'color' => ['rgb' => $this->colors['black']],
         ];
         $rows['C1'] = ['font'=>['bold'=>true, 'size'=>28]];
         return $rows;

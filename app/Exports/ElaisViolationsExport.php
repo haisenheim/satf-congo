@@ -41,7 +41,10 @@ class ElaisViolationsExport implements FromView, ShouldAutoSize, WithStyles, Wit
         $sheet->getStyle('C1')
          ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
 
-        $sheet->getStyle(3)->getFont()->setColor(new Color('DDDDDD'));
+        $sheet->getStyle(3)->getFont()
+        ->setColor(new Color($this->colors['black']));
+       // ->setSize(20)
+        //->setBold(true);
 
          foreach($this->bold as $b){
             $sheet->getStyle('A'.$b.':F'.$b)
@@ -55,10 +58,7 @@ class ElaisViolationsExport implements FromView, ShouldAutoSize, WithStyles, Wit
         );
         $rows['A'.$b.':F'.$b] = ['font'=>['bold'=>true, 'size'=>16]];
         }
-        $rows[3] = [
-            'font' => ['bold' => true, 'size'=>18],
-            'color' => ['rgb' => $this->colors['black']],
-        ];
+        $rows[3] = ['font' => ['bold' => true, 'size'=>18]];
         $rows['C1'] = ['font'=>['bold'=>true, 'size'=>28]];
         return $rows;
     }
