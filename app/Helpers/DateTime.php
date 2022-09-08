@@ -2,6 +2,8 @@
 
 namespace App\Helpers;
 
+use Carbon\Carbon;
+
 class DateTime{
 
     public static function timeToSeconds($string){
@@ -36,5 +38,9 @@ class DateTime{
         $m = $minutes>9?$minutes:'0'.$minutes;
         $s = $seconds>9?$seconds:'0'.$seconds;
         return $d.' '.$h.':'.$m.':'.$s;
+    }
+
+    public static function convertToFr($date){
+        return date_format($date,'d/m/Y H:i:s');
     }
 }

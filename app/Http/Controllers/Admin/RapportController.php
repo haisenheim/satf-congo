@@ -30,8 +30,11 @@ class RapportController extends Controller
     protected $data;
     protected $eco;
     protected $nuit;
-    protected $position =4;
+    protected $position =3;
+    protected $init = 0;
     protected $sid;
+   protected $days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+   protected $jours = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
 
     public function __construct(){
        // $this->position = 4;
@@ -380,31 +383,21 @@ class RapportController extends Controller
             if(is_array($row)){
             $groupe = $row['c'];
             $vehicules = $row['r'];
-            //$gvs = count($vehicules);
-            //$jrs++;
-           // dd($groupe[1]);
-           //$i++;
 
            if(is_array($groupe[1])){
-                //dd($groupe);
 
                 if(in_array($groupe[0],$days)){
-                   // $this->data['weekend']['style'][] = $i;
-                   // $this->data['weekend']['style'][] = $d+1;
-                    //$i=0;
                     $p = array_search($groupe[0],$days);
                     $cell1 = $jours[$p];
                 }
                 else{
                     $cell1 = $groupe[0];
                 }
-               // $i = count($vehicules) + $i;
-               // $this->data['weekend']['style'][] = $i;
                 $this->data['weekend']['data'][]=[
                     $cell1,
-                    Carbon::parse($groupe[1]['t']),
+                    DateTime::convertToFr(Carbon::parse($groupe[1]['t'])),
                     $groupe[2]['t'],
-                    Carbon::parse($groupe[3]['t']),
+                    DateTime::convertToFr(Carbon::parse($groupe[3]['t'])),
                     $groupe[4]['t'],
                     $groupe[5],
                     $groupe[6],
@@ -424,9 +417,9 @@ class RapportController extends Controller
                 if(is_array($vc[1])){
                     $this->data['weekend']['data'][]=[
                         $vc[0],
-                       Carbon::parse($vc[1]['t']),
+                        DateTime::convertToFr(Carbon::parse($vc[1]['t'])),
                         $vc[2]['t'],
-                        Carbon::parse($vc[3]['t']),
+                        DateTime::convertToFr(Carbon::parse($vc[3]['t'])),
                         $vc[4]['t'],
                         $vc[5],
                         $vc[6],
@@ -442,9 +435,9 @@ class RapportController extends Controller
                     if(is_array($vl[1])){
                         $this->data['weekend']['data'][]=[
                             $vl[0],
-                           Carbon::parse($vl[1]['t']),
+                          DateTime::convertToFr(Carbon::parse($vl[1]['t'])),
                             $vl[2]['t'],
-                            Carbon::parse($vl[3]['t']),
+                           DateTime::convertToFr(Carbon::parse($vl[3]['t'])),
                             $vl[4]['t'],
                             $vl[5],
                             $vl[6],
@@ -462,50 +455,60 @@ class RapportController extends Controller
         }
     }
 
-    private function getViolations($rows){
-        $i = 4;
+    private function getViolations($rows,$cursor=3){
+       $this->init++;
+       $this->position++;
+       $i = $cursor;
+
+        //$this->position==4? $i = $this;
+        //dd($rows);
+       // $this->data['violations']['style']=[];
         foreach($rows as $row){
-            $this->data['violations']['style']=[];
             if(is_array($row)){
-            $c = $row['c'];
-            //$ls = $row['r'];
-            if(isset($row['r'])){
-                $this->data['violations']['style'][]=$i;
-                $ls = $row['r'];
-                $i = $i + count($ls)+1;
+                $c = $row['c'];
+               if(isset($row['r'])){
+                    $this->data['violations']['style'][] = $c[0];
+                }
+               // $i++;
+                /*
+                if(strlen($c[0]<=3)){
+                    $this->data['violations']['style'][] = $i+1;
+                }
+                */
+                $i++;
+                //$this->position = $this->position + 1;
+                $this->data['violations']['data'][] = [
+                    $c[0],
+                    $c[1],
+                    $c[2]['t'],
+                    $c[3],
+                    $c[4]['t'],
+                    $c[5],
+                ];
+                if(isset($row['r'])){
+                    //$this->data['violations']['style'][] = ++$i;
+                    $r = $row['r'];
+                    $this->getViolations($r);
+                }
             }
-            $this->position = $this->position + 1;
-            $this->data['violations']['data'][] = [
-                $c[0],
-                $c[1],
-                $c[2]['t'],
-                $c[3],
-                $c[4]['t'],
-                $c[5],
-            ];
-            if(isset($row['r'])){
-                $r = $row['r'];
-                $this->getViolations($r);
-            }
-        }else{
-            $this->data['violations']['data']=[];
-        }
-     }
+      }
     }
 
     private function getEco($rows){
         $this->position = 4;
-        $this->data['eco']['style'] = [];
-       // dd($rows);
+       // $this->data['eco']['style'] = [];
+       //dd($rows);
         foreach($rows as $row){
-           // dd($row['r'][0]['r']);
-
+          // dd($row['r'][0]);
             if(is_array($row)){
             $c = $row['c'];
-            if(!is_array($c[3])){
+            /*if(!is_array($c[3])){
                 $this->data['eco']['style'][]=$this->position;
+            }*/
+            //$this->position = $this->position + 1;
+            if($c[1]==''){
+                $this->data['eco']['style'][] = $c[0];
             }
-            $this->position = $this->position + 1;
             $this->data['eco']['data'][]= [
                 $c[0],
                 $c[1],

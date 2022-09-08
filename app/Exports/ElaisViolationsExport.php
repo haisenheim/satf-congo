@@ -43,20 +43,22 @@ class ElaisViolationsExport implements FromView, ShouldAutoSize, WithStyles, Wit
 
         $sheet->getStyle(3)->getFont()
         ->setColor(new Color($this->colors['black']));
-       // ->setSize(20)
-        //->setBold(true);
-
-         foreach($this->bold as $b){
+         // dd($this->bold);
+         $i=4;
+         foreach($this->table as $tr){
+            if(in_array($tr[0],$this->bold)){
+                $b=$i;
+            }
+            $i++;
             $sheet->getStyle('A'.$b.':F'.$b)
             ->getFill()
-        ->applyFromArray(
-            [
-                'fillType' => 'solid','rotation' => 0,
-                'color' => ['rgb' => $this->colors['yellow']],
-                'font'=>['bold'=>true, 'size'=>12],
-            ]
-        );
-        $rows['A'.$b.':F'.$b] = ['font'=>['bold'=>true, 'size'=>16]];
+            ->applyFromArray(
+                [
+                    'fillType' => 'solid','rotation' => 0,
+                    'color' => ['rgb' => $this->colors['yellow']],
+                ]
+            );
+            $rows['A'.$b.':F'.$b] = ['font'=>['bold'=>true, 'size'=>16]];
         }
         $rows[3] = ['font' => ['bold' => true, 'size'=>18]];
         $rows['C1'] = ['font'=>['bold'=>true, 'size'=>28]];
