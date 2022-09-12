@@ -1062,7 +1062,7 @@ class RapportController extends Controller
                 //dd($tabs);
                 $tables=[];
                 $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. 1 .',"config":{"type":"range", "data":{ "from":'. $from .', "to":'. $to .',"level":'. $tabs[1]['level'] .' }}}&sid='.$this->sid);
-                dd($rows);
+                dd($rows->json());
                 for($i=0;$i<count($tabs);$i++){
                     $lines =$this->getRows($i,0,$tabs[$i]['rows'],$tabs[$i]['level'],$this->sid);
                   // $lines =$this->getRows($i,$from,$to,$tabs[$i]['level'],$this->sid);
@@ -1074,7 +1074,7 @@ class RapportController extends Controller
                         'rows'=>$lines,
                     ];
                 }
-                dd($tables);
+               // dd($tables);
                 $this->getParcours($tables[0]['rows']);
                 $this->getParkings($tables[1]['rows']);
                 $this->getWeekend($tables[2]['rows']);
