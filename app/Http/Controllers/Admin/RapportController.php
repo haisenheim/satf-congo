@@ -1061,9 +1061,14 @@ class RapportController extends Controller
                 $tabs = $exec->json()['reportResult']['tables'];
                 //dd($tabs);
                 $tables=[];
-                $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. 1 .',"config":{"type":"range", "data":{ "from":'. '0' .', "to":'. $tabs[1]['rows'] .',"level":'. $tabs[1]['level'] .' }}}&sid='.$this->sid);
-                dd($rows->json());
-                for($i=0;$i<count($tabs);$i++){
+                $parkings = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. 1 .',"config":{"type":"range", "data":{ "from":'. '0' .', "to":'. $tabs[1]['rows'] .',"level":'. $tabs[1]['level'] .' }}}&sid='.$this->sid);
+                $parcours = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. 0 .',"config":{"type":"range", "data":{ "from":'. '0' .', "to":'. $tabs[0]['rows'] .',"level":'. $tabs[0]['level'] .' }}}&sid='.$this->sid);
+                $weekends = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":2,"config":{"type":"range", "data":{ "from":'. '0' .', "to":'. $tabs[2]['rows'] .',"level":'. $tabs[2]['level'] .' }}}&sid='.$this->sid);
+                $violations = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":3,"config":{"type":"range","data":{"from":'. '0' .', "to":'. $tabs[3]['rows'] .',"level":'. $tabs[3]['level'] .' }}}&sid='.$this->sid);
+                $eco = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. 4 .',"config":{"type":"range", "data":{ "from":'. '0' .', "to":'. $tabs[4]['rows'] .',"level":'. $tabs[4]['level'] .' }}}&sid='.$this->sid);
+                $nuit = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. 5 .',"config":{"type":"range", "data":{ "from":'. '0' .', "to":'. $tabs[5]['rows'] .',"level":'. $tabs[5]['level'] .' }}}&sid='.$this->sid);
+                //dd($rows->json());
+               /* for($i=0;$i<count($tabs);$i++){
                     $lines =$this->getRows($i,0,$tabs[$i]['rows'],$tabs[$i]['level'],$this->sid);
                   // $lines =$this->getRows($i,$from,$to,$tabs[$i]['level'],$this->sid);
                     $tables[$i]=[
@@ -1074,13 +1079,15 @@ class RapportController extends Controller
                         'rows'=>$lines,
                     ];
                 }
+                */
                // dd($tables);
-                $this->getParcours($tables[0]['rows']);
-                $this->getParkings($tables[1]['rows']);
-                $this->getWeekend($tables[2]['rows']);
-                $this->getViolations($tables[3]['rows']);
-                $this->getEco($tables[4]['rows']);
-                $this->getNuit($tables[5]['rows']);
+               // $this->getParcours($tables[0]['rows']);
+                $this->getParcours($parcours);
+                $this->getParkings($parkings);
+                $this->getWeekend($weekends);
+                $this->getViolations($violations);
+                $this->getEco($eco);
+                $this->getNuit($nuit);
                 $dbt = Carbon::parse($debut);
                 $dt = date_format($dbt,'d-m-y');
                 $fn = Carbon::parse($fin);
