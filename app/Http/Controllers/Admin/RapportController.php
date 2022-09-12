@@ -336,7 +336,7 @@ class RapportController extends Controller
     private function getParkings($rows){
         $this->data['parkings']['style']=[];
             $i = 4;
-            dd($rows);
+            //dd($rows);
             foreach($rows as $row){
                // var_dump($row);
                 if(is_array($row)){
