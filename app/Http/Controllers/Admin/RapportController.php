@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Exports\CmConvoiArrayExport;
 use App\Exports\CmConvoiExport;
 use App\Exports\ElaisEcoExport;
 use App\Exports\ElaisExport;
@@ -28,6 +27,7 @@ class RapportController extends Controller
 {
 
     protected $data;
+
     protected $eco;
     protected $nuit;
     protected $position =3;
@@ -336,6 +336,7 @@ class RapportController extends Controller
     private function getParkings($rows){
         $this->data['parkings']['style']=[];
             $i = 4;
+            dd($rows);
             foreach($rows as $row){
                // var_dump($row);
                 if(is_array($row)){
