@@ -499,7 +499,7 @@ class RapportController extends Controller
 
     private function getEco($rows){
         $this->position = 4;
-        $this->init ++;
+        $this->init++;
        // $this->data['eco']['style'] = [];
        //dd($rows);
        if($this->init==1){
