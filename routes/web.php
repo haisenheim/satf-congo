@@ -6,6 +6,7 @@ use App\Helpers\WialonService;
 use App\Models\Session;
 use Illuminate\Support\Facades\Route;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -23,6 +24,8 @@ use Maatwebsite\Excel\Facades\Excel;
 //Route::get('/login','UserController@login')->name('login');
 
 use Illuminate\Support\Facades\Http;
+
+
 function timeToSeconds($string){
     $parts = explode(':',$string);
     return (int)$parts[0]*3600 + (int)$parts[1]*60 + (int)$parts[2];
@@ -42,6 +45,12 @@ function secondsToTime($seconds){
     $s = $seconds>9?$seconds:'0'.$seconds;
     return $d.' '.$h.':'.$m.':'.$s;
 }
+
+Route::get('/clear-cache', function() {
+    Artisan::call('cache:clear');
+    return "Cache is cleared";
+});
+
 Route::get('/', function () {
 	return view('auth/login');
 });

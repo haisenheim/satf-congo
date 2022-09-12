@@ -498,7 +498,7 @@ class RapportController extends Controller
     }
 
     private function getEco($rows){
-       
+
        if(!$this->init){
         $this->data['eco']['style']=[];
         $this->data['eco']['data']=[];
@@ -508,10 +508,6 @@ class RapportController extends Controller
           // dd($row['r'][0]);
             if(is_array($row)){
             $c = $row['c'];
-            /*if(!is_array($c[3])){
-                $this->data['eco']['style'][]=$this->position;
-            }*/
-            //$this->position = $this->position + 1;
             if($c[1]==''){
                 $this->data['eco']['style'][] = $c[0];
             }
