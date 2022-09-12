@@ -462,8 +462,9 @@ class RapportController extends Controller
 
         //$this->position==4? $i = $this;
         //dd($rows);
-       if($this->init==0){
+       if($this->init==1){
         $this->data['violations']['style']=[];
+        $this->data['violations']['data']=[];
        }
         foreach($rows as $row){
             if(is_array($row)){
