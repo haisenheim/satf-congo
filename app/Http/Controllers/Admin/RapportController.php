@@ -499,8 +499,13 @@ class RapportController extends Controller
 
     private function getEco($rows){
         $this->position = 4;
+        $this->init ++;
        // $this->data['eco']['style'] = [];
        //dd($rows);
+       if($this->init==1){
+        $this->data['violations']['style']=[];
+        $this->data['violations']['data']=[];
+       }
         foreach($rows as $row){
           // dd($row['r'][0]);
             if(is_array($row)){
