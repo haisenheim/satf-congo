@@ -533,7 +533,7 @@ Route::prefix('admin')
         Route::get('/report/excel/hotel-elais-parcours','RapportController@hotelElaisParcoursExcel');
         Route::get('/report/excel/hotel-elais-parkings','RapportController@hotelElaisParkingsExcel');
         Route::get('/report/excel/hotel-elais-week-end','RapportController@hotelElaisWeekendExcel');
-        Route::get('/report/excel/hotel-elais-violations','RapportController@hotelElaisViolationsExcel');
+        Route::post('/report/excel/hotel-elais-violations','RapportController@hotelElaisViolationsExcel');
         Route::get('/report/excel/hotel-elais-eco','RapportController@hotelElaisEcoExcel');
         Route::get('/report/excel/hotel-elais-nuit','RapportController@hotelElaisNuitExcel');
         Route::post('/report/excel/conso','RapportController@getGroupConso');
