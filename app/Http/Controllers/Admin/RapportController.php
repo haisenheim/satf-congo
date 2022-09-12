@@ -772,7 +772,7 @@ class RapportController extends Controller
             //return response()->json($tables);
             $lgs =$tables[3]['rows'];
             $this->getViolations($lgs);
-            //return response()->json($this->data);
+            return response()->json($this->data);
 
             return Excel::download(new ElaisViolationsExport($this->data,$bold), 'violations'.$debut.' - '.$fin.'.xlsx');
                 //dd($tables);

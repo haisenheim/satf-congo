@@ -27,7 +27,7 @@
                    </tr>
                    <tr>
                         <td>2</td>
-                        <td><a href="#" class="report-link" data-toggle="modal" data-action="/admin/report/hotel-elais" data-target="#rangeModal">RAPPORT HOTEL ELAIS</a></td>
+                        <td><a href="#" class="report-link" data-toggle="modal" data-action="/admin/report/excel/hotel-elais-violations" data-target="#rangeModal">RAPPORT HOTEL ELAIS</a></td>
                    </tr>
 
                </tbody>
