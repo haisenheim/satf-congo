@@ -503,8 +503,8 @@ class RapportController extends Controller
        // $this->data['eco']['style'] = [];
        //dd($rows);
        if($this->init==1){
-        $this->data['violations']['style']=[];
-        $this->data['violations']['data']=[];
+        $this->data['eco']['style']=[];
+        $this->data['eco']['data']=[];
        }
         foreach($rows as $row){
           // dd($row['r'][0]);
