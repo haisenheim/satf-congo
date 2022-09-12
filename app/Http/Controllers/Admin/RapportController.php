@@ -498,7 +498,7 @@ class RapportController extends Controller
     }
 
     private function getEco($rows){
-
+        dd($this->init);
        if(!$this->init){
         $this->data['eco']['style']=[];
         $this->data['eco']['data']=[];
