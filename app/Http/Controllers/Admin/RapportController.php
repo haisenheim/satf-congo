@@ -1074,6 +1074,7 @@ class RapportController extends Controller
                         'rows'=>$lines,
                     ];
                 }
+                dd($tables);
                 $this->getParcours($tables[0]['rows']);
                 $this->getParkings($tables[1]['rows']);
                 $this->getWeekend($tables[2]['rows']);
