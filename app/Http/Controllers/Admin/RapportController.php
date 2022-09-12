@@ -1059,6 +1059,7 @@ class RapportController extends Controller
             //$isset = isset($data['error']);
             if(!$isset){
                 $tabs = $exec->json()['reportResult']['tables'];
+                dd($tabs);
                 $tables=[];
                 for($i=0;$i<count($tabs);$i++){
                     $lines =$this->getRows($i,0,$tabs[$i]['rows'],$tabs[$i]['level'],$this->sid);
