@@ -32,6 +32,7 @@ class RapportController extends Controller
     protected $nuit;
     protected $position =3;
     protected $init = 0;
+    protected $init_eco = 0;
     protected $sid;
    protected $days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
    protected $jours = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
@@ -498,8 +499,8 @@ class RapportController extends Controller
     }
 
     private function getEco($rows){
-        dd($this->init);
-       if(!$this->init){
+        //dd($this->init);
+       if(!$this->init_eco){
         $this->data['eco']['style']=[];
         $this->data['eco']['data']=[];
        }
