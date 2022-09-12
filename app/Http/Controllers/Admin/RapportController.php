@@ -1061,11 +1061,11 @@ class RapportController extends Controller
                 $tabs = $exec->json()['reportResult']['tables'];
                 //dd($tabs);
                 $tables=[];
-                //$rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. 1 .',"config":{"type":"range", "data":{ "from":'. $from .', "to":'. $to .',"level":'. $level .' }}}&sid='.$this->sid);
-                //dd($rows);
+                $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. 1 .',"config":{"type":"range", "data":{ "from":'. $from .', "to":'. $to .',"level":'. $tabs[0]['level'] .' }}}&sid='.$this->sid);
+                dd($rows);
                 for($i=0;$i<count($tabs);$i++){
-                   // $lines =$this->getRows($i,0,$tabs[$i]['rows'],$tabs[$i]['level'],$this->sid);
-                   $lines =$this->getRows($i,$from,$to,$tabs[$i]['level'],$this->sid);
+                    $lines =$this->getRows($i,0,$tabs[$i]['rows'],$tabs[$i]['level'],$this->sid);
+                  // $lines =$this->getRows($i,$from,$to,$tabs[$i]['level'],$this->sid);
                     $tables[$i]=[
                         'index'=>$i,
                         'level'=>$tabs[$i]['level'],
