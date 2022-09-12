@@ -1082,12 +1082,12 @@ class RapportController extends Controller
                 */
                // dd($tables);
                // $this->getParcours($tables[0]['rows']);
-                $this->getParcours($parcours);
-                $this->getParkings($parkings);
-                $this->getWeekend($weekends);
-                $this->getViolations($violations);
-                $this->getEco($eco);
-                $this->getNuit($nuit);
+                $this->getParcours($parcours->json());
+                $this->getParkings($parkings->json());
+                $this->getWeekend($weekends->json());
+                $this->getViolations($violations->json());
+                $this->getEco($eco->json());
+                $this->getNuit($nuit->json());
                 $dbt = Carbon::parse($debut);
                 $dt = date_format($dbt,'d-m-y');
                 $fn = Carbon::parse($fin);
