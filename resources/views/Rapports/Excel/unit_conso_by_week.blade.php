@@ -60,6 +60,8 @@
                             $somrempli_all = 0;
                             $sombaisse_all = 0;
                             $somconso = 0;
+                            $ths = 0;
+                            use App\Helpers\DateTime;
                         @endphp
                         @foreach ($unit['Consommation']['r'] as $week)
                             @php
@@ -99,6 +101,9 @@
                                         }
                                     }
                                     $somconso = $somconso + $conso;
+                                    $ths = $ths + $hs;
+
+
                                 @endphp
                                 <tr>
                                     <td>{{ $week['c'][0] }}</td>
@@ -131,8 +136,8 @@
                                 <td></td>
                                 <th style="background: rgb(250, 142, 142)">{{ $sombaisse }} L</th>
                                 <td>-</td>
-                                <td>{{ number_format($somconso,0,',','.') }}</td>
-                                <td>-</td>
+                                <td>{{ number_format($somconso,1,',','.') }}</td>
+                                <td>{{ App\Helpers\DateTime::secondsToTime($ths) }}</td>
                                 <td>-</td>
                             </tr>
                             <tr>
