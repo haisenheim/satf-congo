@@ -5,12 +5,13 @@ use Illuminate\Contracts\View\View;
 use Maatwebsite\Excel\Concerns\Exportable;
 use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithColumnWidths;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use PhpOffice\PhpSpreadsheet\Style\Color;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, WithTitle
+class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, WithTitle, WithColumnWidths
 {
     use Exportable;
     protected $donnees;
@@ -23,6 +24,14 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
 
     public function getWeeks(){
         return $this->donnees['Consommation']['r'];
+    }
+
+    public function columnWidths(): array
+    {
+        return [
+            'D' => 155,
+            'F' => 145,
+        ];
     }
 
 
@@ -82,6 +91,8 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
             ->setColor(new Color('FE4800'))
             ->setBold(true)
             ->setSize(20);
+
+
 
 
 
