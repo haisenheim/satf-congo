@@ -29,8 +29,10 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
     public function columnWidths(): array
     {
         return [
-            'D' => 155,
-            'F' => 145,
+            'D' => 25,
+            'E'=>25,
+            'F' => 25,
+            'G'=>25
         ];
     }
 
