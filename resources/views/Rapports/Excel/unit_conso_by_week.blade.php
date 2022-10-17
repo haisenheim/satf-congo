@@ -59,14 +59,15 @@
                         @php
                             $somrempli_all = 0;
                             $sombaisse_all = 0;
-                            $somconso = 0;
-                            $ths = 0;
-                            use App\Helpers\DateTime;
+                            $someconso_all = 0;
+                            $ths_all = 0;
                         @endphp
                         @foreach ($unit['Consommation']['r'] as $week)
                             @php
                                 $somrempli = 0;
                                 $sombaisse = 0;
+                                $somconso = 0;
+                                $ths = 0;
                             @endphp
                             @if(isset($week['r']))
                             @foreach ($week['r'] as $day)
@@ -101,9 +102,9 @@
                                         }
                                     }
                                     $somconso = $somconso + $conso;
+                                    $somconso_all = $somconso_all + $conso;
                                     $ths = $ths + $hs;
-
-
+                                    $ths_all = $ths_all + $hs;
                                 @endphp
                                 <tr>
                                     <td>{{ $week['c'][0] }}</td>
@@ -170,9 +171,9 @@
                             <td></td>
                             <td>{{$sombaisse_all}} L</td>
                             <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
+                            <td>{{ number_format($somconso_all,1,',','.') }}</td>
+                            <td>{{ App\Helpers\DateTime::secondsToTime($ths_all) }}</td>
+                            <td>{{ number_format($somconso_all/($ths_all/3600),1,',','.') }}</td>
                         </tr>
                         <tr>
                             <td></td>
@@ -186,7 +187,7 @@
                             <td></td>
                             <th>{{ number_format($sombaisse_all * 475,0,',','.') }} XAF</th>
                             <td>-</td>
-                            <td>-</td>
+                            <td>{{ number_format($somconso_all * 475,0,',','.') }} XAF</td>
                             <td>-</td>
                             <td>-</td>
                         </tr>
