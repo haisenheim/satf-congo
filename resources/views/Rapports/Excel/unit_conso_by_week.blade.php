@@ -59,7 +59,7 @@
                         @php
                             $somrempli_all = 0;
                             $sombaisse_all = 0;
-                            $someconso_all = 0;
+                            $somconso_all = 0;
                             $ths_all = 0;
                         @endphp
                         @foreach ($unit['Consommation']['r'] as $week)
