@@ -1232,7 +1232,7 @@ class RapportController extends Controller
             $data[$label] = $rows->json()[0];
         }
         //dd($data);
-      return $data;
+      //return $data;
         $donnees=[];
         if(isset($data['Consommation'])){
             $donnees['Consommation'] = $data['Consommation']['r'][0];
