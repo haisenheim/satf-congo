@@ -1231,8 +1231,8 @@ class RapportController extends Controller
             $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. $i .',"config":{"type":"range", "data":{ "from":0, "to":6,"level":'. $elt['level'].' }}}&sid='.$sid);
             $data[$label] = $rows->json()[0];
         }
-        dd($data);
-      // return $data;
+        //dd($data);
+      return $data;
         $donnees=[];
         if(isset($data['Consommation'])){
             $donnees['Consommation'] = $data['Consommation']['r'][0];
