@@ -1225,7 +1225,7 @@ class RapportController extends Controller
             $elt['level'] = $tabs[$i]['level'];
             $ts[] = $elt;
         }
-        return $ts;
+        //return $ts;
         foreach($ts as $elt){
             $i = $elt['index'];
             //return $i;
@@ -1234,7 +1234,7 @@ class RapportController extends Controller
             $data[$label] = $rows->json()[0];
         }
         //dd($data);
-      //return $data;
+      return $data;
         $donnees=[];
         if(isset($data['Consommation'])){
             $donnees['Consommation'] = $data['Consommation']['r'][0];
