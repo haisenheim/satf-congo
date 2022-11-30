@@ -1206,8 +1206,32 @@ class RapportController extends Controller
         if($unit_id==0){
             $id = 23100861;
             $post = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_item&params={"id":'. $id .',"flags":25}&sid='.$sid);
-            $us = $post['item']['u'];
-            dd($us);
+            $units = $post['item']['u'];
+            foreach($units as $unit){
+                $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":'. $unit .',"reportObjectSecId":0, "interval":{ "from":'. $from .',"to":'. $to .',"flags":0}}&sid='.$sid);
+                $tabs = $tables['reportResult']['tables'];
+                $ts = [];
+                for($i=0;$i<count($tabs);$i++){
+                    $elt['name'] = $tabs[$i]['name'];
+                    $elt['index'] = $i;
+                    $elt['label'] = $tabs[$i]['label'];
+                    $elt['level'] = $tabs[$i]['level'];
+                    $ts[] = $elt;
+                }
+
+                foreach($ts as $elt){
+                    $i = $elt['index'];
+                    //return $i;
+                    $label = explode(' ',$elt['label'])[0];
+                    $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. $i .',"config":{"type":"range", "data":{ "from":0, "to":6,"level":'. $elt['level'].' }}}&sid='.$sid);
+                    $data[$unit][$label] = $rows->json()[0];
+                }
+            }
+
+            return $data;
+            die();
+            //$us = $post['item']['u'];
+            //dd($us);
         }
 
        // $group_id = $request->group_id;
