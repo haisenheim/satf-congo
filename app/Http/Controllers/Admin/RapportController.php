@@ -1204,7 +1204,10 @@ class RapportController extends Controller
         $fin = Carbon::parse($fin);
         $to = $fin->timestamp;
         if($unit_id==0){
-            $unit_id = 23100861;
+            $id = 23100861;
+            $post = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_item&params={"id":'. $id .',"flags":25}&sid='.$sid);
+            $us = $post['item']['u'];
+            dd($us);
         }
 
        // $group_id = $request->group_id;
@@ -1234,7 +1237,7 @@ class RapportController extends Controller
             $data[$label] = $rows->json()[0];
         }
         //dd($data);
-      return $data;
+    //  return $data;
         $donnees=[];
         if(isset($data['Consommation'])){
             $donnees['Consommation'] = $data['Consommation']['r'][0];
