@@ -1214,7 +1214,7 @@ class RapportController extends Controller
        // dd($tables->json());
        $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":'. $unit_id .',"reportObjectSecId":0, "interval":{ "from":'. $from .',"to":'. $to .',"flags":0}}&sid='.$sid);
 
-     dd($tables->json());
+     //dd($tables->json());
        $tabs = $tables['reportResult']['tables'];
        // return $tabs;
         $ts = [];
@@ -1225,7 +1225,7 @@ class RapportController extends Controller
             $elt['level'] = $tabs[$i]['level'];
             $ts[] = $elt;
         }
-       // return $ts;
+        return $ts;
         foreach($ts as $elt){
             $i = $elt['index'];
             //return $i;
