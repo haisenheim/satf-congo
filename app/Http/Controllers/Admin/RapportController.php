@@ -10,6 +10,7 @@ use App\Exports\ElaisParkingsExport;
 use App\Exports\ElaisViolationsExport;
 use App\Exports\ElaisWeekendExport;
 use App\Exports\Sporafric\GroupByWeekExport;
+use App\Exports\Sporafric\GroupConsoByWeekExport;
 use App\Helpers\WialonService;
 use App\Http\Controllers\Controller;
 use App\Models\Parametre;
@@ -1224,14 +1225,12 @@ class RapportController extends Controller
                     //return $i;
                     $label = explode(' ',$elt['label'])[0];
                     $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. $i .',"config":{"type":"range", "data":{ "from":0, "to":6,"level":'. $elt['level'].' }}}&sid='.$sid);
-                    $data[$unit][$label] = $rows->json()[0];
+                    $data[][$label] = $rows->json()[0];
                 }
             }
 
-            return $data;
-            die();
-            //$us = $post['item']['u'];
-            //dd($us);
+           // return $data;
+            return (new GroupConsoByWeekExport($data))->download('rapport_conso_'. '_'.str_replace('/','_',$debut).'_'.str_replace('/','_',$fin).'.xlsx');
         }
 
        // $group_id = $request->group_id;
