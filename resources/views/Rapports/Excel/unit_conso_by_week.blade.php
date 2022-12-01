@@ -173,7 +173,7 @@
                             <td>-</td>
                             <td>{{ number_format($somconso_all,1,',','.') }}</td>
                             <td>{{ App\Helpers\DateTime::secondsToTime($ths_all) }}</td>
-                            <td>{{ number_format($somconso_all/($ths_all/3600),1,',','.') }}</td>
+                            <td>{{ $ths_all?number_format($somconso_all/($ths_all/3600),1,',','.'):'-' }}</td>
                         </tr>
                         <tr>
                             <td></td>
