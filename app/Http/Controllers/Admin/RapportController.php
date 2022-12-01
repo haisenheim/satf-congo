@@ -1296,7 +1296,7 @@ class RapportController extends Controller
             }
 
            // return $donnees;
-            return (new GroupConsoByWeekExport($data))->download('rapport_conso_'. '_'.str_replace('/','_',$debut).'_'.str_replace('/','_',$fin).'.xlsx');
+            return (new GroupConsoByWeekExport($donnees))->download('rapport_conso_'. '_'.str_replace('/','_',$debut).'_'.str_replace('/','_',$fin).'.xlsx');
         }
 
        $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":'. $unit_id .',"reportObjectSecId":0, "interval":{ "from":'. $from .',"to":'. $to .',"flags":0}}&sid='.$sid);
