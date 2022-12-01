@@ -139,7 +139,7 @@
                                 <td>-</td>
                                 <td>{{ number_format($somconso,1,',','.') }}</td>
                                 <td>{{ App\Helpers\DateTime::secondsToTime($ths) }}</td>
-                                <td>{{ number_format($somconso/($ths/3600),1,',','.') }}</td>
+                                <td>{{ $ths?number_format($somconso/($ths/3600),1,',','.'):'-' }}</td>
                             </tr>
                             <tr>
                                 <td></td>
