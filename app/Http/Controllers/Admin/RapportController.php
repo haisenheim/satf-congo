@@ -1295,7 +1295,7 @@ class RapportController extends Controller
 
             }
 
-            return $data;
+            return $donnees;
            // return (new GroupConsoByWeekExport($data))->download('rapport_conso_'. '_'.str_replace('/','_',$debut).'_'.str_replace('/','_',$fin).'.xlsx');
         }
 
