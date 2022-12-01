@@ -1208,8 +1208,8 @@ class RapportController extends Controller
             $id = 23100861;
             $post = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_item&params={"id":'. $id .',"flags":25}&sid='.$sid);
             $units = $post['item']['u'];
-            foreach($units as $unite){
-                $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":'. $unite .',"reportObjectSecId":0, "interval":{ "from":'. $from .',"to":'. $to .',"flags":0}}&sid='.$sid);
+            foreach($units as $unit){
+                $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":'. $unit .',"reportObjectSecId":0, "interval":{ "from":'. $from .',"to":'. $to .',"flags":0}}&sid='.$sid);
                 $tabs = $tables['reportResult']['tables'];
                 $ts = [];
                 for($i=0;$i<count($tabs);$i++){
@@ -1225,78 +1225,12 @@ class RapportController extends Controller
                     //return $i;
                     $label = explode(' ',$elt['label'])[0];
                     $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. $i .',"config":{"type":"range", "data":{ "from":0, "to":6,"level":'. $elt['level'].' }}}&sid='.$sid);
-                    $data[$unite][$label] = $rows->json()[0];
-                }
-
-                $donnees=[];
-                if(isset($data[$unite]['Consommation'])){
-                    $donnees[$unite]['Consommation'] = $data[$unite]['Consommation']['r'][0];
-                    if(isset($data[$unite]['Remplissages'])){
-                        $remplissages = $data[$unite]['Remplissages']['r'][0]['r'];
-                        $rempl = [];
-                        foreach($remplissages as $remplissage){
-                            $c = $remplissage['c'];
-                            if(isset($c[1]['t'])){
-                                $rempl[] = ['time'=>$c[1]['t'],'value'=>$c[5]];
-                            }
-                            //$rempl[] = ['time'=>$c[1]['t'],'value'=>$c[5]];
-                        }
-                        $rempl = collect($rempl);
-                        $donnees[$unite]['Remplissages'] = $rempl->groupBy(function($item){
-                            $ils = explode(' ',$item['time']);
-                            return $ils[0];
-                        });
-                    }
-                    if(isset($data[$unite]['Baisses'])){
-                        $baisses = $data[$unite]['Baisses']['r'];
-                        $bs = [];
-                    // dd($baisses);
-                        foreach($baisses as $baisse){
-                            $c = $baisse['c'];
-                            if(isset($c[1]['t'])){
-                                $bs[] = ['time'=>$c[1]['t'],'value'=>$c[4]];
-                            }
-                        }
-                        $bs = collect($bs);
-                        $donnees[$unite]['Baisses'] = $bs->groupBy(function($item){
-                            $ils = explode(' ',$item['time']);
-                            return $ils[0];
-                        });
-                    }
-                    if(isset($data[$unite]['Heures'])){
-                        $heures = $data[$unite]['Heures']['r'];
-                        if(isset($heures[0]['r'])){
-                            $hours = $heures[0]['r'];
-                            $biem = [];
-                            foreach($hours as $hour){
-                                $c = $hour['c'];
-                                if(isset($c[2]['t'])){
-                                    $d = explode(' ',$c[2]['t'])[0];
-                                    $v = DateTime::timeToSeconds($c[3]);
-
-                                    if(isset($biem[$d])){
-                                        $seconds = $biem[$d]['seconds'] + $v;
-                                        $interval = DateTime::secondsToTime($seconds);
-                                        $biem[$d] = ['seconds'=>$seconds,'interval'=>$interval];
-                                    }else{
-                                    $seconds = $v;
-                                    $interval = DateTime::secondsToTime($seconds);
-                                    $biem[$d] = ['seconds'=>$seconds,'interval'=>$interval];
-                                    }
-                                }
-                            }
-                            $donnees[$unite]['Heures'] = $biem;
-                        }
-                    }
-                    $donnees[$unite]['group'] = 'Sporafric';
-                    $donnees[$unite]['unit'] = 'jojo';
-
-
+                    $data[][$label] = $rows->json()[0];
                 }
             }
 
-            return $donnees;
-            return (new GroupConsoByWeekExport($donnees))->download('rapport_conso_'. '_'.str_replace('/','_',$debut).'_'.str_replace('/','_',$fin).'.xlsx');
+            return $data;
+            return (new GroupConsoByWeekExport($data))->download('rapport_conso_'. '_'.str_replace('/','_',$debut).'_'.str_replace('/','_',$fin).'.xlsx');
         }
 
        $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":'. $unit_id .',"reportObjectSecId":0, "interval":{ "from":'. $from .',"to":'. $to .',"flags":0}}&sid='.$sid);
