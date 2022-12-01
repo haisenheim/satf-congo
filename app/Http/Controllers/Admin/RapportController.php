@@ -1288,8 +1288,8 @@ class RapportController extends Controller
                             $donnees[$unite]['Heures'] = $biem;
                         }
                     }
-                    $donnees[$unite]['group'] = $request->group_name;
-                    $donnees[$unite]['unit'] = $request->unit_name;
+                    $donnees[$unite]['group'] = 'Sporafric';
+                    $donnees[$unite]['unit'] = 'jojo';
 
 
                 }
