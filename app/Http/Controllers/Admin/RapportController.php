@@ -1232,13 +1232,13 @@ class RapportController extends Controller
                     $elt['level'] = $tabs[$i]['level'];
                     $ts[] = $elt;
                 }
-                dd($ts);
+                //dd($ts);
                 foreach($ts as $elt){
                     $i = $elt['index'];
                     //return $i;
                     $label = explode(' ',$elt['label'])[0];
                     $rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. $i .',"config":{"type":"range", "data":{ "from":0, "to":6,"level":'. $elt['level'].' }}}&sid='.$sid);
-                    $data[$u][$label] = $rows->json()[0];
+                    $data[$item['id']][$label] = $rows->json()[0];
                 }
 
                 if(isset($data[$u]['Consommation'])){
