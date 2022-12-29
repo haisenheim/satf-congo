@@ -1209,8 +1209,19 @@ class RapportController extends Controller
             $id = 23100861;
             $post = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_item&params={"id":'. $id .',"flags":25}&sid='.$sid);
             $units = $post['item']['u'];
+            //Ajout
+            $link = collect($units)->reduce(function($carry,$u){
+                return Str::length($carry)?$carry.',{"svc":"core/search_item","params":{"id":'.$u.',"flags":27}}':$carry.'{"svc":"core/search_item","params":{"id":'.$u.',"flags":27}}';
+            });
+            $link = 'https://hst-api.wialon.com/wialon/ajax.html?svc=core/batch&params=['.$link.']&sid='.$sid;
+            $items = Http::post($link);
+            $units = $items->json();
+            //$item = $unit['item'];
+
+            //Fin ajout
             foreach($units as $u){
-                $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":'. $u .',"reportObjectSecId":0, "interval":{ "from":'. $from .',"to":'. $to .',"flags":0}}&sid='.$sid);
+                $item = $u['item'];
+                $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":'. $item['id'] .',"reportObjectSecId":0, "interval":{ "from":'. $from .',"to":'. $to .',"flags":0}}&sid='.$sid);
                 $tabs = $tables['reportResult']['tables'];
                 $ts = [];
                 for($i=0;$i<count($tabs);$i++){
@@ -1288,7 +1299,7 @@ class RapportController extends Controller
                         }
                     }
                     $donnees[$u]['group'] = 'Sporafric';
-                    $donnees[$u]['unit'] = $u;
+                    $donnees[$u]['unit'] = $item['nm'];
 
 
                 }
