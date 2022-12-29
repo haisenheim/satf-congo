@@ -1223,7 +1223,7 @@ class RapportController extends Controller
                 $item = $u['item'];
                 $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":23100841,"reportTemplateId":4, "reportObjectId":'. $item['id'] .',"reportObjectSecId":0, "interval":{ "from":'. $from .',"to":'. $to .',"flags":0}}&sid='.$sid);
                 $tabs = $tables['reportResult']['tables'];
-                dd($tabs);
+               // dd($tabs);
                 $ts = [];
                 for($i=0;$i<count($tabs);$i++){
                     $elt['name'] = $tabs[$i]['name'];
@@ -1232,6 +1232,7 @@ class RapportController extends Controller
                     $elt['level'] = $tabs[$i]['level'];
                     $ts[] = $elt;
                 }
+                dd($ts);
                 foreach($ts as $elt){
                     $i = $elt['index'];
                     //return $i;
