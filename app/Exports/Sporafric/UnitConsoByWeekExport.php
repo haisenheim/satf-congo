@@ -10,6 +10,7 @@ use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use PhpOffice\PhpSpreadsheet\Style\Color;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use Illuminate\Support\Str;
 
 class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, WithTitle, WithColumnWidths
 {
@@ -69,7 +70,7 @@ class UnitConsoByWeekExport implements WithStyles, FromView, ShouldAutoSize, Wit
 
     public function title(): string
     {
-        return 'Rapport de consommation - '.$this->donnees['unit'];
+        return Str::snake($this->donnees['unit']);
     }
 
     public function styles(Worksheet $sheet)
