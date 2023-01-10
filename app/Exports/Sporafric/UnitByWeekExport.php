@@ -8,6 +8,7 @@ use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use PhpOffice\PhpSpreadsheet\Style\Color;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use Illuminate\Support\Str;
 
 class UnitByWeekExport implements FromView, ShouldAutoSize, WithTitle
 {
@@ -32,6 +33,6 @@ class UnitByWeekExport implements FromView, ShouldAutoSize, WithTitle
 
     public function title(): string
     {
-        return $this->unit['name'];
+        return Str::snake($this->unit['name']);
     }
 }
