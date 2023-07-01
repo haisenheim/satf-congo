@@ -488,7 +488,7 @@ class RapportController extends Controller
                     $c[1],
                     isset($c[2]['t'])?$c[2]['t']:$c[2],
                     $c[3],
-                    $c[4]['t'],
+                    isset($c[4]['t'])?$c[4]['t']:$c[4],
                     $c[5],
                 ];
                 if(isset($row['r'])){
