@@ -486,7 +486,7 @@ class RapportController extends Controller
                 $this->data['violations']['data'][] = [
                     $c[0],
                     $c[1],
-                    $c[2]['t'],
+                    isset($c[2]['t'])?$c[2]['t']:$c[2],
                     $c[3],
                     $c[4]['t'],
                     $c[5],
