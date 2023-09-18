@@ -161,7 +161,7 @@ class RapportRegalController extends Controller
     private function getParcours($rows){
         $this->data['parcours']['style']=[];
         $i = 4;
-        dd($rows);
+        //dd($rows);
         foreach($rows as $row){
             $groupe = $row['c'];
             $ls = $row['r'];
@@ -230,7 +230,7 @@ class RapportRegalController extends Controller
             //$isset = isset($data['error']);
             if(!$isset){
                 $tabs = $exec->json()['reportResult']['tables'];
-
+                dd($tabs);
 
                 $parcours = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. 0 .',"config":{"type":"range", "data":{ "from":'. '0' .', "to":'. $tabs[0]['rows'] .',"level":'. $tabs[0]['level'] .' }}}&sid='.$this->sid);
 
