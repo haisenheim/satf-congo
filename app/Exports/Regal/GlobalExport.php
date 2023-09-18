@@ -23,11 +23,11 @@ class GlobalExport implements WithMultipleSheets
         } */
 
         $sheets[] = new ParcoursExport($this->data['parcours']['data'],$this->data['parcours']['style']);
-        $sheets[] = new ParkingsExport($this->data['parkings']['data'],$this->data['parkings']['style']);
+        /* $sheets[] = new ParkingsExport($this->data['parkings']['data'],$this->data['parkings']['style']);
         $sheets[] = new WeekendExport($this->data['weekend']['data'],$this->data['weekend']['style']);
         $sheets[] = new ViolationsExport($this->data['violations']['data'],$this->data['violations']['style']);
         $sheets[] = new EcoExport($this->data['eco']['data'],$this->data['eco']['style']);
-        $sheets[] = new NuitExport($this->data['nuit']['data'],$this->data['nuit']['style']);
+        $sheets[] = new NuitExport($this->data['nuit']['data'],$this->data['nuit']['style']); */
 
         return $sheets;
     }

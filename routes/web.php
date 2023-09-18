@@ -108,7 +108,7 @@ Route::get('/templates',function(){
                     'rows'=>$lines,
                 ];
             }
-    return $tables;
+    return $tables[0];
 });
 
 Route::get('/data', function(){
@@ -153,6 +153,8 @@ Route::get('/data', function(){
         return response()->json($tables);
     }
 });
+
+Route::get('/regal/report','Admin\RapportRegalController@indexExcel');
 
 Route::get('/get/unit',function(){
     $service = new WialonService();

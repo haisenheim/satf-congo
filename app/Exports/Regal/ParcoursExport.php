@@ -1,7 +1,6 @@
 <?php
 namespace App\Exports\Regal;
 
-use App\Invoice;
 use Illuminate\Contracts\View\View;
 use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
@@ -62,22 +61,12 @@ class ParcoursExport implements FromView, ShouldAutoSize, WithStyles, WithTitle
         ];
        $rows['C1'] = ['font'=>['bold'=>true, 'size'=>28]];
         return $rows;
-        /* return [
-            // Style the first row as bold text.
-
-            3    => [
-                        'font' => ['bold' => true, 'size'=>13],
-                        'color' => ['rgb' => 'DDDDDD'],
-                    ],
-            'C1' => ['font'=>['bold'=>true, 'size'=>28],],
-        ];*/
     }
 
 
     public function view(): View
     {
-        //dd($this->table);
-        return view('Rapports.Excel.elais-parcours', [
+        return view('Rapports.Excel.Regal.parcours', [
             'tds' => $this->table
         ]);
     }
