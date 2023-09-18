@@ -92,7 +92,23 @@ Route::get('/templates',function(){
     $exec = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":600304729,"reportTemplateId":1, "reportObjectId":600304732,"reportObjectSecId":0, "interval":{ "from":1692345122,"to":1695023700,"flags":0}}&sid='.$sid);
     //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/get_report_tables&params={}&sid='.$sid);
     //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_items&params={"spec":{"itemsType":"avl_resource","propName":"sys_name","propValueMask":"*","sortType":"sys_name"},"force":1,"flags":25,"from":0,"to":0}&sid='.$sid);
-    return $exec->json();
+    $tabs = $exec->json()['reportResult']['tables'];
+            $tables=[];
+            for($i=0;$i<count($tabs);$i++){
+                //$index = $tabs[$i]['rows'];
+                //$level = $tabs[$i]['level'];
+                //$rows = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. $index .',"config":{"type":"range", "data":{ "from":'. $from .', "to":'. $to .',"level":'. $level .' }}}&sid='.$sessionId);
+                $lines = getRows($i,0,$tabs[$i]['rows'],$tabs[$i]['level'],$sid);
+                //$lines =$this->getRows($i,0,$tabs[$i]['rows'],$tabs[$i]['level'],$this->sid);
+                $tables[$i]=[
+                    'index'=>$i,
+                    'level'=>$tabs[$i]['level'],
+                    'label'=>$tabs[$i]['label'],
+                    'headers'=>$tabs[$i]['header'],
+                    'rows'=>$lines,
+                ];
+            }
+    return $tables;
 });
 
 Route::get('/data', function(){
