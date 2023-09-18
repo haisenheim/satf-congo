@@ -175,7 +175,7 @@ class RapportRegalController extends Controller
                 'rows'=>$row['r']
             ];
         }
-        return Excel::download(new LogExport($data), 'cm-convoi'.$from.'.xlsx');
+        return Excel::download(new LogExport($data), 'groupe_regal'.$from.'.xlsx');
     }
 
 
