@@ -3,16 +3,13 @@
 
     </head>
     <body>
-
             <table>
                 <tbody>
                     <tr>
-                        <td colspan="3">
+                        <td colspan="2">
                             <img src="{{public_path('img/satf_logo.jpg')}}" height="240" alt="">
                         </td>
-                        <td colspan="3"  colspan="2">Rapport </td>
-                        
-
+                        <td colspan="2">Rapport</td>
                     </tr>
                 </tbody>
             </table>
