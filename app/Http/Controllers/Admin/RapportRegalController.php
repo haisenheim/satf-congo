@@ -8,6 +8,7 @@ use App\Exports\ElaisNuitExport;
 use App\Exports\ElaisParkingsExport;
 use App\Exports\ElaisViolationsExport;
 use App\Exports\ElaisWeekendExport;
+use App\Exports\LogExport;
 use App\Exports\Regal\GlobalExport;
 use App\Exports\Sporafric\GroupByWeekExport;
 use App\Exports\Sporafric\GroupConsoByWeekExport;
@@ -294,7 +295,7 @@ class RapportRegalController extends Controller
                 'rows'=>$row['r']
             ];
         }
-        dd($data);
+        return Excel::download(new LogExport($data), 'cm-convoi'.$from.'.xlsx');
     }
 
 
