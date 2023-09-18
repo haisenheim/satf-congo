@@ -224,7 +224,7 @@ class RapportRegalController extends Controller
         $fin = Carbon::parse($fin);
         $to = $fin->timestamp;
        // $exec = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":'. $reportResourceId .',"reportTemplateId":2, "reportObjectId":'. $reportObjectId .',"reportObjectSecId":0, "interval":{ "from":'.$from.',"to":'.$to.',"flags":0}}&sid='.$this->sid);
-       $exec = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":600304729,"reportTemplateId":1, "reportObjectId":600304732,"reportObjectSecId":0, "interval":{ "from":1692345122,"to":1695023700,"flags":0}}&sid='.$sid);
+      /*  $exec = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":600304729,"reportTemplateId":1, "reportObjectId":600304732,"reportObjectSecId":0, "interval":{ "from":1692345122,"to":1695023700,"flags":0}}&sid='.$sid);
        return $exec->json();
        $isset = isset($exec->json()['error']);
         if(!$isset){
@@ -264,7 +264,22 @@ class RapportRegalController extends Controller
                 return back();
             }
             return response()->json('Une erreur est survenue lors de l\'execution du rapport. Code : '. $exec->json()['error'],486);
-        }
+        } */
+        $exec = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":600304729,"reportTemplateId":1, "reportObjectId":600304732,"reportObjectSecId":0, "interval":{ "from":1692345122,"to":1695023700,"flags":0}}&sid='.$sid);
+        $tabs = $exec->json()['reportResult']['tables'];
+            $tables=[];
+            for($i=0;$i<count($tabs);$i++){
+                $lines = getRows($i,0,$tabs[$i]['rows'],$tabs[$i]['level'],$sid);
+
+                $tables[$i]=[
+                    'index'=>$i,
+                    'level'=>$tabs[$i]['level'],
+                    'label'=>$tabs[$i]['label'],
+                    'headers'=>$tabs[$i]['header'],
+                    'rows'=>$lines,
+                ];
+            }
+        return $tables[0];
     }
 
 
