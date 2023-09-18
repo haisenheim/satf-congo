@@ -161,6 +161,7 @@ class RapportRegalController extends Controller
     private function getParcours($rows){
         $this->data['parcours']['style']=[];
         $i = 4;
+        dd($rows);
         foreach($rows as $row){
             $groupe = $row['c'];
             $ls = $row['r'];
