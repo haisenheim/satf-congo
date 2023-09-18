@@ -39,11 +39,6 @@ class  WialonService {
                 return response()
                     ->header('Content-Type', 'text/html')
                     ->view('auth.wialon');
-                //new RedirectResponse()
-                //return Redirect::route('wialon_login');
-                //dd($response->json());
-                //return redirect()->route('wialon_login');
-                //return redirect('/index');
             }
         }
         return $response;
