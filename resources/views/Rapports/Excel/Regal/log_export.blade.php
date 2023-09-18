@@ -10,9 +10,9 @@
                             <td colspan="1">
                                 <img src="{{public_path('img/satf_logo.jpg')}}" height="240" alt="">
                             </td>
-                            <td colspan="3">Rapport</td>
-                            <td colspan="6">
-                                <img src="{{public_path('img/regal_logo.png')}}" height="240" alt="">
+                            <td colspan="1">Rapport</td>
+                            <td colspan="8">
+                                <img src="{{public_path('img/regal_logo.png')}}" alt="">
                             </td>
                         </tr>
                         <tr>
