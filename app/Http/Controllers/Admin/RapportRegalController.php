@@ -2,16 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Exports\ElaisEcoExport;
-use App\Exports\ElaisExport;
-use App\Exports\ElaisNuitExport;
-use App\Exports\ElaisParkingsExport;
-use App\Exports\ElaisViolationsExport;
-use App\Exports\ElaisWeekendExport;
-use App\Exports\LogExport;
-use App\Exports\Regal\GlobalExport;
-use App\Exports\Sporafric\GroupByWeekExport;
-use App\Exports\Sporafric\GroupConsoByWeekExport;
+use App\Exports\Regal\LogExport;
 use App\Helpers\WialonService;
 use App\Http\Controllers\Controller;
 use App\Models\Parametre;
