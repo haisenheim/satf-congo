@@ -8,11 +8,11 @@
                     <thead>
                         <tr>
                             <td colspan="1">
-                                <img src="{{public_path('img/satf_logo.jpg')}}" height="240" alt="">
+                                <img src="{{public_path('img/satf_logo.jpg')}}" height="140" alt="">
                             </td>
-                            <td colspan="1">Rapport</td>
+                            <td >Rapport</td>
                             <td colspan="8">
-                                <img src="{{public_path('img/regal_logo.png')}}" alt="">
+                                <img src="{{public_path('img/regal_logo.png')}}" height="140" alt="">
                             </td>
                         </tr>
                         <tr>
