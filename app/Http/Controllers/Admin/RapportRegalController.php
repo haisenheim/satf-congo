@@ -279,8 +279,24 @@ class RapportRegalController extends Controller
                     'rows'=>$lines,
                 ];
             }
-        return $tables[0];
+           // $this->getParcours($parcours->json());
+
+        $rows = $tables[0]['rows'];
+        $data = [];
+        foreach($tables[0]['headers'] as $h){
+            $data['headers'][] = $h;
+        }
+
+        foreach($rows as $row){
+            $data['data'] =
+            [
+                'total'=>$row['c'],
+                'rows'=>$row['r']
+            ];
+        }
+        dd($data);
     }
+
 
 
 
