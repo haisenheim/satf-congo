@@ -3,18 +3,15 @@
 
     </head>
     <body>
-            <table>
-                <tbody>
-                    <tr>
-                        <td colspan="2">
-                            <img src="{{public_path('img/satf_logo.jpg')}}" height="240" alt="">
-                        </td>
-                        <td colspan="2">Rapport</td>
-                    </tr>
-                </tbody>
-            </table>
+
                 <table>
                     <thead>
+                        <tr>
+                            <td colspan="4">
+                                <img src="{{public_path('img/satf_logo.jpg')}}" height="240" alt="">
+                            </td>
+                            <td colspan="4">Rapport</td>
+                        </tr>
                         <tr>
                             @foreach ($data['headers'] as $header)
                                <th>{{ $header }}</th>
