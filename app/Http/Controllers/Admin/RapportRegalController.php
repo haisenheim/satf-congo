@@ -233,7 +233,7 @@ class RapportRegalController extends Controller
                 //dd($tabs[0]['rows']);
 
                 $parcours = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/select_result_rows&params={"tableIndex":'. 0 .',"config":{"type":"range", "data":{ "from":'. '0' .', "to":'. $tabs[0]['rows'] .',"level":'. $tabs[0]['level'] .' }}}&sid='.$this->sid);
-                dd($parcours);
+                dd($parcours->json());
                 $this->getParcours($parcours->json());
                 $dbt = Carbon::parse($debut);
                 $dt = date_format($dbt,'d-m-y');
