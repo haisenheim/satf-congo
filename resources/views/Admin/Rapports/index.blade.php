@@ -29,6 +29,11 @@
                         <td>2</td>
                         <td><a href="#" class="report-link" data-toggle="modal" data-action="/admin/report/hotel-elais" data-target="#rangeModal">RAPPORT HOTEL ELAIS</a></td>
                    </tr>
+                   <tr>
+                        <td>3</td>
+                        <td><a href="#" class="report-link" data-toggle="modal" data-action="/admin/report/regal" data-target="#rangeModal">RAPPORT DES PARCOURS GROUPE REGAL</a></td>
+                    </tr>
+
 
                </tbody>
            </table>

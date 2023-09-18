@@ -555,6 +555,7 @@ Route::prefix('admin')
         Route::get('group/{id}','UnitController@getGroup');
         Route::post('report/cm-convoi','RapportController@cmConvoi');
         Route::post('report/hotel-elais','RapportController@hotelElaisExcel');
+        Route::post('report/regal','RapportRegalController@indexExcel');
         Route::get('/report/pdf/cm-convoi','RapportController@cmConvoiPdf');
         Route::get('/report/pdf/hotel-elai','RapportController@hotelElaisPdf');
         Route::get('/report/excel/cm-convoi','RapportController@cmConvoiExcel');
