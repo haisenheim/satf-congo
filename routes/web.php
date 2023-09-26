@@ -135,7 +135,7 @@ Route::get('/templates',function(){
                 $unites[]=['total'=>$ut,'zones'=>$zones,'count'=>$cu];
             }
         $data['unites'] = $unites;
-        //return view('Rapports.Excel.Regal.zones')->with(compact('data'));
+        return view('Rapports.Excel.Regal.zones')->with(compact('data'));
         return $data;
     return $tables[1]['rows'][0];
 });

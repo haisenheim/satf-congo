@@ -15,22 +15,32 @@
                             </td>
                         </tr>
                         <tr>
-                            <th>GROUPEMENT</th>
+                            <th>UNITE</th>
                             <th>ZONE</th>
-                            <th>Heure Entrée</th>
-                            <th>Heure Sortie</th>
+                            <th>JOUR</th>
+                            <th>Date et Heure d'entrée</th>
+                            <th>Date et Heure de sortie</th>
                             <th>Temps Passé dans la Zone</th>
                             <th>Durée de stationnement</th>
                         </tr>
                     </thead>
                     <tbody>
+
                         @foreach ($data['unites'] as $unite)
-                            <?php
-                                $uname =  $unite['total'][0];
-                                $nb = count($zones);
-                            ?>
                             <tr>
-                                <td>{{ $unite['total'][0] }}</td>
+                                <td rowspan="{{ $unite['count'] }}">{{ $unite['total'][0] }}</td>
+                                @foreach ($unite['zones'] as $zone)
+                                <td rowspan="{{ $zone['count'] }}">{{ $zone['total'][0] }}</td>
+                                    @foreach ($zone['jours'] as $jour)
+                                        <td rowspan="{{ $jour['count'] }}">{{ $jour['total'][0] }}</td>
+                                        @foreach ($jour['items'] as $date)
+                                            <td>{{ $date['c'][2]['t'] }}</td>
+                                            <td>{{ $date['c'][3]['t'] }}</td>
+                                            <td>{{ $date['c'][4] }}</td>
+                                            <td>{{ $date['c'][5] }}</td>
+                                        @endforeach
+                                    @endforeach
+                                @endforeach
                             </tr>
                         @endforeach
                     </tbody>
