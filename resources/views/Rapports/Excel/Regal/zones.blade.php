@@ -1,6 +1,6 @@
 <html>
     <head>
-
+        <link rel="stylesheet" href="{{ asset('css/adminlte.css') }}">
     </head>
     <body>
                 <table>
@@ -24,8 +24,13 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach ($tds as $td)
+                        @foreach ($data['unites'] as $unite)
+                            <?php
+                                $uname =  $unite['total'][0];
+                                $nb = count($zones);
+                            ?>
                             <tr>
+                                <td>{{ $unite['total'][0] }}</td>
                             </tr>
                         @endforeach
                     </tbody>
