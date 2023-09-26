@@ -112,23 +112,25 @@ Route::get('/templates',function(){
             $znrows = $tables[1]['rows'][0]['r'];
             $unites = [];
             foreach($znrows as $row){
-                $unites[]['c'] = $row['c'];
+                $ut = $row['c'];
                 $zones = [];
                 $urows = $row['r'];
                 foreach($urows as $urow){
                     $jours = [];
-                    $zones[]['c']=$urow['c'];
+                    $zt=$urow['c'];
                     $jrows = $urow['r'];
                     foreach($jrows as $jrow){
-                        $jours[]['c'] = $jrow['c'];
-                        $jours[]['data'] = $jrow['r'];
+                        $jt = $jrow['c'];
+                        $jd = $jrow['r'];
+                        $jours[]=['total'=>$jt,'data'=>$jd];
                     }
-                    $zones[]['data'] = $jours;
+                    $zones[] = ['total'=>$zt,'data'=>$jours];
                 }
-                $unites[]['data'] = $zones;
+                $unites[]=['total'=>$ut,'data'=>$zones];
             }
-      return $unites;
-    //return $tables[1]['rows'][0];
+        $data['unites'] = $unites;
+      return $data;
+    return $tables[1]['rows'][0];
 });
 
 Route::get('/data', function(){
