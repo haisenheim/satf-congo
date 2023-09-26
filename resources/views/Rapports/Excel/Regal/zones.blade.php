@@ -19,7 +19,7 @@
 
                         @foreach ($data['unites'] as $unite)
                             <tr>
-                                <td rowspan="{{ $unite['count'] }}">{{ $unite['total'][0] }}</td>
+                                <td rowspan="{{ $unite['count']+3 }}">{{ $unite['total'][0] }}</td>
                             </tr>
                             @foreach ($unite['zones'] as $zone)
                                 <tr>
