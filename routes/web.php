@@ -108,7 +108,27 @@ Route::get('/templates',function(){
                     'rows'=>$lines,
                 ];
             }
-    return $tables[1]['rows'][0];
+            $data['c'] = $tables[1]['rows'][0]['c'];
+            $znrows = $tables[1]['rows'][0]['r'];
+            $unites = [];
+            foreach($znrows as $row){
+                $unites[]['c'] = $row['c'];
+                $zones = [];
+                $urows = $row['r'];
+                foreach($urows as $urow){
+                    $jours = [];
+                    $zones[]['c']=$urow['c'];
+                    $jrows = $urow['r'];
+                    foreach($jrows as $jrow){
+                        $jours[]['c'] = $jrow['c'];
+                        $jours[]['data'] = $jrow['r'];
+                    }
+                    $zones[]['data'] = $jours;
+                }
+                $unites[]['data'] = $zones;
+            }
+      return $unites;
+    //return $tables[1]['rows'][0];
 });
 
 Route::get('/data', function(){
