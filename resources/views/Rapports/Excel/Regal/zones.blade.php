@@ -20,19 +20,27 @@
                         @foreach ($data['unites'] as $unite)
                             <tr>
                                 <td rowspan="{{ $unite['count'] }}">{{ $unite['total'][0] }}</td>
-                                @foreach ($unite['zones'] as $zone)
-                                <td rowspan="{{ $zone['count'] }}">{{ $zone['total'][0] }}</td>
+                            </tr>
+                            @foreach ($unite['zones'] as $zone)
+                                <tr>
+                                    <td rowspan="{{ $zone['count'] }}">{{ $zone['total'][0] }}</td>
+                                </tr>
+
                                     @foreach ($zone['jours'] as $jour)
-                                        <td rowspan="{{ $jour['count'] }}">{{ $jour['total'][0] }}</td>
-                                        @foreach ($jour['items'] as $date)
-                                            <td>{{ $date['c'][2]['t'] }}</td>
-                                            <td>{{ $date['c'][3]['t'] }}</td>
-                                            <td>{{ $date['c'][4] }}</td>
-                                            <td>{{ $date['c'][5] }}</td>
-                                        @endforeach
+                                        <tr>
+                                            <td rowspan="{{ $jour['count'] }}">{{ $jour['total'][0] }}</td>
+
+                                        </tr>
+                                        <tr>
+                                            @foreach ($jour['items'] as $date)
+                                                <td>{{ $date['c'][2]['t'] }}</td>
+                                                <td>{{ $date['c'][3]['t'] }}</td>
+                                                <td>{{ $date['c'][4] }}</td>
+                                                <td>{{ $date['c'][5] }}</td>
+                                             @endforeach
+                                        </tr>
                                     @endforeach
                                 @endforeach
-                            </tr>
                         @endforeach
                     </tbody>
                 </table>
