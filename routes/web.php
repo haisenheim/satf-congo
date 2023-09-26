@@ -108,7 +108,7 @@ Route::get('/templates',function(){
                     'rows'=>$lines,
                 ];
             }
-    return $tables[0];
+    return $tables[1];
 });
 
 Route::get('/data', function(){
