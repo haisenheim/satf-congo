@@ -31,14 +31,14 @@
                                             <td rowspan="{{ $jour['count'] }}">{{ $jour['total'][0] }}</td>
 
                                         </tr>
-                                        <tr>
                                             @foreach ($jour['items'] as $date)
-                                                <td>{{ $date['c'][2]['t'] }}</td>
-                                                <td>{{ $date['c'][3]['t'] }}</td>
-                                                <td>{{ $date['c'][4] }}</td>
-                                                <td>{{ $date['c'][5] }}</td>
+                                                <tr>
+                                                    <td>{{ $date['c'][2]['t'] }}</td>
+                                                    <td>{{ $date['c'][3]['t'] }}</td>
+                                                    <td>{{ $date['c'][4] }}</td>
+                                                    <td>{{ $date['c'][5] }}</td>
+                                                </tr>
                                              @endforeach
-                                        </tr>
                                     @endforeach
                                 @endforeach
                         @endforeach
