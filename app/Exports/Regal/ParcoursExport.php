@@ -27,7 +27,7 @@ class ParcoursExport implements FromView, ShouldAutoSize
 
     public function view(): View
     {
-        return view('Rapports.Excel.Regal.log_export', [
+        return view('Rapports.Excel.Regal.parcours', [
             'data' => $this->data,
         ]);
     }

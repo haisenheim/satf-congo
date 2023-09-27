@@ -1,5 +1,6 @@
 <?php
 
+use App\Exports\Regal\GlobalExport;
 use App\Exports\Regal\ZoneExport;
 use App\Exports\Sporafric\UnitConsoByWeekExport;
 use App\Helpers\WialonService;
@@ -95,6 +96,7 @@ Route::get('/templates',function(){
     //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_items&params={"spec":{"itemsType":"avl_resource","propName":"sys_name","propValueMask":"*","sortType":"sys_name"},"force":1,"flags":25,"from":0,"to":0}&sid='.$sid);
     $tabs = $exec->json()['reportResult']['tables'];
             $tables=[];
+            $donnees = [];
             for($i=0;$i<count($tabs);$i++){
                 //$index = $tabs[$i]['rows'];
                 //$level = $tabs[$i]['level'];
@@ -140,8 +142,24 @@ Route::get('/templates',function(){
                 $unites[]=['total'=>$ut,'zones'=>$zones,'count'=>$cu,'nbz'=>$tz,'nbj'=>$nbj];
             }
         $data['unites'] = $unites;
-        return Excel::download(new ZoneExport($data), 'zone_regal'.rand(30,80).'.xlsx');
-        return view('Rapports.Excel.Regal.zones')->with(compact('data'));
+        $donnees['zones'] = $data;
+
+        //Parcours
+        $rows = $tables[0]['rows'];
+        $data = [];
+        foreach($tables[0]['headers'] as $h){
+            $data['headers'][] = $h;
+        }
+        foreach($rows as $row){
+            $data['data'] =
+            [
+                'total'=>$row['c'],
+                'rows'=>$row['r']
+            ];
+        }
+        $donnees['parcours'] = $data;
+        return Excel::download(new GlobalExport($donnees), 'regal_report_'.rand(10,90).'.xlsx');
+        //return view('Rapports.Excel.Regal.zones')->with(compact('data'));
         return $data;
     return $tables[1]['rows'][0];
     //356

@@ -163,23 +163,10 @@ class RapportRegalController extends Controller
            // $this->getParcours($parcours->json());
 
         $rows = $tables[0]['rows'];
-        $znrows = $tables[1]['rows'][0]['r'];
         $data = [];
         foreach($tables[0]['headers'] as $h){
             $data['headers'][] = $h;
         }
-       // $zones = [];
-        foreach($znrows as $row){
-            $unites = [];
-            $utotal = $row['c'];
-            $urows = $row['r'];
-            foreach($urows as $urow){
-                $zones = [];
-                $ztotal = $urow['c'];
-                $zrows = $urow['r'];
-            }
-        }
-
         foreach($rows as $row){
             $data['data'] =
             [
