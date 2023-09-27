@@ -19,12 +19,12 @@
 
                         @foreach ($data['unites'] as $unite)
                             <tr>
-                                <td rowspan="{{ $unite['count'] }}">{{ $unite['total'][0] }}</td>
+                                <td rowspan="{{ $unite['count']+$unite['nbz']+$unite['nbj']+1 }}">{{ $unite['total'][0] }}</td>
                             </tr>
                             @foreach ($unite['zones'] as $zone)
 
                                 <tr>
-                                    <td rowspan="{{ $zone['count']+1 }}">{{ $zone['total'][0] }}</td>
+                                    <td rowspan="{{ $zone['count']+$zone['nbj']+1 }}">{{ $zone['total'][0] }}</td>
                                 </tr>
                                     @foreach ($zone['jours'] as $jour)
                                         <tr>
