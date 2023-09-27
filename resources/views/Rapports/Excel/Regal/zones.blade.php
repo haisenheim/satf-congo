@@ -23,7 +23,7 @@
                             </tr>
                             @foreach ($unite['zones'] as $zone)
                                 <tr>
-                                    <td rowspan="{{ $zone['count']+8 }}">{{ $zone['total'][0] }}</td>
+                                    <td rowspan="{{ $zone['count']+count($zone['jours'])+1 }}">{{ $zone['total'][0] }}</td>
                                 </tr>
                                     @foreach ($zone['jours'] as $jour)
                                         <tr>
