@@ -125,11 +125,11 @@ Route::get('/templates',function(){
                     foreach($jrows as $jrow){
                         $jt = $jrow['c'];
                         $jd = $jrow['r'];
-                        $cj = count($jd);
+                        $cj = count($jd)+1;
                         $jours[]=['total'=>$jt,'items'=>$jd,'count'=>$cj];
                         $cz = $cz + $cj;
                     }
-                    $zones[] = ['total'=>$zt,'jours'=>$jours,'count'=>$cz];
+                    $zones[] = ['total'=>$zt,'jours'=>$jours,'count'=>$cz+$cj];
                     $cu = $cu + $cz;
                 }
                 $unites[]=['total'=>$ut,'zones'=>$zones,'count'=>$cu];
