@@ -1,6 +1,6 @@
 <?php
 
-
+use App\Exports\Regal\ZoneExport;
 use App\Exports\Sporafric\UnitConsoByWeekExport;
 use App\Helpers\WialonService;
 use App\Models\Session;
@@ -140,6 +140,7 @@ Route::get('/templates',function(){
                 $unites[]=['total'=>$ut,'zones'=>$zones,'count'=>$cu,'nbz'=>$tz,'nbj'=>$nbj];
             }
         $data['unites'] = $unites;
+        return Excel::download(new ZoneExport($data), 'zone_regal'.rand(30,80).'.xlsx');
         return view('Rapports.Excel.Regal.zones')->with(compact('data'));
         return $data;
     return $tables[1]['rows'][0];

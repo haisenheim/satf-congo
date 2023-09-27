@@ -7,7 +7,7 @@ use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class LogExport implements FromView, ShouldAutoSize
+class ZoneExport implements FromView, ShouldAutoSize
 {
 
     protected $data;
