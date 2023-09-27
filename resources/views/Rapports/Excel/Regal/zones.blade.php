@@ -27,7 +27,7 @@
                                 </tr>
                                     @foreach ($zone['jours'] as $jour)
                                         <tr>
-                                            <td rowspan="{{ $jour['count']+1 }}">{{ $jour['total'][0] }}</td>
+                                            <td rowspan="{{ $jour['count'] }}">{{ $jour['total'][0] }}</td>
 
                                         </tr>
                                             @foreach ($jour['items'] as $date)
