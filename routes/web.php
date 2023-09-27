@@ -87,6 +87,7 @@ Route::get('/templates',function(){
     $service = new WialonService();
     $session_data = $service->getSession();
     $sid = $session_data['session'];
+    Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=render/set_locale&params={"tzOffset":3600,"language":"fr"}&sid='.$sid);
     //$tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/get_report_tables&params={}&sid='.$sid);
    // $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/get_report_data&params={"itemId":600304729,"col":[1]}&sid='.$sid);
     $exec = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=report/exec_report&params={"reportResourceId":600304729,"reportTemplateId":1, "reportObjectId":600304732,"reportObjectSecId":0, "interval":{ "from":1692345122,"to":1695023700,"flags":0}}&sid='.$sid);
