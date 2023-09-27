@@ -119,9 +119,10 @@ Route::get('/templates',function(){
                 foreach($urows as $urow){
                     $jours = [];
                     $zt=$urow['c'];
-
+                    $nb = 0;
                     $jrows = $urow['r'];
                     $cz = 0;
+
                     foreach($jrows as $jrow){
                         $jt = $jrow['c'];
                         $jd = $jrow['r'];
@@ -129,15 +130,17 @@ Route::get('/templates',function(){
                         $jours[]=['total'=>$jt,'items'=>$jd,'count'=>$cj];
                         $cz = $cz + $cj;
                     }
-                    $zones[] = ['total'=>$zt,'jours'=>$jours,'count'=>$cz];
+                    $nb = $nb+count($jours);
+                    $zones[] = ['total'=>$zt,'jours'=>$jours,'count'=>$cz+count($jours)];
                     $cu = $cu + $cz;
                 }
-                $unites[]=['total'=>$ut,'zones'=>$zones,'count'=>$cu];
+                $unites[]=['total'=>$ut,'zones'=>$zones,'count'=>$cu+$nb];
             }
         $data['unites'] = $unites;
         return view('Rapports.Excel.Regal.zones')->with(compact('data'));
         return $data;
     return $tables[1]['rows'][0];
+    //356
 });
 
 Route::get('/data', function(){
