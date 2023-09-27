@@ -131,10 +131,10 @@ Route::get('/templates',function(){
                         $cz = $cz + $cj;
                     }
                     $nb = $nb+count($jours);
-                    $zones[] = ['total'=>$zt,'jours'=>$jours,'count'=>$cz+count($jours)];
+                    $zones[] = ['total'=>$zt,'jours'=>$jours,'count'=>$cz,'nb'=>count($jours)];
                     $cu = $cu + $cz;
                 }
-                $unites[]=['total'=>$ut,'zones'=>$zones,'count'=>$cu+$nb];
+                $unites[]=['total'=>$ut,'zones'=>$zones,'count'=>$cu];
             }
         $data['unites'] = $unites;
         return view('Rapports.Excel.Regal.zones')->with(compact('data'));
