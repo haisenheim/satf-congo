@@ -51,7 +51,7 @@
                                                 </tr>
                                              @endforeach
                                              <tr>
-                                                <td colspan="2">TOTAL</td>
+                                                <td colspan="3">TOTAL</td>
                                                 <td>{{ $jour['total'][4] }}</td>
                                                 <td>{{ $jour['total'][5] }}</td>
                                             </tr>
