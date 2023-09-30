@@ -142,10 +142,10 @@ Route::get('/templates',function(){
                 $unites[]=['total'=>$ut,'zones'=>$zones,'count'=>$cu,'nbz'=>$tz,'nbj'=>$nbj];
             }
         $data['unites'] = $unites;
-        $donnees['zones'] = $data;
+       // $donnees['zones'] = $data;
 
         //Parcours
-        $rows = $tables[0]['rows'];
+       /*  $rows = $tables[0]['rows'];
         $data = [];
         foreach($tables[0]['headers'] as $h){
             $data['headers'][] = $h;
@@ -157,8 +157,8 @@ Route::get('/templates',function(){
                 'rows'=>$row['r']
             ];
         }
-        $donnees['parcours'] = $data;
-        return Excel::download(new GlobalExport($donnees), 'regal_report_'.rand(10,90).'.xlsx');
+        $donnees['parcours'] = $data; */
+       // return Excel::download(new GlobalExport($donnees), 'regal_report_'.rand(10,90).'.xlsx');
         //return view('Rapports.Excel.Regal.zones')->with(compact('data'));
         return $data;
     return $tables[1]['rows'][0];
