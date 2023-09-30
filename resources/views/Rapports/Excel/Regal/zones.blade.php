@@ -50,8 +50,8 @@
                                                     <td>{{ $date['c'][5] }}</td>
                                                 </tr>
                                              @endforeach
-                                             <tr>
-                                                <td colspan="3">TOTAL</td>
+                                             <tr style="font-weight: 900">
+                                                <td style="font-weight: 900; font-size: large" colspan="2">TOTAL</td>
                                                 <td>{{ $jour['total'][4] }}</td>
                                                 <td>{{ $jour['total'][5] }}</td>
                                             </tr>
