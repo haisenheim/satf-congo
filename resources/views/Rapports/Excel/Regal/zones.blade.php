@@ -1,6 +1,6 @@
 <html>
     <head>
-
+        <link rel="stylesheet" href="{{ asset('css/adminlte.min.css') }}">
     </head>
     <body>
         <table>
@@ -14,7 +14,7 @@
                 </td>
             </tr>
         </table>
-                <table class="">
+                <table class="table table-bordered table-sm table-striped">
                     <thead>
                         <tr>
                             <th>UNITE</th>
