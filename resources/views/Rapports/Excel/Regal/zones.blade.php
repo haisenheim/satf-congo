@@ -51,9 +51,9 @@
                                                 </tr>
                                              @endforeach
                                              <tr style="font-weight: 900">
-                                                <td style="font-weight: 900; font-size: 18px" colspan="2">TOTAL</td>
-                                                <td style="font-weight: 900; font-size: 18px; color:#F25800">{{ $jour['total'][4] }}</td>
-                                                <td style="font-weight: 900; font-size: 18px; color:#F25800">{{ $jour['total'][5] }}</td>
+                                                <td style="font-weight: 900; font-size: 16px" colspan="2">TOTAL</td>
+                                                <td style="font-weight: 900; font-size: 16px; color:#F25800">{{ $jour['total'][4] }}</td>
+                                                <td style="font-weight: 900; font-size: 16px; color:#F25800">{{ $jour['total'][5] }}</td>
                                             </tr>
                                     @endforeach
                                 @endforeach

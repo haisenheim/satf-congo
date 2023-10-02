@@ -8,7 +8,7 @@ use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class ParcoursExport implements FromView, ShouldAutoSize,WithTitle
+class ParcoursExport implements FromView, ShouldAutoSize,WithTitle,WithStyles
 {
 
     protected $data;
@@ -20,7 +20,7 @@ class ParcoursExport implements FromView, ShouldAutoSize,WithTitle
         $this->data = $data;
     }
 
-    protected $_colors = ['orange'=>'F25800','grey'=>'B4C6E7','green'=>'E1EDD9','yellow'=>'FDFD01','red'=>'FF3000'];
+    protected $_colors = ['orange'=>'F25800','grey'=>'B4C6E7','green'=>'008000','yellow'=>'FDFD01','red'=>'FF3000'];
 
     public function styles(Worksheet $sheet)
     {
@@ -48,6 +48,10 @@ class ParcoursExport implements FromView, ShouldAutoSize,WithTitle
         // ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
 
        // $sheet->getStyle('A3')->getFont()->setColor(new Color($this->_colors['yellow']));
+       $rows[2] = [
+        'font' => ['bold' => true, 'size'=>18],
+    ];
+    return $rows;
 
     }
 
