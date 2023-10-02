@@ -19,7 +19,7 @@ class ZoneExport implements FromView, ShouldAutoSize,WithTitle, WithStyles
         $this->data = $data;
     }
 
-    protected $_colors = ['orange'=>'FCE4D6','grey'=>'B4C6E7','green'=>'E1EDD9','yellow'=>'FDFD01','red'=>'FF3000'];
+    protected $_colors = ['orange'=>'F25800','grey'=>'B4C6E7','green'=>'E1EDD9','yellow'=>'FDFD01','red'=>'FF3000'];
 
 
 
@@ -35,10 +35,20 @@ class ZoneExport implements FromView, ShouldAutoSize,WithTitle, WithStyles
                 'alignment'=>'center'
             ]
         );
+        $sheet->getStyle('A3:G3')
+        ->getFill()
+        ->applyFromArray(
+            [
+                'fillType' => 'solid',
+                'color' => ['rgb' => $this->_colors['green']],
+                'font'=>['bold'=>true, 'size'=>14],
+                'alignment'=>'center'
+            ]
+        );
        // $sheet->getStyle('A3:G3')
         // ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
 
-        $sheet->getStyle('A3:G3')->getFont()->setColor(new Color($this->_colors['yellow']));
+       // $sheet->getStyle('A3')->getFont()->setColor(new Color($this->_colors['yellow']));
 
     }
 
