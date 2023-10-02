@@ -24,9 +24,9 @@
                     <tbody>
                         <tr>
                             <td colspan="7">SYNTHESE</td>
-                            <td>{{ $data['data'][7] }}</td>
-                            <td>{{ $data['data'][8] }}</td>
-                            <td>{{ $data['data'][9] }}</td>
+                            <td>{{ $data['data']['total'][7] }}</td>
+                            <td>{{ $data['data']['total'][8] }}</td>
+                            <td>{{ $data['data']['total'][9] }}</td>
                         </tr>
                         @foreach ($data['data']['rows'] as $row)
                         <tr>
