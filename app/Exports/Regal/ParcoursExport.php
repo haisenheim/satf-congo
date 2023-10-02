@@ -20,8 +20,35 @@ class ParcoursExport implements FromView, ShouldAutoSize,WithTitle
         $this->data = $data;
     }
 
-    private function getColors(){
-        return ['orange'=>'FCE4D6','grey'=>'B4C6E7','green'=>'E1EDD9','yellow'=>'FDFD01','red'=>'FF3000'];
+    protected $_colors = ['orange'=>'F25800','grey'=>'B4C6E7','green'=>'E1EDD9','yellow'=>'FDFD01','red'=>'FF3000'];
+
+    public function styles(Worksheet $sheet)
+    {
+        $sheet->getStyle('B1')
+        ->getFill()
+        ->applyFromArray(
+            [
+                'fillType' => 'solid','rotation' => 0,
+                'color' => ['rgb' => $this->_colors['orange']],
+                'font'=>['bold'=>true, 'size'=>28],
+                'alignment'=>'center'
+            ]
+        );
+        $sheet->getStyle('A2:J2')
+        ->getFill()
+        ->applyFromArray(
+            [
+                'fillType' => 'solid',
+                'color' => ['rgb' => $this->_colors['green']],
+                'font'=>['bold'=>true, 'size'=>18],
+                'alignment'=>'center'
+            ]
+        );
+       // $sheet->getStyle('A3:G3')
+        // ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+       // $sheet->getStyle('A3')->getFont()->setColor(new Color($this->_colors['yellow']));
+
     }
 
     public function title(): string
