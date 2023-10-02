@@ -40,7 +40,17 @@ class ParcoursExport implements FromView, ShouldAutoSize,WithTitle,WithStyles
             [
                 'fillType' => 'solid',
                 'color' => ['rgb' => $this->_colors['green']],
-                'font'=>['bold'=>true, 'size'=>18],
+                'font'=>['bold'=>true, 'size'=>15],
+                'alignment'=>'center'
+            ]
+        );
+        $sheet->getStyle('A3:J3')
+        ->getFill()
+        ->applyFromArray(
+            [
+                'fillType' => 'solid',
+                'color' => ['rgb' => $this->_colors['orange']],
+                'font'=>['bold'=>true, 'size'=>15],
                 'alignment'=>'center'
             ]
         );
@@ -50,7 +60,10 @@ class ParcoursExport implements FromView, ShouldAutoSize,WithTitle,WithStyles
        // $sheet->getStyle('A3')->getFont()->setColor(new Color($this->_colors['yellow']));
        $rows[2] = [
         'font' => ['bold' => true, 'size'=>16],
-    ];
+        ];
+        $rows[3] = [
+            'font' => ['bold' => true, 'size'=>15],
+            ];
     return $rows;
 
     }

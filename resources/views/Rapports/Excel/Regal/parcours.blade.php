@@ -22,6 +22,12 @@
                         </tr>
                     </thead>
                     <tbody>
+                        <tr>
+                            <td colspan="7">SYNTHESE</td>
+                            <td>{{ $data['data'][7] }}</td>
+                            <td>{{ $data['data'][8] }}</td>
+                            <td>{{ $data['data'][9] }}</td>
+                        </tr>
                         @foreach ($data['data']['rows'] as $row)
                         <tr>
                             <td>{{ $row['c'][0] }}</td>
