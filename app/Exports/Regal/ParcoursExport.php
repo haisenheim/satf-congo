@@ -49,7 +49,7 @@ class ParcoursExport implements FromView, ShouldAutoSize,WithTitle,WithStyles
 
        // $sheet->getStyle('A3')->getFont()->setColor(new Color($this->_colors['yellow']));
        $rows[2] = [
-        'font' => ['bold' => true, 'size'=>18],
+        'font' => ['bold' => true, 'size'=>16],
     ];
     return $rows;
 

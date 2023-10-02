@@ -45,10 +45,9 @@ class ZoneExport implements FromView, ShouldAutoSize,WithTitle, WithStyles
                 'alignment'=>'center'
             ]
         );
-       // $sheet->getStyle('A3:G3')
-        // ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-
-       // $sheet->getStyle('A3')->getFont()->setColor(new Color($this->_colors['yellow']));
+        $rows[3] = [
+            'font' => ['bold' => true, 'size'=>16],
+        ];
 
     }
 
