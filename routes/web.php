@@ -145,7 +145,7 @@ Route::get('/templates',function(){
        // $donnees['zones'] = $data;
 
         //Parcours
-        $rows = $tables[0]['rows'];
+       /*  $rows = $tables[0]['rows'];
         $data = [];
         foreach($tables[0]['headers'] as $h){
             $data['headers'][] = $h;
@@ -157,7 +157,7 @@ Route::get('/templates',function(){
                 'rows'=>$row['r']
             ];
         }
-        $donnees['parcours'] = $data;
+        $donnees['parcours'] = $data; */
        //return Excel::download(new GlobalExport($donnees), 'regal_report_'.rand(10,90).'.xlsx');
        // return view('Rapports.Excel.Regal.zones')->with(compact('data'));
         return $data;
