@@ -34,6 +34,9 @@ class ParcoursExport implements FromView, ShouldAutoSize,WithTitle,WithStyles
                 'alignment'=>'center'
             ]
         );
+        $sheet->getStyle('B1')
+         ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+         
         $sheet->getStyle('A2:J2')
         ->getFill()
         ->applyFromArray(

@@ -35,11 +35,19 @@ class ZoneExport implements FromView, ShouldAutoSize,WithTitle, WithStyles
                 'alignment'=>'center'
             ]
         );
-        $sheet->getStyle('A4')
+        $sheet->getStyle('A')
          ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
 
+        $sheet->getStyle('B')
+         ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
 
-         $sheet->getStyle('A3:G3')
+        $sheet->getStyle('C')
+         ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+         $sheet->getStyle('1')
+         ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+        $sheet->getStyle('A3:G3')
         ->getFill()
         ->applyFromArray(
             [
