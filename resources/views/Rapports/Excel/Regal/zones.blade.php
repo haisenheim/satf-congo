@@ -30,10 +30,9 @@
 
                         @foreach ($data['unites'] as $unite)
                             <tr>
-                                <td rowspan="{{ $unite['count']+$unite['nbz']*2+$unite['nbj']*2 +1 }}">{{ $unite['total'][0] }}</td>
+                                <td rowspan="{{ $unite['count']+$unite['nbz']*2+$unite['nbj']*2 +2 }}">{{ $unite['total'][0] }}</td>
                             </tr>
                             @foreach ($unite['zones'] as $zone)
-
                                 <tr>
                                     <td rowspan="{{ $zone['count']+$zone['nbj']*2 +2 }}">{{ $zone['total'][0] }}</td>
                                 </tr>
@@ -51,17 +50,22 @@
                                                 </tr>
                                              @endforeach
                                              <tr style="font-weight: 900">
-                                                <td style="font-weight: 900; font-size: 16px" colspan="2">TOTAL</td>
-                                                <td style="font-weight: 900; font-size: 16px; color:#F25800">{{ $jour['total'][4] }}</td>
-                                                <td style="font-weight: 900; font-size: 16px; color:#F25800">{{ $jour['total'][5] }}</td>
+                                                <td style="font-weight: 800; font-size: 13px" colspan="2">TOTAL</td>
+                                                <td style="font-weight: 800; font-size: 13px; color:#F25800">{{ $jour['total'][4] }}</td>
+                                                <td style="font-weight: 800; font-size: 13px; color:#F25800">{{ $jour['total'][5] }}</td>
                                             </tr>
                                     @endforeach
                                     <tr style="font-weight: 900">
-                                        <td style="font-weight: 900; font-size: 16px" colspan="3">TOTAL</td>
-                                        <td style="font-weight: 900; font-size: 16px; color:#F25800">{{ $zone['total'][4] }}</td>
-                                        <td style="font-weight: 900; font-size: 16px; color:#F25800">{{ $zone['total'][5] }}</td>
+                                        <td style="font-weight: 900; font-size: 14px" colspan="3">TOTAL</td>
+                                        <td style="font-weight: 900; font-size: 14px; color:#008000">{{ $zone['total'][4] }}</td>
+                                        <td style="font-weight: 900; font-size: 14px; color:#008000">{{ $zone['total'][5] }}</td>
                                     </tr>
                                 @endforeach
+                                <tr style="font-weight: 900">
+                                    <td style="font-weight: 900; font-size: 16px" colspan="4">TOTAL</td>
+                                    <td style="font-weight: 900; font-size: 16px; color:#FF3000">{{ $unite['total'][4] }}</td>
+                                    <td style="font-weight: 900; font-size: 16px; color:#FF3000">{{ $unite['total'][5] }}</td>
+                                </tr>
                         @endforeach
                     </tbody>
                 </table>
