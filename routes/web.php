@@ -159,7 +159,7 @@ Route::get('/templates',function(){
         }
         $donnees['parcours'] = $data; */
        //return Excel::download(new GlobalExport($donnees), 'regal_report_'.rand(10,90).'.xlsx');
-       // return view('Rapports.Excel.Regal.zones')->with(compact('data'));
+        return view('Rapports.Excel.Regal.zones')->with(compact('data'));
         return $data;
     return $tables[1]['rows'][0];
     //356

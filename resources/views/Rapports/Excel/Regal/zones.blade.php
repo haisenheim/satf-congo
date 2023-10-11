@@ -35,7 +35,7 @@
                             @foreach ($unite['zones'] as $zone)
 
                                 <tr>
-                                    <td rowspan="{{ $zone['count']+$zone['nbj']*2 +1 }}">{{ $zone['total'][0] }}</td>
+                                    <td rowspan="{{ $zone['count']+$zone['nbj']*2 +2 }}">{{ $zone['total'][0] }}</td>
                                 </tr>
                                     @foreach ($zone['jours'] as $jour)
                                         <tr>
@@ -56,6 +56,11 @@
                                                 <td style="font-weight: 900; font-size: 16px; color:#F25800">{{ $jour['total'][5] }}</td>
                                             </tr>
                                     @endforeach
+                                    <tr style="font-weight: 900">
+                                        <td style="font-weight: 900; font-size: 16px" colspan="3">TOTAL</td>
+                                        <td style="font-weight: 900; font-size: 16px; color:#F25800">{{ $zone['total'][4] }}</td>
+                                        <td style="font-weight: 900; font-size: 16px; color:#F25800">{{ $zone['total'][5] }}</td>
+                                    </tr>
                                 @endforeach
                         @endforeach
                     </tbody>
