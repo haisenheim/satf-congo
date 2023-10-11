@@ -8,7 +8,7 @@
                 <td colspan="1">
                     <img src="{{public_path('img/satf_logo.jpg')}}" height="140" alt="">
                 </td>
-                <td style="font-weight: 900; font-size:28px" colspan="5">Rapport des zones</td>
+                <td style="font-weight: 900; font-size:28px; margin: 2px auto;" colspan="5">Rapport des zones</td>
                 <td colspan="6">
                     <img src="{{public_path('img/regal_logo.png')}}" height="140" alt="">
                 </td>
