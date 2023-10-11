@@ -36,7 +36,7 @@ class ParcoursExport implements FromView, ShouldAutoSize,WithTitle,WithStyles
         );
         $sheet->getStyle('B1')
          ->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-         
+
         $sheet->getStyle('A2:J2')
         ->getFill()
         ->applyFromArray(
@@ -52,7 +52,7 @@ class ParcoursExport implements FromView, ShouldAutoSize,WithTitle,WithStyles
         ->applyFromArray(
             [
                 'fillType' => 'solid',
-                'color' => ['rgb' => $this->_colors['orange']],
+                'color' => ['rgb' => $this->_colors['grey']],
                 'font'=>['bold'=>true, 'size'=>15],
                 'alignment'=>'center'
             ]
