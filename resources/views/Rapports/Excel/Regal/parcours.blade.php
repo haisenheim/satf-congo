@@ -23,7 +23,13 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td colspan="7">SYNTHESE</td>
+                            <td colspan="1">SYNTHESE</td>
+                            <td>{{ $data['data']['total'][1] }}</td>
+                            <td>{{ isset($data['data']['total'][2]['t'])?$data['data']['total'][2]['t']:'-' }}</td>
+                            <td>{{ $data['data']['total'][3] }}</td>
+                            <td>{{ isset($data['data']['total'][4]['t'])?$data['data']['total'][4]['t']:'-' }}</td>
+                            <td>{{ $data['data']['total'][5] }}</td>
+                            <td>{{ isset($data['data']['total'][6]['t'])?$data['data']['total'][6]['t']:'-' }}</td>
                             <td>{{ $data['data']['total'][7] }}</td>
                             <td>{{ $data['data']['total'][8] }}</td>
                             <td>{{ $data['data']['total'][9] }}</td>
