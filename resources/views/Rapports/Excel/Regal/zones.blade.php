@@ -43,8 +43,8 @@
                                         </tr>
                                             @foreach ($jour['items'] as $date)
                                                 <tr>
-                                                    <td>{{ $date['c'][2]['t'] }}</td>
-                                                    <td>{{ $date['c'][3]['t'] }}</td>
+                                                    <td>{{ isset($date['c'][2])?$date['c'][2]['t']:'-' }}</td>
+                                                    <td>{{ isset($date['c'][3])?$date['c'][3]['t']:'-' }}</td>
                                                     <td>{{ $date['c'][4] }}</td>
                                                     <td>{{ $date['c'][5] }}</td>
                                                 </tr>
