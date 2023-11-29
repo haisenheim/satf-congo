@@ -172,6 +172,7 @@ class RapportRegalController extends Controller
         ];
     }
     $donnees['parcours'] = $data;
+    
     return Excel::download(new GlobalExport($donnees), 'regal_report_'.$debut.'-'. $fin.'.xlsx');
     }
 
