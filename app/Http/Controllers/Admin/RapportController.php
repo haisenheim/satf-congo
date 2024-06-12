@@ -358,11 +358,11 @@ class RapportController extends Controller
                         $l = $lr['c'];
                         $this->data['parkings']['data'][]=[
                             $l[0],
-                        Carbon::parse($l[1]['t']),
-                        Carbon::parse($l[2]['t']),
+                            isset($l[1]['t'])?Carbon::parse($l[1]['t']):'-',
+                            isset($l[2]['t'])?Carbon::parse($l[2]['t']):'-',
                             $l[3],
                             $l[4],
-                            $l[5]['t']
+                            isset($l[5]['t'])?$l[5]['t']:'-'
                         ];
                     }
                 }else{
