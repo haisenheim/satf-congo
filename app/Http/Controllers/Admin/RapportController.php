@@ -348,8 +348,8 @@ class RapportController extends Controller
                     $i = $i + count($ls)+1;
                     $this->data['parkings']['data'][]=[
                         $groupe[0],
-                    Carbon::parse($groupe[1]['t']),
-                    Carbon::parse($groupe[2]['t']),
+                    isset($groupe[1]['t'])?Carbon::parse($groupe[1]['t']):'-',
+                    isset($groupe[2]['t'])?Carbon::parse($groupe[2]['t']):'-',
                         $groupe[3],
                         $groupe[4],
                         $groupe[5]['t']
