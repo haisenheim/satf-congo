@@ -352,7 +352,7 @@ class RapportController extends Controller
                     isset($groupe[2]['t'])?Carbon::parse($groupe[2]['t']):'-',
                         $groupe[3],
                         $groupe[4],
-                        $groupe[5]['t']
+                        isset($groupe[5]['t'])?$groupe[5]['t']:'-',
                     ];
                     foreach($ls as $lr){
                         $l = $lr['c'];
