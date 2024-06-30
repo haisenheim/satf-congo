@@ -52,6 +52,7 @@ class UnitController extends Controller
     $sid = WialonService::getCurrentSession();
     $tables = Http::post('https://hst-api.wialon.com/wialon/ajax.html?svc=core/search_items&params={"spec":{"itemsType":"avl_unit_group","propName":"sys_name","propValueMask":"*","sortType":"sys_name"},"force":1,"flags":1,"from":0,"to":0}&sid='.$sid);
     $groups = $tables->json();
+    return response()->json($groups);
     return view('Units/Groups/index')->with(compact('groups'));
   }
 
