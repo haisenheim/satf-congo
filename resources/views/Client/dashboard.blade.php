@@ -26,10 +26,14 @@
                             <div data-id="{{$item['id']}}"  data-name="{{ $item['nm'] }}" class="card-body item">
                                 <div class="row">
                                     <div class="col-md-6 col-lg-6 col-sm-12">
-                                        <img height="75" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
+                                        <div style="height:85px; width:85px;" class="card rsv-1">
+                                            <div style="display: table" class="card-body text-center percent-block">
+                                                <span style="font-weight: bold; font-size:20px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent">-</span>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12">
-                                        <div style="height:85px; width:85px;" class="card">
+                                        <div style="height:85px; width:85px; display:none" class="card rsv-2">
                                             <div style="display: table" class="card-body text-center percent-block">
                                                 <span style="font-weight: bold; font-size:20px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent">-</span>
                                             </div>
@@ -145,6 +149,12 @@ function getSensorData(){ // get and show information about selected Sensor
                 //console.log("Volume de la cu" v1)
             }
 
+            if(convertToSlug(sensors[i].n)==='niveau-de-carburant-reservoir-2'){
+                item.find('.rsv-2').show();
+                item.find('.niv-carb').text(parseFloat(result).toFixed(0));
+                v22 = parseFloat(result).toFixed(0);
+            }
+
 
             if(convertToSlug(sensors[i].n)==='tension-dalimentation'){
                 item.find('.tension-alim').text(parseFloat(result).toFixed(0));
@@ -187,9 +197,6 @@ function getSensorData(){ // get and show information about selected Sensor
 
     });
 
-    function getVolumeRestant(){
-
-    }
 
     function convertToSlug(Text) {
         return Text.toLowerCase()
