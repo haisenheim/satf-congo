@@ -111,6 +111,12 @@ function getSensorData(){ // get and show information about selected Sensor
             console.log(convertToSlug(sensors[i].n));
             console.log(sensors[i].n +"--"+result+sensors[i].m);
 
+            //var ncb = 0;
+            //vcv = 1;
+
+  // volume a prevoir = volume-de-la-cuve - niveau-de-carburant-reservoir-1
+  // % volume restant = (niveau-de-carburant-reservoir-1 / volume-de-la-cuve) * 100
+
             if(convertToSlug(sensors[i].n)==='niveau-de-carburant-reservoir-1'){
                 item.find('.niv-carb').text(parseFloat(result).toFixed(0));
                 v2 = parseFloat(result).toFixed(0);
@@ -118,6 +124,8 @@ function getSensorData(){ // get and show information about selected Sensor
             if(convertToSlug(sensors[i].n)==='volume-de-la-cuve'){
                 v1 = parseFloat(result).toFixed(0);
             }
+
+
             if(convertToSlug(sensors[i].n)==='tension-dalimentation'){
                 item.find('.tension-alim').text(parseFloat(result).toFixed(0));
             }
@@ -137,6 +145,15 @@ function getSensorData(){ // get and show information about selected Sensor
                 }
 
            //vol-prev }
+            
+            if(v1>0){
+                var val = parseFloat(result).toFixed(0);
+                var val = v2/v1*100;
+                var col = getColors(val);
+                item.find('.percent').text(col.r);
+                item.find('.percent-block').css({'background-color':col.b});
+                item.parent().find('.item-header').css({'background':col.b, 'color':'#FFF'});
+            }
             if(convertToSlug(sensors[i].n)==='volume-restant'){
                 var val = parseFloat(result).toFixed(0);
                 var col = getColors(val);
@@ -149,6 +166,10 @@ function getSensorData(){ // get and show information about selected Sensor
         console.log('----------------Fin de section ------------------------');
 
     });
+
+    function getVolumeRestant(){
+
+    }
 
     function convertToSlug(Text) {
         return Text.toLowerCase()

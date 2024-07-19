@@ -630,7 +630,7 @@ Route::prefix('admin')
         return view('Client/test');
     });
 
-    Route::prefix('client')
+Route::prefix('client')
     ->namespace('Client')
     ->middleware(['auth','client','check.active'])
     ->name('client.')
