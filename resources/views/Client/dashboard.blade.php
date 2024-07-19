@@ -55,7 +55,7 @@
                                                     </div>
                                                 </fieldset>
                                             </div>
-                                            <div class="rsv-2">
+                                            <div style="display: none" class="rsv-2">
                                                 <fieldset>
                                                     <legend>reservoir 2</legend>
                                                     <div>
@@ -210,6 +210,7 @@ function getSensorData(){ // get and show information about selected Sensor
             }
         }
         item.find('.vol-prev').text(v1-v2);
+        item.find('.vol-prev-2').text(v12-v22);
         console.log('----------------Fin de section ------------------------');
 
     });
