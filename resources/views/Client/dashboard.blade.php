@@ -40,8 +40,27 @@
                                         <p class="param eau_ge"><span  class="ge badge" style="color: #FFFFFF"></span></p>
 
                                         <p class="param">TENS. ALIM. : <span class="pm-3 tension-alim"></span><span style="font-weight: bold">V</span></p>
-                                        <p class="param">NIV. CARBURANT : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
-                                        <p class="param">VOLUME A PREVOIR : <span class="pm-2 vol-prev"></span><span style="font-weight: bold">L</span></p>
+
+                                        <div style="display: flex; justify-content: space-between">
+                                            <div>
+                                                <fieldset>
+                                                    <legend>reservoir 1</legend>
+                                                    <div>
+                                                        <p class="param">NIV. CARBURANT : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
+                                                        <p class="param">VOLUME A PREVOIR : <span class="pm-2 vol-prev"></span><span style="font-weight: bold">L</span></p>
+                                                    </div>
+                                                </fieldset>
+                                            </div>
+                                            <div>
+                                                <fieldset>
+                                                    <legend>reservoir 2</legend>
+                                                    <div>
+                                                        <p class="param">NIV. CARBURANT : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
+                                                        <p class="param">VOLUME A PREVOIR : <span class="pm-2 vol-prev"></span><span style="font-weight: bold">L</span></p>
+                                                    </div>
+                                                </fieldset>
+                                            </div>
+                                        </div>
                                         <p style="display: none" class="param">TENS. ALIMENTATION BAT. Int. : <span class="pm-4"></span></p>
 
                                         <p style="display: none" class="param">SIGNAL GSM : <span class="pm-6"></span></p>
@@ -123,6 +142,7 @@ function getSensorData(){ // get and show information about selected Sensor
             }
             if(convertToSlug(sensors[i].n)==='volume-de-la-cuve'){
                 v1 = parseFloat(result).toFixed(0);
+                //console.log("Volume de la cu" v1)
             }
 
 
@@ -145,7 +165,7 @@ function getSensorData(){ // get and show information about selected Sensor
                 }
 
            //vol-prev }
-            
+
             if(v1>0){
                 var val = parseFloat(result).toFixed(0);
                 var val = v2/v1*100;
