@@ -34,8 +34,8 @@
                                     </div>
                                     <div class="col-lg-6 col-md-6 col-sm-12">
                                         <div style="height:85px; width:85px; display:none" class="card rsv-2">
-                                            <div style="display: table" class="card-body text-center percent-block">
-                                                <span style="font-weight: bold; font-size:20px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent">-</span>
+                                            <div style="display: table" class="card-body text-center percent-block-2">
+                                                <span style="font-weight: bold; font-size:20px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent-2">-</span>
                                             </div>
                                         </div>
                                     </div>
@@ -55,12 +55,12 @@
                                                     </div>
                                                 </fieldset>
                                             </div>
-                                            <div>
+                                            <div class="rsv-2">
                                                 <fieldset>
                                                     <legend>reservoir 2</legend>
                                                     <div>
-                                                        <p class="param">NIV. CARB. : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
-                                                        <p class="param">VOL A PRE. : <span class="pm-2 vol-prev"></span><span style="font-weight: bold">L</span></p>
+                                                        <p class="param">NIV. CARB. : <span class="pm-2 niv-carb-2"></span><span style="font-weight: bold">L</span></p>
+                                                        <p class="param">VOL A PRE. : <span class="pm-2 vol-prev-2"></span><span style="font-weight: bold">L</span></p>
                                                     </div>
                                                 </fieldset>
                                             </div>
@@ -127,6 +127,8 @@ function getSensorData(){ // get and show information about selected Sensor
          // get unit's sensors
         var v1 = 0;
         var v2 = 0;
+        var v22= 0;
+        var v12 = 0;
         for(var i in sensors){
             //$("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
             var sens = unit.getSensor(sensors[i].id); // get sensor by id
@@ -149,9 +151,14 @@ function getSensorData(){ // get and show information about selected Sensor
                 //console.log("Volume de la cu" v1)
             }
 
+            if(convertToSlug(sensors[i].n)==='volume-de-la-cuve-2'){
+                v12 = parseFloat(result).toFixed(0);
+            }
+
             if(convertToSlug(sensors[i].n)==='niveau-de-carburant-reservoir-2'){
                 item.find('.rsv-2').show();
-                item.find('.niv-carb').text(parseFloat(result).toFixed(0));
+                //item.find('.niv-carb').text(parseFloat(result).toFixed(0));
+                item.find('.niv-carb-2').text(parseFloat(result).toFixed(0));
                 v22 = parseFloat(result).toFixed(0);
             }
 
@@ -184,6 +191,16 @@ function getSensorData(){ // get and show information about selected Sensor
                 item.find('.percent-block').css({'background-color':col.b});
                 item.parent().find('.item-header').css({'background':col.b, 'color':'#FFF'});
             }
+
+            if(v12>0){
+                var val = parseFloat(result).toFixed(0);
+                var val = v22/v12*100;
+                var col = getColors(val);
+                item.find('.percent-2').text(col.r);
+                item.find('.percent-block-2').css({'background-color':col.b});
+                //item.parent().find('.item-header-2').css({'background':col.b, 'color':'#FFF'});
+            }
+
             if(convertToSlug(sensors[i].n)==='volume-restant'){
                 var val = parseFloat(result).toFixed(0);
                 var col = getColors(val);
