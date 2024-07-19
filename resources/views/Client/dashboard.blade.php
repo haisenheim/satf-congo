@@ -17,7 +17,7 @@
             <?php $item = $unit['item'] ?>
                 <input type="hidden" class="unit_id" value="{{$item['id']}}">
                     @if($item['id']!=23387040)
-                    <div class="col-md-3 col-lg-2">
+                    <div class="col-md-4 col-lg-3">
                       {{--   <a href="/client/item/{{ $item['id'] }}">  --}}
                         <div class="card">
                             <div class="card-header item-header">
@@ -46,8 +46,8 @@
                                                 <fieldset>
                                                     <legend>reservoir 1</legend>
                                                     <div>
-                                                        <p class="param">NIV. CARBURANT : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
-                                                        <p class="param">VOLUME A PREVOIR : <span class="pm-2 vol-prev"></span><span style="font-weight: bold">L</span></p>
+                                                        <p class="param">NIV. CARB. : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
+                                                        <p class="param">VOL. A PRE. : <span class="pm-2 vol-prev"></span><span style="font-weight: bold">L</span></p>
                                                     </div>
                                                 </fieldset>
                                             </div>
@@ -55,8 +55,8 @@
                                                 <fieldset>
                                                     <legend>reservoir 2</legend>
                                                     <div>
-                                                        <p class="param">NIV. CARBURANT : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
-                                                        <p class="param">VOLUME A PREVOIR : <span class="pm-2 vol-prev"></span><span style="font-weight: bold">L</span></p>
+                                                        <p class="param">NIV. CARB. : <span class="pm-2 niv-carb"></span><span style="font-weight: bold">L</span></p>
+                                                        <p class="param">VOL A PRE. : <span class="pm-2 vol-prev"></span><span style="font-weight: bold">L</span></p>
                                                     </div>
                                                 </fieldset>
                                             </div>
