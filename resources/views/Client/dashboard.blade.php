@@ -17,7 +17,7 @@
             <?php $item = $unit['item'] ?>
                 <input type="hidden" class="unit_id" value="{{$item['id']}}">
                     @if($item['id']!=23387040)
-                    <div style="width: 340px; margin-left:10px;" class="">
+                    <div style="width: 280px; margin-left:10px;" class="">
                       {{--   <a href="/client/item/{{ $item['id'] }}">  --}}
                         <div class="card">
                             <div class="card-header item-header">
