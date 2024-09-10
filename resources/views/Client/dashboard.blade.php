@@ -150,7 +150,7 @@ function getSensorData(){ // get and show information about selected Sensor
         console.log(unit);
         //console.log(unit.$$user_lastMessage);
         var lt = convertTimestampToDate(unit.$$user_lastMessage.t);
-        item.find('.lt').text(lt);
+        item.find('.lt').text('DH: '+lt);
         var sensors = unit.getSensors();
          // get unit's sensors
         var v1 = 0;
