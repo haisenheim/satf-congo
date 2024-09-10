@@ -72,7 +72,7 @@
                                         <p style="display: none" class="param">SIGNAL GSM : <span class="pm-6"></span></p>
                                         <p style="display: none" class="param">TEMPERATURE : <span class="pm-7"></span></p>
                                         <p style="display: none" class="param">NIVEAU DE BATTERIE SONDE B2T : <span class="pm-8"></span></p>
-                                        <p style="margin-bottom: 1px; font-size:11px;" class="lt"></p>
+                                        <p style="margin: 0 10px 0 1px; font-size:13px; font-weight:800;" class="lt"></p>
                                     </div>
 
                                 </div>
@@ -133,8 +133,14 @@ var minutes = "0" + date.getMinutes();
 // Seconds part from the timestamp
 var seconds = "0" + date.getSeconds();
 
+var day = date.getDay();
+var month = date.getMonth();
+var year = date.getFullYear();
+
+var _dt = day + "/" + month + "/" + year;
+
 // Will display time in 10:30:23 format
-var formattedTime = hours + ':' + minutes.substr(-2) + ':' + seconds.substr(-2);
+var formattedTime = _dt + "  " + hours + ':' + minutes.substr(-2) + ':' + seconds.substr(-2);
 
 return formattedTime;
 }
