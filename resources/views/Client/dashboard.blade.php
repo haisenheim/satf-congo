@@ -151,7 +151,7 @@ var _dt = day + "/" + month + "/" + year;
 var formattedTime = _dt + "  " + hours + ':' + minutes.substr(-2) + ':' + seconds.substr(-2);
 
 //return formattedTime;
-return date.toLocaleDateString();
+return date.toLocaleDateString() + "  " + date.toLocaleTimeString();
 }
 
 function getSensorData(){ // get and show information about selected Sensor
