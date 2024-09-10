@@ -12,30 +12,30 @@
 @section('content')
 @csrf
   <div class="container-fluid">
-      <div class="row">
+      <div style="display:flex; flex-wrap: wrap" class="d-flex">
         @foreach ($units as $unit)
             <?php $item = $unit['item'] ?>
                 <input type="hidden" class="unit_id" value="{{$item['id']}}">
                     @if($item['id']!=23387040)
-                    <div class="col-md-4 col-lg-3">
+                    <div style="width: 320px;" class="">
                       {{--   <a href="/client/item/{{ $item['id'] }}">  --}}
                         <div class="card">
                             <div class="card-header item-header">
                                 <h6 style="font-size: 1vw;" class="card-title">{{ $item['nm'] }}</h6>
                             </div>
                             <div data-id="{{$item['id']}}"  data-name="{{ $item['nm'] }}" class="card-body item">
-                                <div class="row">
-                                    <div class="col-md-6 col-lg-6 col-sm-12">
+                                <div style="display: flex; " class="">
+                                    <div class="">
                                         <div style="height:85px; width:85px;" class="card rsv-1">
                                             <div style="display: table" class="card-body text-center percent-block">
-                                                <span style="font-weight: bold; font-size:20px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent">-</span>
+                                                <span style="font-weight: bold; font-size:18px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent">-</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                    <div class="">
                                         <div style="height:85px; width:85px; display:none" class="card rsv-2">
                                             <div style="display: table" class="card-body text-center percent-block-2">
-                                                <span style="font-weight: bold; font-size:20px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent-2">-</span>
+                                                <span style="font-weight: bold; font-size:18px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent-2">-</span>
                                             </div>
                                         </div>
                                     </div>
