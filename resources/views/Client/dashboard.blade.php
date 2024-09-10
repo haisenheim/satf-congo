@@ -23,7 +23,7 @@
                             <div class="card-header item-header">
                                 <h6 style="font-size: 1vw;" class="card-title">{{ $item['nm'] }}</h6>
                             </div>
-                            <div data-id="{{$item['id']}}"  data-name="{{ $item['nm'] }}" class="card-body item">
+                            <div data-id="{{$item['id']}}"  data-name="{{ $item['nm'] }}" style="padding: 0.5rem 1rem;" class="card-body item">
                                 <div style="display:flex; justify-content: space-between;" class="">
                                     <div class="">
                                         <div style="height:85px; width:85px; margin:5px;" class="card rsv-1">
@@ -72,7 +72,7 @@
                                         <p style="display: none" class="param">SIGNAL GSM : <span class="pm-6"></span></p>
                                         <p style="display: none" class="param">TEMPERATURE : <span class="pm-7"></span></p>
                                         <p style="display: none" class="param">NIVEAU DE BATTERIE SONDE B2T : <span class="pm-8"></span></p>
-                                        <p style="margin: 0 10px 0 1px; font-size:13px; font-weight:800;" class="lt"></p>
+                                        <p style="margin: 0 10px 0 1px; font-size:13px; font-weight:700; text-align:center;" class="lt"></p>
                                     </div>
 
                                 </div>
@@ -114,6 +114,15 @@ function getUnitData(id){
 	for(var i in sens){
         $("#sensors").append("<option value='" + sens[i].id + "'>" + sens[i].n + "</option>");
         console.log(sens[i]);
+    }
+}
+
+
+function fd(v){
+    if(v<10){
+        return "0" + v;
+    }else{
+        return v;
     }
 }
 
