@@ -72,7 +72,7 @@
                                         <p style="display: none" class="param">SIGNAL GSM : <span class="pm-6"></span></p>
                                         <p style="display: none" class="param">TEMPERATURE : <span class="pm-7"></span></p>
                                         <p style="display: none" class="param">NIVEAU DE BATTERIE SONDE B2T : <span class="pm-8"></span></p>
-                                        <p style="margin: 0 10px 0 1px; font-size:13px; font-weight:700; text-align:center;" class="lt"></p>
+                                        <p style="margin: 12px 0 1px 0px; font-size:13px; font-weight:700; text-align:center;" class="lt"></p>
                                     </div>
 
                                 </div>
@@ -132,7 +132,7 @@ function convertTimestampToDate(tm){
 // Create a new JavaScript Date object based on the timestamp
 // multiplied by 1000 so that the argument is in milliseconds, not seconds
 var date = new Date(unix_timestamp * 1000);
-
+console.log(date);
 // Hours part from the timestamp
 var hours = date.getHours();
 
@@ -141,7 +141,6 @@ var minutes = "0" + date.getMinutes();
 
 // Seconds part from the timestamp
 var seconds = "0" + date.getSeconds();
-
 var day = date.getDay();
 var month = date.getMonth();
 var year = date.getFullYear();
