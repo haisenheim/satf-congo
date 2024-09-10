@@ -72,6 +72,7 @@
                                         <p style="display: none" class="param">SIGNAL GSM : <span class="pm-6"></span></p>
                                         <p style="display: none" class="param">TEMPERATURE : <span class="pm-7"></span></p>
                                         <p style="display: none" class="param">NIVEAU DE BATTERIE SONDE B2T : <span class="pm-8"></span></p>
+                                        <p style="margin-bottom: 1px;" class="lt"></p>
                                     </div>
 
                                 </div>
@@ -147,8 +148,9 @@ function getSensorData(){ // get and show information about selected Sensor
         var sess = wialon.core.Session.getInstance(); // get instance of current Session
         var unit = sess.getItem(id); // get unit by id
         console.log(unit);
-        console.log(unit.$$user_lastMessage);
-        console.log(convertTimestampToDate(unit.$$user_lastMessage.t))
+        //console.log(unit.$$user_lastMessage);
+        var lt = convertTimestampToDate(unit.$$user_lastMessage.t);
+        item.find('.lt').text(lt);
         var sensors = unit.getSensors();
          // get unit's sensors
         var v1 = 0;
@@ -347,4 +349,13 @@ $(document).ready(function () {
 });
 
 </script>
+<style>
+    fieldset{
+        padding: 5px;
+        margin: 1px 0;
+    }
+    legend{
+        margin-bottom: 0;
+    }
+</style>
 @endsection
