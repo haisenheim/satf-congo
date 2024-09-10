@@ -17,25 +17,25 @@
             <?php $item = $unit['item'] ?>
                 <input type="hidden" class="unit_id" value="{{$item['id']}}">
                     @if($item['id']!=23387040)
-                    <div style="width: 320px;" class="">
+                    <div style="width: 360px; margin-left:10px;" class="">
                       {{--   <a href="/client/item/{{ $item['id'] }}">  --}}
                         <div class="card">
                             <div class="card-header item-header">
                                 <h6 style="font-size: 1vw;" class="card-title">{{ $item['nm'] }}</h6>
                             </div>
                             <div data-id="{{$item['id']}}"  data-name="{{ $item['nm'] }}" class="card-body item">
-                                <div style="display: flex; " class="">
+                                <div style="display:flex; " class="">
                                     <div class="">
-                                        <div style="height:85px; width:85px;" class="card rsv-1">
+                                        <div style="height:85px; width:85px; margin:5px;" class="card rsv-1">
                                             <div style="display: table" class="card-body text-center percent-block">
-                                                <span style="font-weight: bold; font-size:18px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent">-</span>
+                                                <span style="font-weight: bold; font-size:15px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent">-</span>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="">
-                                        <div style="height:85px; width:85px; display:none" class="card rsv-2">
+                                        <div style="height:85px; width:85px; display:none; margin:5px;" class="card rsv-2">
                                             <div style="display: table" class="card-body text-center percent-block-2">
-                                                <span style="font-weight: bold; font-size:18px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent-2">-</span>
+                                                <span style="font-weight: bold; font-size:15px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent-2">-</span>
                                             </div>
                                         </div>
                                     </div>
