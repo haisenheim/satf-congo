@@ -39,7 +39,9 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                </div>
+                                <div>
+                                    <div class="">
                                         <p style="display: none" class="param">IGNITION ON/OFF: <span class="p-1"></span></p>
                                         <p class="param eau_ge"><span  class="ge badge" style="color: #FFFFFF"></span></p>
 
