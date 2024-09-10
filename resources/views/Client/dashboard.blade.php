@@ -72,7 +72,7 @@
                                         <p style="display: none" class="param">SIGNAL GSM : <span class="pm-6"></span></p>
                                         <p style="display: none" class="param">TEMPERATURE : <span class="pm-7"></span></p>
                                         <p style="display: none" class="param">NIVEAU DE BATTERIE SONDE B2T : <span class="pm-8"></span></p>
-                                        <p style="margin-bottom: 1px;" class="lt"></p>
+                                        <p style="margin-bottom: 1px; font-size:11px;" class="lt"></p>
                                     </div>
 
                                 </div>
@@ -136,7 +136,7 @@ var seconds = "0" + date.getSeconds();
 // Will display time in 10:30:23 format
 var formattedTime = hours + ':' + minutes.substr(-2) + ':' + seconds.substr(-2);
 
-console.log(formattedTime);
+return formattedTime;
 }
 
 function getSensorData(){ // get and show information about selected Sensor
@@ -150,7 +150,8 @@ function getSensorData(){ // get and show information about selected Sensor
         console.log(unit);
         //console.log(unit.$$user_lastMessage);
         var lt = convertTimestampToDate(unit.$$user_lastMessage.t);
-        item.find('.lt').text('DH: '+lt);
+        console.log(lt)
+        item.find('.lt').text(lt);
         var sensors = unit.getSensors();
          // get unit's sensors
         var v1 = 0;
