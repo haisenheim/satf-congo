@@ -25,17 +25,14 @@
                             </div>
                             <div data-id="{{$item['id']}}"  data-name="{{ $item['nm'] }}" class="card-body item">
                                 <div class="row">
-                                    <div class="col-md-4 col-lg-4 col-sm-12">
-                                        <img height="75" src="https://hst-api.wialon.com{{ $item['uri'] }}" alt="">
-                                    </div>
-                                    <div class="col-md-4 col-lg-4 col-sm-12">
+                                    <div class="col-md-6 col-lg-6 col-sm-12">
                                         <div style="height:85px; width:85px;" class="card rsv-1">
                                             <div style="display: table" class="card-body text-center percent-block">
                                                 <span style="font-weight: bold; font-size:20px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent">-</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-lg-4 col-md-4 col-sm-12">
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
                                         <div style="height:85px; width:85px; display:none" class="card rsv-2">
                                             <div style="display: table" class="card-body text-center percent-block-2">
                                                 <span style="font-weight: bold; font-size:20px; color:#FFFFFF; display: table-cell;vertical-align: middle;" class="percent-2">-</span>
