@@ -17,14 +17,14 @@
             <?php $item = $unit['item'] ?>
                 <input type="hidden" class="unit_id" value="{{$item['id']}}">
                     @if($item['id']!=23387040)
-                    <div style="width: 360px; margin-left:10px;" class="">
+                    <div style="width: 340px; margin-left:10px;" class="">
                       {{--   <a href="/client/item/{{ $item['id'] }}">  --}}
                         <div class="card">
                             <div class="card-header item-header">
                                 <h6 style="font-size: 1vw;" class="card-title">{{ $item['nm'] }}</h6>
                             </div>
                             <div data-id="{{$item['id']}}"  data-name="{{ $item['nm'] }}" class="card-body item">
-                                <div style="display:flex; " class="">
+                                <div style="display:flex; justify-content: space-between;" class="">
                                     <div class="">
                                         <div style="height:85px; width:85px; margin:5px;" class="card rsv-1">
                                             <div style="display: table" class="card-body text-center percent-block">
