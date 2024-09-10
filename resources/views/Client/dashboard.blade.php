@@ -150,7 +150,8 @@ var _dt = day + "/" + month + "/" + year;
 // Will display time in 10:30:23 format
 var formattedTime = _dt + "  " + hours + ':' + minutes.substr(-2) + ':' + seconds.substr(-2);
 
-return formattedTime;
+//return formattedTime;
+return date.toLocaleDateString();
 }
 
 function getSensorData(){ // get and show information about selected Sensor
